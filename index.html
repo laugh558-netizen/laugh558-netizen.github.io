@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>이벤트히어로즈 | MC이상민 · 충청권·경기 행사기획 &amp; 전문 MC 섭외</title>
+<meta name="description" content="행사를 설계하고, 분위기를 디자인하다. 청주·음성·진천·세종·안성·천안·아산 행사기획·음향·전문 MC 섭외 — 이벤트히어로즈 MC이상민">
+<meta name="author" content="이벤트히어로즈 MC이상민">
+<meta name="keywords" content="MC이상민, 이벤트히어로즈, 전문 MC 섭외, 행사기획, 행사음향, 행사장비, 청주 MC, 음성 MC, 진천 MC, 세종 MC, 안성 MC, 천안 MC, 아산 MC, 충청권 MC, 경기권 MC">
+<link rel="canonical" href="https://laugh558-netizen.github.io/">
+<meta name="theme-color" content="#0D1016">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<!-- Open Graph (KakaoTalk / Facebook / SMS link preview) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="이벤트히어로즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://laugh558-netizen.github.io/">
+<meta property="og:title" content="이벤트히어로즈 | MC이상민">
+<meta property="og:description" content="행사를 설계하고, 분위기를 디자인하다. 청주·음성·진천·세종·안성·천안·아산 행사기획·음향·전문 MC 섭외">
+<meta property="og:image" content="https://laugh558-netizen.github.io/og-thumb.jpg">
+<meta property="og:image:secure_url" content="https://laugh558-netizen.github.io/og-thumb.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="이벤트히어로즈 MC이상민 — 행사기획 · 음향 · 전문 MC 섭외">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="이벤트히어로즈 | MC이상민">
+<meta name="twitter:description" content="행사를 설계하고, 분위기를 디자인하다. 청주·음성·진천·세종·안성·천안·아산 행사기획·음향·전문 MC 섭외">
+<meta name="twitter:image" content="https://laugh558-netizen.github.io/og-thumb.jpg">
+
+<style>
+  :root {
+    --bg: #0D1016;
+    --surface: #151A24;
+    --surface-2: #1E2534;
+    --text: #F7F8FA;
+    --muted: #A9B2C2;
+    --accent: #E5B95C;
+    --accent-dark: #111318;
+    --line: rgb(255 255 255 / .09);
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Pretendard, "Noto Sans KR", system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(44px + env(safe-area-inset-bottom));
+  }
+  a { color: inherit; }
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 18px;
+  }
+
+  /* Topbar */
+  .topbar {
+    padding: 18px 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+  }
+  .brand span { color: var(--accent); }
+  .top-call {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: rgb(229 185 92 / .15);
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: transform 120ms ease-out;
+  }
+  .top-call:active, .btn:active, .tab-chip:active { transform: scale(.97); }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #1A2232 0%, #10141D 100%);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 760px) {
+    .hero {
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: stretch;
+    }
+  }
+  .hero-copy {
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+  }
+  @media (min-width: 760px) {
+    .hero-copy { padding: 40px 38px; }
+  }
+  .hero-kicker {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  .hero-title {
+    margin: 0;
+    font-size: clamp(27px, 5vw, 40px);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .hero-desc {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid rgb(229 185 92 / .40);
+    background: rgb(229 185 92 / .08);
+    color: var(--accent);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 700;
+    transition: transform 120ms ease-out;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-dark);
+  }
+  .btn-secondary {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .hero-media {
+    position: relative;
+    min-height: 290px;
+    max-height: 440px;
+    background: #1A2438;
+  }
+  .hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 14%;
+    display: block;
+  }
+
+  /* Region bar */
+  .region-bar {
+    margin-top: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+  }
+  .region-label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 0 11px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-dark);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+  }
+  .region-list {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  .region-more {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Slogan strip */
+  .slogan-strip {
+    margin-top: 14px;
+    background: linear-gradient(135deg, #1E2636 0%, #141821 100%);
+    border: 1px solid rgb(229 185 92 / .30);
+    border-radius: var(--radius);
+    padding: 22px 18px;
+    text-align: center;
+  }
+  .slogan {
+    margin: 0;
+    font-size: clamp(18px, 3.6vw, 23px);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: var(--text);
+  }
+  .slogan span { color: var(--accent); }
+  .slogan-sub {
+    margin: 6px 0 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  /* Sections */
+  section.block { margin-top: 30px; }
+  .sec-head { margin-bottom: 14px; }
+  .sec-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .sec-sub {
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  /* Services */
+  .service-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 680px) {
+    .service-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .service-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-num {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .service-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .service-desc {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .service-card.highlight {
+    border-color: rgb(229 185 92 / .40);
+    background: linear-gradient(135deg, rgb(229 185 92 / .10) 0%, var(--surface) 70%);
+  }
+
+  /* Collage card */
+  .collage-wrap {
+    background: #EFF1F4;
+    border-radius: var(--radius);
+    overflow: hidden;
+    padding: 10px;
+    margin-bottom: 14px;
+  }
+  .collage-wrap img {
+    width: 100%;
+    display: block;
+    border-radius: 12px;
+  }
+
+  /* Portfolio gallery */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  @media (min-width: 720px) {
+    .gallery { grid-template-columns: repeat(4, 1fr); }
+  }
+  .work-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .work-img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 22%;
+    display: block;
+    background: #0A0D12;
+  }
+  .work-body {
+    padding: 12px 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .work-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .work-title {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  /* Career filter chips */
+  .chip-row {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .tab-chip {
+    min-height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 140ms ease-out, color 140ms ease-out, transform 120ms ease-out;
+  }
+  .tab-chip.active {
+    background: var(--accent);
+    color: var(--accent-dark);
+    border-color: var(--accent);
+  }
+
+  /* Career grid */
+  .career-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 680px) {
+    .career-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 940px) {
+    .career-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .career-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .career-card.hidden { display: none; }
+  .career-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .career-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .career-list li {
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--text);
+    padding-left: 12px;
+    position: relative;
+  }
+  .career-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* Certifications */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 760px) {
+    .cert-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .cert-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 16px;
+    padding: 18px 18px 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .cert-badge {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .cert-title {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  .cert-issuer {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  /* CTA */
+  .cta {
+    margin-top: 30px;
+    background: linear-gradient(135deg, #1E2636 0%, #141821 100%);
+    border: 1px solid rgb(229 185 92 / .30);
+    border-radius: 24px;
+    padding: 28px 22px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .cta h2 {
+    margin: 0;
+    font-size: clamp(21px, 4vw, 26px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .cta p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .cta-phone {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--accent);
+    margin: 2px 0 0;
+    text-decoration: none;
+  }
+  .cta-email {
+    font-size: 14px;
+    color: var(--text);
+    text-decoration: none;
+    margin-bottom: 4px;
+  }
+  .cta-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .footer {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 12.5px;
+    color: #7E8799;
+    line-height: 1.7;
+  }
+  .footer strong { color: #A9B2C2; }
+  .footer a { color: #A9B2C2; text-decoration: none; }
+  .footer a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="topbar">
+    <a class="brand" href="#top">EVENT <span>HEROES</span></a>
+    <a class="top-call" href="tel:01031775060">섭외 문의</a>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <p class="hero-kicker">MC · SOUND · PRODUCTION</p>
+      <h1 class="hero-title">품격 있는 진행,<br>흐름이 살아나는 무대</h1>
+      <p class="hero-desc">
+        행사를 설계하고, 분위기를 디자인하는 MC이상민입니다.<br>
+        공식 기념식과 지역 축제부터 기업 송년회, 학교·체육행사, 가족행사까지 — 전문 MC 섭외가 가능합니다.
+      </p>
+      <div class="hero-badges">
+        <span class="hero-badge">전문 MC 섭외 가능</span>
+        <span class="hero-badge">행사기획 · 음향 · 장비</span>
+        <span class="hero-badge">충청권 · 경기권 전역</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="tel:01031775060">010-3177-5060 전화하기</a>
+        <a class="btn btn-secondary" href="#history">주요 진행이력 보기</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="mc_cut.jpg" alt="MC이상민 공식 프로필">
+    </div>
+  </section>
+
+  <!-- Region bar -->
+  <section class="region-bar" aria-label="주요 활동 지역">
+    <span class="region-label">주요 활동 지역</span>
+    <span class="region-list">청주 · 음성 · 진천 · 세종 · 안성 · 천안 · 아산</span>
+    <span class="region-more">충청권 · 경기권 전역 출장 가능</span>
+  </section>
+
+  <!-- Slogan -->
+  <section class="slogan-strip" aria-label="이벤트히어로즈 진행 원칙">
+    <p class="slogan">숫자보다 <span>현장</span>으로 증명합니다</p>
+    <p class="slogan-sub">공식 기념식 · 지역 축제 · 기업 행사 · 체육대회 · 가족행사까지, MC이상민이 직접 설계하고 진행합니다.</p>
+  </section>
+
+  <!-- Services -->
+  <section class="block" id="services">
+    <div class="sec-head">
+      <h2 class="sec-title">진행 및 섭외 안내</h2>
+      <p class="sec-sub">행사기획부터 음향·장비, 전문 MC 섭외까지 한 번에 준비합니다.</p>
+    </div>
+    <div class="service-grid">
+      <article class="service-card">
+        <div class="service-num">01</div>
+        <h3 class="service-title">행사기획 · 진행</h3>
+        <p class="service-desc">기획 · 진행 · 음향 · 장비를 원스톱으로. 공식 기념식, 지역 축제, 기업 행사, 체육대회, 가족행사까지 현장 흐름에 맞춰 설계합니다.</p>
+      </article>
+      <article class="service-card highlight">
+        <div class="service-num">02</div>
+        <h3 class="service-title">전문 MC 섭외 가능</h3>
+        <p class="service-desc">MC이상민 단독 섭외가 가능합니다. 공식행사부터 축제·송년회·운동회까지 품격 있는 진행과 현장 순발력으로 무대를 이끌어 갑니다.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-num">03</div>
+        <h3 class="service-title">음향 · 행사장비</h3>
+        <p class="service-desc">음향시스템 · 행사장비 렌탈, 식순 설계 및 현장 진행 컨설팅까지 지원합니다.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-num">04</div>
+        <h3 class="service-title">전문 강사 · 레크리에이션</h3>
+        <p class="service-desc">청소년 행사 · 방송 · 레크리에이션, MC 전문강사로 행사 운영과 진행을 돕습니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Portfolio Collage & Highlights -->
+  <section class="block" id="portfolio">
+    <div class="sec-head">
+      <h2 class="sec-title">현장 스케치</h2>
+      <p class="sec-sub">농다리 축제, 최태성 강사 토크콘서트, 충북 자원봉사자대회 등 전국 곳곳의 무대와 함께했습니다.</p>
+    </div>
+    <div class="collage-wrap">
+      <img src="collage.jpg" alt="MC이상민 주요 행사 진행 사진 모음">
+    </div>
+    <div class="gallery">
+      <article class="work-card">
+        <img class="work-img" src="profile.jpg" alt="스카이블루에셋 송년회 진행">
+        <div class="work-body">
+          <div class="work-tag">기업 송년회</div>
+          <h3 class="work-title">스카이블루에셋 26년 송년회</h3>
+        </div>
+      </article>
+      <article class="work-card">
+        <img class="work-img" src="work1.jpg" alt="자원봉사 토크콘서트 진행">
+        <div class="work-body">
+          <div class="work-tag">공식 토크콘서트</div>
+          <h3 class="work-title">자원봉사와 함께하는 토크콘서트</h3>
+        </div>
+      </article>
+      <article class="work-card">
+        <img class="work-img" src="work2.jpg" alt="지체장애인 명랑운동회 진행">
+        <div class="work-body">
+          <div class="work-tag">명랑운동회</div>
+          <h3 class="work-title">지체장애인 명랑운동회</h3>
+        </div>
+      </article>
+      <article class="work-card">
+        <img class="work-img" src="work3.jpg" alt="어린이 가족 Field Day 진행">
+        <div class="work-body">
+          <div class="work-tag">가족 레크리에이션</div>
+          <h3 class="work-title">어린이 · 가족 Field Day</h3>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Full Career History -->
+  <section class="block" id="history">
+    <div class="sec-head">
+      <h2 class="sec-title">주요 진행이력</h2>
+      <p class="sec-sub">분야를 눌러 원하시는 행사 이력만 빠르게 살펴보세요.</p>
+    </div>
+    <div class="chip-row" id="filterRow">
+      <button class="tab-chip active" type="button" data-cat="all">전체</button>
+      <button class="tab-chip" type="button" data-cat="official">공식행사</button>
+      <button class="tab-chip" type="button" data-cat="festival">지역축제</button>
+      <button class="tab-chip" type="button" data-cat="sports">체육행사</button>
+      <button class="tab-chip" type="button" data-cat="school">학교행사</button>
+      <button class="tab-chip" type="button" data-cat="etc">기업·기타</button>
+      <button class="tab-chip" type="button" data-cat="family">가족행사</button>
+    </div>
+
+    <div class="career-grid" id="careerGrid">
+      <div class="career-card" data-cat="official">
+        <h3 class="career-title">공식행사</h3>
+        <ul class="career-list">
+          <li>한국자유총연맹 충청북도지부 창립 70주년 기념식</li>
+          <li>제1회 충청북도 소상공인의날 기념식</li>
+          <li>제21회 충청북도 자원봉사자 한마음대회</li>
+          <li>세상을 바꾸는 시간V 충청북도 자원봉사센터</li>
+          <li>큰별쌤 최태성 강사 토크콘서트</li>
+        </ul>
+      </div>
+      <div class="career-card" data-cat="festival">
+        <h3 class="career-title">지역축제</h3>
+        <ul class="career-list">
+          <li>생거진천문화축제, 농다리 축제, 백곡참숯마실축제</li>
+          <li>청주 청원생명축제</li>
+          <li>보은 대추축제</li>
+          <li>괴산 김장축제</li>
+          <li>이천 장호원 복숭아 축제 · 호반써밋APT 축제 등</li>
+        </ul>
+      </div>
+      <div class="career-card" data-cat="sports">
+        <h3 class="career-title">체육행사</h3>
+        <ul class="career-list">
+          <li>LG에너지솔루션 체육대회</li>
+          <li>청주국공립어린이집연합체육대회</li>
+          <li>충청북도정신건강증진시설연합체육대회</li>
+          <li>진천군 청소년아카데미 선·후배 만남의 날</li>
+          <li>초등학교 운동회 · 체육대회</li>
+        </ul>
+      </div>
+      <div class="career-card" data-cat="school">
+        <h3 class="career-title">학교행사</h3>
+        <ul class="career-list">
+          <li>일신여자고등학교 임원 수련회 레크레이션</li>
+          <li>충북도립대학교 역량강화 리더십 캠프 레크레이션</li>
+          <li>우석대학교 진천캠퍼스 신입생 환영회</li>
+          <li>당진교육지원청 방송댄스 발표대회</li>
+          <li>충북보건과학대학교 외국인 유학생 페스티벌</li>
+        </ul>
+      </div>
+      <div class="career-card" data-cat="etc">
+        <h3 class="career-title">기업 · 기타행사</h3>
+        <ul class="career-list">
+          <li>한국소비자원 워크숍</li>
+          <li>충청북도 소상공인연합회 워크숍</li>
+          <li>충청북도 우수시장박람회 진천군의 날</li>
+          <li>기업 및 각종 단체 송년회 · 워크숍</li>
+          <li>각종 기독교 행사 진행</li>
+        </ul>
+      </div>
+      <div class="career-card" data-cat="family">
+        <h3 class="career-title">가족행사</h3>
+        <ul class="career-list">
+          <li>결혼식 사회</li>
+          <li>돌잔치 · 백일</li>
+          <li>칠순 · 팔순 연회</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section class="block" id="certifications">
+    <div class="sec-head">
+      <h2 class="sec-title">보유 자격사항</h2>
+      <p class="sec-sub">공연 · 행사 · 진행 전문 자격</p>
+    </div>
+    <div class="cert-grid">
+      <article class="cert-card">
+        <div class="cert-badge">CERT 01</div>
+        <h3 class="cert-title">공연기획전문가 1급</h3>
+        <p class="cert-issuer">한국자격검정평가진흥원 · 주무부처 문화체육관광부</p>
+      </article>
+      <article class="cert-card">
+        <div class="cert-badge">CERT 02</div>
+        <h3 class="cert-title">놀이체육 2급 지도사</h3>
+        <p class="cert-issuer">한국교육문화협회 (KECA)</p>
+      </article>
+      <article class="cert-card">
+        <div class="cert-badge">CERT 03</div>
+        <h3 class="cert-title">MC 전문강사</h3>
+        <p class="cert-issuer">한국기업교육개발원 · 한국직업능력개발원 승인</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>행사 및 섭외 문의</h2>
+    <p>날짜 · 장소 · 예상 인원만 편하게 알려주시면<br>행사에 꼭 맞는 기획과 진행을 안내해 드립니다.</p>
+    <a class="cta-phone" href="tel:01031775060">010-3177-5060</a>
+    <a class="cta-email" href="mailto:laugh558@naver.com">E-MAIL. laugh558@naver.com</a>
+    <a class="btn btn-primary" href="tel:01031775060">지금 바로 전화 문의하기</a>
+    <div class="cta-links">
+      <a class="btn btn-secondary" href="https://m.blog.naver.com/laugh558" target="_blank" rel="noopener">네이버 블로그</a>
+      <a class="btn btn-secondary" href="https://www.instagram.com/eventherose_2015" target="_blank" rel="noopener">인스타그램 @eventherose_2015</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <strong>이벤트히어로즈 (EVENT HEROES)</strong> · 대표 MC이상민<br>
+    MC · SOUND · PRODUCTION | 청주 · 음성 · 진천 · 세종 · 안성 · 천안 · 아산 · 충청권·경기권 전역 출장 가능<br>
+    <a href="https://m.blog.naver.com/laugh558" target="_blank" rel="noopener">네이버 블로그</a> ·
+    <a href="https://www.instagram.com/eventherose_2015" target="_blank" rel="noopener">인스타그램 @eventherose_2015</a> ·
+    <a href="mailto:laugh558@naver.com">laugh558@naver.com</a>
+  </footer>
+</div>
+
+<script>
+(function() {
+  const buttons = document.querySelectorAll('#filterRow .tab-chip');
+  const cards = document.querySelectorAll('#careerGrid .career-card');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.cat;
+      buttons.forEach(b => b.classList.toggle('active', b === btn));
+      cards.forEach(c => c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat));
+    });
+  });
+})();
+</script>
+</body>
+</html>
