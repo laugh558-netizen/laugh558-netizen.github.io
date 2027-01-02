@@ -731,6 +731,182 @@
     }
   }
 
+  /* ===== 1-second silent wedding intro overlay ===== */
+  .wedding-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background:
+      radial-gradient(72% 48% at 50% 44%, #FFFFFF 0%, rgb(255 255 255 / 0) 72%),
+      linear-gradient(180deg, #FDFBF7 0%, #F7F2E9 100%);
+    color: var(--ink);
+    text-align: center;
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity .45s ease;
+    isolation: isolate;
+    /* CSS-only fail-safe: the overlay fades itself out even if JS timers never run */
+    animation: wi-safety .01s linear 2s forwards;
+  }
+  @keyframes wi-safety { to { opacity: 0; visibility: hidden; } }
+  .wedding-intro.is-fading { opacity: 0; pointer-events: none; }
+  .wi-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 100%;
+    padding: 6px 4px;
+    animation: wi-in .3s cubic-bezier(.22, .61, .36, 1) both;
+  }
+  @keyframes wi-in {
+    from { opacity: .78; transform: translateY(5px) scale(.985); }
+    to { opacity: 1; transform: none; }
+  }
+  .wi-orn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .wi-orn-sm { margin: 14px 0 12px; gap: 7px; }
+  .wi-rule {
+    display: block;
+    width: 34px;
+    height: 1px;
+    background: linear-gradient(90deg, rgb(201 164 92 / 0), #C9A45C);
+  }
+  .wi-diamond + .wi-rule { background: linear-gradient(90deg, #C9A45C, rgb(201 164 92 / 0)); }
+  .wi-rule-short { width: 22px; }
+  .wi-diamond {
+    display: block;
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 1px;
+    transform: rotate(45deg);
+    background: linear-gradient(135deg, #D9B979 0%, #A67C37 100%);
+  }
+  .wi-diamond-sm { width: 6px; height: 6px; }
+  .wi-en {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.42em;
+    text-indent: 0.42em;
+    color: var(--gold);
+  }
+  .wi-desk {
+    margin: 9px 0 0;
+    font-size: clamp(25px, 8.2vw, 40px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: 0.16em;
+    text-indent: 0.16em;
+    color: var(--ink);
+    /* gentle champagne shimmer sweeping across the lettering */
+    background-image: linear-gradient(100deg, #1F2937 0%, #1F2937 36%, #C9A45C 50%, #1F2937 64%, #1F2937 100%);
+    background-size: 260% 100%;
+    background-position: 110% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: wi-in .3s cubic-bezier(.22, .61, .36, 1) both, wi-text-shine .78s ease-in-out .04s both;
+  }
+  @keyframes wi-text-shine {
+    from { background-position: 110% 0; }
+    to { background-position: -30% 0; }
+  }
+  .wi-ko {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-indent: 0.16em;
+    color: var(--gold-ink);
+  }
+
+  /* ===== Optional wedding BGM toggle pill ===== */
+  .hero-tools {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 0 10px;
+  }
+  .bgm-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 0 13px 0 12px;
+    border: 1px solid var(--gold-line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--gold-ink);
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+    box-shadow: 0 4px 14px rgb(166 124 55 / .10);
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .1s ease;
+  }
+  .bgm-pill:hover { border-color: var(--gold-2); box-shadow: 0 6px 16px rgb(166 124 55 / .16); }
+  .bgm-pill:active { transform: scale(.96); }
+  .bgm-pill:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .bgm-note { font-size: 14px; line-height: 1; color: var(--gold); }
+  .bgm-eq {
+    display: none;
+    width: 14px;
+    height: 13px;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .bgm-eq i {
+    display: block;
+    width: 2.6px;
+    height: 100%;
+    border-radius: 2px;
+    background: var(--gold);
+    transform-origin: center bottom;
+    transform: scaleY(.4);
+  }
+  .bgm-pill[aria-pressed="true"] .bgm-note { display: none; }
+  .bgm-pill[aria-pressed="true"] .bgm-eq { display: inline-flex; }
+  .bgm-pill[aria-pressed="true"] .bgm-eq i { animation: bgm-eq .86s ease-in-out infinite; }
+  .bgm-pill[aria-pressed="true"] .bgm-eq i:nth-child(1) { animation-duration: .86s; animation-delay: -.3s; }
+  .bgm-pill[aria-pressed="true"] .bgm-eq i:nth-child(2) { animation-duration: .66s; animation-delay: -.5s; }
+  .bgm-pill[aria-pressed="true"] .bgm-eq i:nth-child(3) { animation-duration: .96s; animation-delay: -.15s; }
+  @keyframes bgm-eq {
+    0%, 100% { transform: scaleY(.32); }
+    28% { transform: scaleY(1); }
+    52% { transform: scaleY(.55); }
+    76% { transform: scaleY(.84); }
+  }
+  .bgm-pill[aria-pressed="true"] {
+    border-color: var(--gold-2);
+    background: linear-gradient(180deg, #FDF9F1 0%, #F8EFDD 100%);
+    color: var(--gold-ink);
+    box-shadow: 0 6px 18px rgb(166 124 55 / .18), inset 0 0 0 1px rgb(201 164 92 / .28);
+  }
+  .bgm-pill[data-state="error"] {
+    opacity: .55;
+    cursor: default;
+    box-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wedding-intro { display: none !important; }
+    .bgm-pill[aria-pressed="true"] .bgm-eq i { animation: none; transform: scaleY(.7); }
+  }
+
   /* Print-only single-page A4 cue sheet */
   .print-sheet { display: none; }
 
@@ -741,6 +917,8 @@
 
   @media print {
     @page { size: A4 portrait; margin: 10mm 11mm; }
+    #weddingIntro,
+    #weddingBgmBtn { display: none !important; }
     html, body {
       background: #fff !important;
       margin: 0 !important;
@@ -893,6 +1071,17 @@
 </head>
 <body>
 
+<!-- 1-second silent luxury logo intro (auto-fades; never blocks clicks) -->
+<div class="wedding-intro" id="weddingIntro" aria-hidden="true">
+  <div class="wi-inner">
+    <div class="wi-orn" aria-hidden="true"><span class="wi-rule"></span><span class="wi-diamond"></span><span class="wi-rule"></span></div>
+    <p class="wi-en">EVENT HEROES</p>
+    <p class="wi-desk">WEDDING DESK</p>
+    <div class="wi-orn wi-orn-sm" aria-hidden="true"><span class="wi-rule wi-rule-short"></span><span class="wi-diamond wi-diamond-sm"></span><span class="wi-rule wi-rule-short"></span></div>
+    <p class="wi-ko">이벤트히어로즈 웨딩 상담실</p>
+  </div>
+</div>
+
 <div class="top-line" aria-hidden="true"></div>
 
 <div class="topbar">
@@ -903,6 +1092,13 @@
 </div>
 
 <header class="hero container">
+  <div class="hero-tools">
+    <button class="bgm-pill" id="weddingBgmBtn" type="button" aria-label="웨딩 배경음악 재생" aria-pressed="false">
+      <span class="bgm-note" aria-hidden="true">♫</span>
+      <span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="bgm-label">음악</span>
+    </button>
+  </div>
   <p class="hero-kicker">EVENT HEROES · WEDDING DESK</p>
   <h1>웨딩 식순 체크리스트</h1>
   <p class="hero-sub">포레스트한울웨딩홀 맞춤 상담표</p>
@@ -1343,6 +1539,9 @@
 
 <!-- Print-only single-page A4 cue sheet (filled by JS, shown only in @media print) -->
 <div class="print-sheet" id="printSheet" aria-hidden="true"></div>
+
+<!-- Optional wedding BGM (starts paused; loads only on tap; looped) -->
+<audio id="weddingBgmAudio" src="wedding-bgm.mp3" loop preload="none"></audio>
 
 <script>
 (function () {
@@ -2477,6 +2676,118 @@
   if (imgBtn) imgBtn.addEventListener('click', generateCueImage);
   if (dockImgBtn) dockImgBtn.addEventListener('click', generateCueImage);
   if (pdfBtn) pdfBtn.addEventListener('click', savePdf);
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  // ── 1-second silent wedding intro (auto-fades; skipped for reduced motion) ──
+  var intro = document.getElementById('weddingIntro');
+  if (intro) {
+    var reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    var introGone = false;
+    var hideIntro = function () {
+      if (introGone) return;
+      introGone = true;
+      intro.hidden = true;
+      if (intro.parentNode) intro.parentNode.removeChild(intro);
+    };
+    if (reduce) {
+      hideIntro();
+    } else {
+      // 0.8s gentle hold/shimmer, then 0.45s smooth fade-out
+      setTimeout(function () { intro.classList.add('is-fading'); }, 800);
+      setTimeout(hideIntro, 1265);
+      // fail-safe: the overlay can never stay stuck over the page
+      setTimeout(hideIntro, 2000);
+    }
+  }
+
+  // ── Optional wedding BGM toggle (no autoplay; loads only on tap) ──
+  var btn = document.getElementById('weddingBgmBtn');
+  var audio = document.getElementById('weddingBgmAudio');
+  if (btn && audio) {
+    var label = btn.querySelector('.bgm-label');
+    var TARGET = 0.55;
+    var FADE_MS = 800;
+    var fadeTimer = 0;
+    var failed = false;
+
+    function stopFade() {
+      if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = 0; }
+    }
+
+    function setUI(playing) {
+      btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      btn.setAttribute('aria-label', playing ? '웨딩 배경음악 정지' : '웨딩 배경음악 재생');
+      if (label) label.textContent = playing ? '재생 중' : '음악';
+    }
+
+    function markError() {
+      if (failed) return;
+      failed = true;
+      stopFade();
+      btn.dataset.state = 'error';
+      setUI(false);
+      btn.setAttribute('aria-label', '배경음악을 불러올 수 없습니다');
+    }
+
+    function fadeIn() {
+      stopFade();
+      try { audio.volume = 0; } catch (e) {}
+      var t0 = Date.now();
+      var step = function () {
+        var k = Math.min(1, (Date.now() - t0) / FADE_MS);
+        var eased = 1 - Math.pow(1 - k, 2);
+        try { audio.volume = Math.min(1, Math.max(0, TARGET * eased)); } catch (e) {}
+        if (k >= 1) {
+          stopFade();
+          try { audio.volume = TARGET; } catch (e) {}
+        }
+      };
+      fadeTimer = setInterval(step, 30);
+      step();
+    }
+
+    function playBgm() {
+      if (failed) return;
+      try { audio.volume = 0; } catch (e) {}
+      var p;
+      try { p = audio.play(); } catch (err) { markError(); return; }
+      if (p && typeof p.then === 'function') {
+        p.then(function () {
+          if (audio.paused) return;
+          fadeIn();
+          setUI(true);
+        }, function () {
+          stopFade();
+          setUI(false);
+          if (audio.error) markError();
+        });
+      } else {
+        fadeIn();
+        setUI(true);
+      }
+    }
+
+    btn.addEventListener('click', function () {
+      if (failed) return;
+      if (audio.paused || audio.ended) {
+        playBgm();
+      } else {
+        stopFade();
+        audio.pause();
+        setUI(false);
+      }
+    });
+
+    audio.addEventListener('play', function () { if (!failed) setUI(true); });
+    audio.addEventListener('pause', function () { if (!failed) setUI(false); });
+    audio.addEventListener('error', function () { markError(); });
+  }
 })();
 </script>
 
