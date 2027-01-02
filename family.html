@@ -396,7 +396,7 @@
     color: var(--accent-ink);
   }
 
-  /* 돌잡이 추첨 선물 8종 */
+  /* 돌잡이 추첨 선물 9종 */
   .prizes {
     list-style: none;
     margin: 12px 0 0;
@@ -1048,6 +1048,91 @@
     color: var(--subtle);
   }
 
+  /* 사전 미팅 안내 (돌잔치·고희연·산수연 공통) */
+  .meeting-note {
+    margin: 0 0 16px;
+    padding: 11px 13px;
+    border: 1px solid var(--accent-line);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    background: var(--accent-tint);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    color: var(--accent-ink);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  /* 돌잔치 전용 체크리스트 */
+  .dol-extra {
+    margin-top: 16px;
+    padding: 13px 12px 15px;
+    border: 1px solid var(--blue-line);
+    border-radius: 16px;
+    background: var(--blue-tint);
+  }
+  .dol-extra-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 12px;
+  }
+  .dol-extra-badge {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+  }
+  .dol-extra-title {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--blue-ink);
+  }
+  .chips-dol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .dol-extra .chip { font-size: 13.5px; min-height: 44px; padding: 8px 6px; line-height: 1.25; }
+  .dol-extra .chip-consent { min-height: 44px; padding: 9px 12px; font-size: 13.5px; }
+  #dolEventMemo { min-height: 78px; }
+
+  .quiz-card {
+    padding: 12px 12px 13px;
+    border: 1px solid var(--blue-line);
+    border-radius: 14px;
+    background: #fff;
+  }
+  .quiz-head { margin: 0 0 10px; }
+  .quiz-title {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--blue-ink);
+  }
+  .quiz-sub {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--subtle);
+  }
+  .quiz-list { display: grid; gap: 8px; }
+  .quiz-item { display: grid; gap: 6px; min-width: 0; }
+  .chip-quiz { min-height: 42px; font-size: 13.5px; }
+  .quiz-answer[type="text"] { min-height: 44px; font-size: 15px; padding: 0 12px; }
+  .quiz-item textarea { min-height: 86px; font-size: 15px; padding: 10px 12px; line-height: 1.6; }
+
   /* Export card */
   .export-card {
     margin-top: 14px;
@@ -1320,6 +1405,7 @@
       color: #0F172A;
     }
     .ps-when { margin: 1.8mm 0 0; font-size: 10.5pt; font-weight: 700; color: var(--ps-ink); }
+    .ps-notice { margin: 1.1mm 0 0; font-size: 8.3pt; font-weight: 600; letter-spacing: -0.005em; color: var(--ps-ink); }
     .ps-info {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1389,6 +1475,59 @@
     }
     .ps-steps strong { display: block; font-size: 9.8pt; font-weight: 800; letter-spacing: -0.01em; color: #0F172A; }
     .ps-steps em { display: block; margin-top: 0.2mm; font-style: normal; font-size: 8.2pt; font-weight: 500; color: #64748B; }
+    .ps-dol { margin-top: 2mm; break-inside: avoid; }
+    .ps-dol .ps-sec { margin: 0 0 1.1mm; }
+    .ps-dol-table { width: 100%; border-collapse: collapse; }
+    .ps-dol-table tr { break-inside: avoid; }
+    .ps-dol-table th {
+      width: 27mm;
+      padding: 0.9mm 3mm 0.9mm 0;
+      text-align: left;
+      vertical-align: top;
+      font-size: 8.4pt;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ps-ink);
+      border-top: 0.5pt solid var(--ps-line);
+    }
+    .ps-dol-table td {
+      padding: 0.85mm 0;
+      vertical-align: top;
+      border-top: 0.5pt solid var(--ps-line);
+    }
+    .ps-dol-table tr:first-child th, .ps-dol-table tr:first-child td { border-top: 0.9pt solid var(--ps-line); }
+    .ps-dol-table tr:last-child th, .ps-dol-table tr:last-child td { border-bottom: 0.9pt solid var(--ps-line); }
+    .ps-dol-table .ps-val {
+      font-size: 9.4pt;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #0F172A;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .ps-dol-table .ps-val.is-empty { color: #9CA3AF; font-weight: 600; }
+    .ps-dol-memo {
+      display: block;
+      margin-top: 0.4mm;
+      font-size: 8.2pt;
+      font-weight: 500;
+      line-height: 1.45;
+      color: #64748B;
+      white-space: pre-line;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .ps-q {
+      display: block;
+      font-size: 9.1pt;
+      font-weight: 600;
+      line-height: 1.45;
+      color: #0F172A;
+      white-space: pre-line;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .ps-q + .ps-q { margin-top: 0.3mm; }
     .ps-notes { margin-top: 2.6mm; break-inside: avoid; }
     .ps-notes h2 {
       margin: 0 0 1.3mm;
@@ -1566,9 +1705,10 @@
               <li><span class="prize-n" aria-hidden="true">③</span>장거리</li>
               <li><span class="prize-n" aria-hidden="true">④</span>최연소상</li>
               <li><span class="prize-n" aria-hidden="true">⑤</span>가위·바위·보</li>
-              <li><span class="prize-n" aria-hidden="true">⑥</span>럭셔리상</li>
-              <li class="wide"><span class="prize-n" aria-hidden="true">⑦</span>행운의 자리상</li>
-              <li class="wide"><span class="prize-n" aria-hidden="true">⑧</span><span><strong>주인공 관련 퀴즈</strong><em>치아 수, 생일, 혈액형, 태어난 몸무게</em></span></li>
+              <li><span class="prize-n" aria-hidden="true">⑥</span>아빠를 이겨라</li>
+              <li><span class="prize-n" aria-hidden="true">⑦</span>럭셔리상</li>
+              <li><span class="prize-n" aria-hidden="true">⑧</span>행운의 자리상</li>
+              <li class="wide"><span class="prize-n" aria-hidden="true">⑨</span><span><strong>주인공 관련 퀴즈</strong><em>생일, 치아 수, 혈액형, 태어난·현재 몸무게, 직접 만든 퀴즈</em></span></li>
             </ul>
           </div>
         </li>
@@ -1826,6 +1966,7 @@
     </header>
 
     <div class="apply-card">
+      <p class="meeting-note" role="note">※ 돌잔치·고희연·산수연 모두 행사 시작 전, 현장에서 별도 사전 미팅을 진행합니다.</p>
       <div class="field">
         <span class="f-label" id="eventTypeLabel">행사 구분</span>
         <div class="chips" data-group="eventType" role="radiogroup" aria-labelledby="eventTypeLabel">
@@ -1876,6 +2017,86 @@
           <button class="chip" type="button" role="radio" aria-checked="false" data-value="상담 후 추천">상담 후 추천</button>
         </div>
         <p class="style-helper">원하시는 스타일을 알려 주시면 행사 일정에 맞춰 최적의 전문 MC가 배정됩니다.</p>
+      </div>
+
+      <!-- 돌잔치 전용 체크리스트 (행사 구분 = 돌잔치일 때만 표시) -->
+      <div class="dol-extra" id="dolExtra">
+        <div class="dol-extra-head">
+          <span class="dol-extra-badge">돌잔치 전용</span>
+          <p class="dol-extra-title">돌잡이 이벤트 · 퀴즈 · 복돈 · 인사말 체크</p>
+        </div>
+
+        <div class="field">
+          <span class="f-label" id="dolEventsLabel">돌잡이 추첨 선물 · 이벤트 <span class="opt">복수 선택 가능</span></span>
+          <div class="chips chips-dol" data-group="dolEvents" role="group" aria-labelledby="dolEventsLabel">
+            <button class="chip" type="button" role="checkbox" aria-checked="false" data-value="쪽집게상 (필수)">쪽집게상 (필수)</button>
+            <button class="chip" type="button" role="checkbox" aria-checked="false" data-value="아차상">아차상</button>
+            <button class="chip" type="button" role="checkbox" aria-checked="false" data-value="장거리">장거리</button>
+            <button class="chip" type="button" role="checkbox" aria-checked="false" data-value="최연소상">최연소상</button>
+            <button class="chip" type="button" role="checkbox" aria-checked="false" data-value="가위·바위·보">가위·바위·보</button>
+            <button class="chip" type="button" role="checkbox" aria-checked="false" data-value="아빠를 이겨라">아빠를 이겨라</button>
+            <button class="chip" type="button" role="checkbox" aria-checked="false" data-value="럭셔리상">럭셔리상</button>
+            <button class="chip" type="button" role="checkbox" aria-checked="false" data-value="행운의 자리상">행운의 자리상</button>
+            <button class="chip" type="button" role="checkbox" aria-checked="false" data-value="주인공 관련 퀴즈">주인공 관련 퀴즈</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="dolEventMemo">이벤트 메모 <span class="opt">선택</span></label>
+          <textarea id="dolEventMemo" data-save rows="2" placeholder="예: 선물 개수, 이벤트 순서 변경, 중복 수령 가능 여부 등"></textarea>
+        </div>
+
+        <div class="field quiz-card" id="dolQuizCard" hidden>
+          <div class="quiz-head">
+            <span class="quiz-title" id="dolQuizTitle">주인공 관련 퀴즈 항목 · 정답</span>
+            <span class="quiz-sub">체크한 항목만 정답을 적어 주세요 · 복수 선택 가능</span>
+          </div>
+          <div class="quiz-list" role="group" aria-labelledby="dolQuizTitle">
+            <div class="quiz-item">
+              <button class="chip chip-consent chip-quiz" type="button" role="checkbox" aria-checked="false" data-quiz-toggle="birth">생일</button>
+              <input class="quiz-answer" type="text" id="quizBirth" data-save aria-label="생일 정답" placeholder="예: 2026년 5월 15일" autocomplete="off" hidden>
+            </div>
+            <div class="quiz-item">
+              <button class="chip chip-consent chip-quiz" type="button" role="checkbox" aria-checked="false" data-quiz-toggle="teeth">치아 수</button>
+              <input class="quiz-answer" type="text" id="quizTeeth" data-save aria-label="치아 수 정답" placeholder="예: 6개" autocomplete="off" hidden>
+            </div>
+            <div class="quiz-item">
+              <button class="chip chip-consent chip-quiz" type="button" role="checkbox" aria-checked="false" data-quiz-toggle="blood">혈액형</button>
+              <input class="quiz-answer" type="text" id="quizBlood" data-save aria-label="혈액형 정답" placeholder="예: A형" autocomplete="off" hidden>
+            </div>
+            <div class="quiz-item">
+              <button class="chip chip-consent chip-quiz" type="button" role="checkbox" aria-checked="false" data-quiz-toggle="birthWeight">태어난 몸무게</button>
+              <input class="quiz-answer" type="text" id="quizBirthWeight" data-save aria-label="태어난 몸무게 정답" placeholder="예: 3.2kg" autocomplete="off" hidden>
+            </div>
+            <div class="quiz-item">
+              <button class="chip chip-consent chip-quiz" type="button" role="checkbox" aria-checked="false" data-quiz-toggle="nowWeight">현재 몸무게</button>
+              <input class="quiz-answer" type="text" id="quizNowWeight" data-save aria-label="현재 몸무게 정답" placeholder="예: 9.8kg" autocomplete="off" hidden>
+            </div>
+            <div class="quiz-item">
+              <button class="chip chip-consent chip-quiz" type="button" role="checkbox" aria-checked="false" data-quiz-toggle="custom">직접 만든 퀴즈</button>
+              <textarea id="quizCustom" data-save rows="2" aria-label="직접 만든 퀴즈 문제와 정답" placeholder="예: 문제: 엄마·아빠 처음 만난 곳 / 정답: 대학교 동아리" hidden></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="f-label" id="dolMoneyLabel">돌잡이 복돈 방식 <span class="opt">택 1</span></span>
+          <div class="chips chips-consent" data-group="dolMoney" role="radiogroup" aria-labelledby="dolMoneyLabel">
+            <button class="chip chip-consent" type="button" role="radio" aria-checked="false" data-value="미리 준비해서 진행">미리 준비해서 진행</button>
+            <button class="chip chip-consent" type="button" role="radio" aria-checked="false" data-value="행사 진행 중 복돈 걷기">행사 진행 중 복돈 걷기</button>
+            <button class="chip chip-consent" type="button" role="radio" aria-checked="false" data-value="복돈 없음 / 별도 협의">복돈 없음 / 별도 협의</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="f-label" id="dolSpeechLabel">엄마·아빠 인사말 <span class="opt">복수 선택 가능</span></span>
+          <div class="chips chips-consent" data-group="dolSpeech" role="group" aria-labelledby="dolSpeechLabel">
+            <button class="chip chip-consent" type="button" role="checkbox" aria-checked="false" data-value="아빠">아빠</button>
+            <button class="chip chip-consent" type="button" role="checkbox" aria-checked="false" data-value="엄마">엄마</button>
+            <button class="chip chip-consent" type="button" role="checkbox" aria-checked="false" data-value="생략">생략</button>
+          </div>
+          <p class="consent-helper">보통 아빠가 하시지만, 엄마·아빠 모두 선택하실 수 있습니다. (생략 선택 시 나머지는 해제됩니다)</p>
+        </div>
       </div>
 
       <div class="field">
@@ -1980,6 +2201,23 @@
     '동의 (원본 활용 가능)',
     '비동의 (홍보 활용 안 함)'
   ];
+  var NOTICE_TEXT = '돌잔치·고희연·산수연 모두 행사 시작 전, 현장에서 별도 사전 미팅을 진행합니다.';
+  var DOL_EVENT_DEFAULT = '쪽집게상 (필수)';
+  var DOL_EVENTS = [
+    '쪽집게상 (필수)', '아차상', '장거리', '최연소상', '가위·바위·보',
+    '아빠를 이겨라', '럭셔리상', '행운의 자리상', '주인공 관련 퀴즈'
+  ];
+  var DOL_QUIZ_EVENT = '주인공 관련 퀴즈';
+  var DOL_MONEY = ['미리 준비해서 진행', '행사 진행 중 복돈 걷기', '복돈 없음 / 별도 협의'];
+  var DOL_SPEECH = ['아빠', '엄마', '생략'];
+  var DOL_QUIZ = [
+    { key: 'birth', label: '생일', id: 'quizBirth' },
+    { key: 'teeth', label: '치아 수', id: 'quizTeeth' },
+    { key: 'blood', label: '혈액형', id: 'quizBlood' },
+    { key: 'birthWeight', label: '태어난 몸무게', id: 'quizBirthWeight' },
+    { key: 'nowWeight', label: '현재 몸무게', id: 'quizNowWeight' },
+    { key: 'custom', label: '직접 만든 퀴즈', id: 'quizCustom' }
+  ];
   var TIMELINES = {
     '돌잔치': [
       ['안내멘트', '행운권 추첨 및 시작 안내'],
@@ -1988,7 +2226,7 @@
       ['촛불 점화 및 생일 축하 노래', ''],
       ['돌잡이 용품 소개', ''],
       ['돌잡이 진행', '“○○아~ 잡아라~”'],
-      ['돌잡이 추첨 선물 이벤트', '쪽집게상·아차상·장거리·가위바위보·퀴즈 등 8종'],
+      ['돌잡이 추첨 선물 이벤트', '쪽집게상·아차상·장거리·가위바위보·아빠를 이겨라·퀴즈 등 9종'],
       ['엄마·아빠 인사말', ''],
       ['마무리 (사회자)', '']
     ],
@@ -2105,6 +2343,10 @@
   });
   var fields = Array.prototype.slice.call(document.querySelectorAll('[data-save]'));
   var sel = { eventType: '', style: '', consent: '' };
+  var dolSel = { events: [DOL_EVENT_DEFAULT], quiz: {}, money: '', speech: [] };
+  var dolExtra = $('dolExtra');
+  var dolQuizCard = $('dolQuizCard');
+  var quizToggles = Array.prototype.slice.call(document.querySelectorAll('[data-quiz-toggle]'));
   var previewEl = $('summaryPreview');
   var copyBtn = $('copyBtn');
   var copyLabel = $('copyLabel');
@@ -2122,6 +2364,61 @@
       var on = chip.getAttribute('data-value') === sel[name];
       chip.setAttribute('aria-checked', on ? 'true' : 'false');
     });
+  }
+
+  /* ---------- 돌잔치 전용 체크리스트 ---------- */
+  function dolVisible() { return sel.eventType === '돌잔치'; }
+
+  function paintDol() {
+    var showDol = dolVisible();
+    if (dolExtra) dolExtra.hidden = !showDol;
+    (groups.dolEvents || []).forEach(function (chip) {
+      var on = dolSel.events.indexOf(chip.getAttribute('data-value')) >= 0;
+      chip.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    (groups.dolMoney || []).forEach(function (chip) {
+      var on = chip.getAttribute('data-value') === dolSel.money;
+      chip.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    (groups.dolSpeech || []).forEach(function (chip) {
+      var on = dolSel.speech.indexOf(chip.getAttribute('data-value')) >= 0;
+      chip.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    var quizOpen = showDol && dolSel.events.indexOf(DOL_QUIZ_EVENT) >= 0;
+    if (dolQuizCard) dolQuizCard.hidden = !quizOpen;
+    DOL_QUIZ.forEach(function (it) {
+      var on = !!dolSel.quiz[it.key];
+      var input = $(it.id);
+      if (input) input.hidden = !on;
+    });
+    quizToggles.forEach(function (btn) {
+      var on = !!dolSel.quiz[btn.getAttribute('data-quiz-toggle')];
+      btn.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  }
+
+  function restoreDol(draft) {
+    var evs = Array.isArray(draft.dolEvents)
+      ? DOL_EVENTS.filter(function (x) { return draft.dolEvents.indexOf(x) >= 0; })
+      : [DOL_EVENT_DEFAULT];
+    dolSel.events = evs;
+    dolSel.quiz = {};
+    var q = (draft.dolQuiz && typeof draft.dolQuiz === 'object') ? draft.dolQuiz : {};
+    DOL_QUIZ.forEach(function (it) { dolSel.quiz[it.key] = !!q[it.key]; });
+    dolSel.money = DOL_MONEY.indexOf(draft.dolMoney) >= 0 ? draft.dolMoney : '';
+    dolSel.speech = Array.isArray(draft.dolSpeech)
+      ? DOL_SPEECH.filter(function (x) { return draft.dolSpeech.indexOf(x) >= 0; })
+      : [];
+  }
+
+  function dolData() {
+    var events = DOL_EVENTS.filter(function (x) { return dolSel.events.indexOf(x) >= 0; });
+    var quiz = [];
+    DOL_QUIZ.forEach(function (it) {
+      if (dolSel.quiz[it.key]) quiz.push({ label: it.label, answer: v(it.id) });
+    });
+    var speech = DOL_SPEECH.filter(function (x) { return dolSel.speech.indexOf(x) >= 0; });
+    return { events: events, memo: v('dolEventMemo'), quiz: quiz, money: dolSel.money, speech: speech };
   }
 
   function v(id) {
@@ -2149,7 +2446,22 @@
       hero: v('hero'),
       applicant: v('applicant'),
       phone: v('phone'),
-      memo: v('memo')
+      memo: v('memo'),
+      dolEventMemo: v('dolEventMemo'),
+      quizBirth: v('quizBirth'),
+      quizTeeth: v('quizTeeth'),
+      quizBlood: v('quizBlood'),
+      quizBirthWeight: v('quizBirthWeight'),
+      quizNowWeight: v('quizNowWeight'),
+      quizCustom: v('quizCustom'),
+      dolEvents: DOL_EVENTS.filter(function (x) { return dolSel.events.indexOf(x) >= 0; }),
+      dolQuiz: (function () {
+        var o = {};
+        DOL_QUIZ.forEach(function (it) { o[it.key] = !!dolSel.quiz[it.key]; });
+        return o;
+      })(),
+      dolMoney: dolSel.money,
+      dolSpeech: DOL_SPEECH.filter(function (x) { return dolSel.speech.indexOf(x) >= 0; })
     };
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
   }
@@ -2191,6 +2503,7 @@
       consentDeny: consent === CONSENTS[2],
       consentSelected: consent !== '미선택',
       memo: v('memo'),
+      dol: ev === '돌잔치' ? dolData() : null,
       steps: TIMELINES[ev] || TIMELINES['돌잔치']
     };
   }
@@ -2214,10 +2527,34 @@
     for (var i = 0; i < d.steps.length; i++) {
       out.push(' ' + (i + 1) + '. ' + d.steps[i][0] + (d.steps[i][1] ? ' — ' + d.steps[i][1] : ''));
     }
+    if (d.dol) {
+      out.push('');
+      out.push('▶ 돌잡이 추첨 선물 · 이벤트');
+      out.push(' ' + (d.dol.events.length ? d.dol.events.join(' · ') : '선택 없음'));
+      if (d.dol.memo) {
+        var mlines = d.dol.memo.split(/\r?\n/);
+        out.push(' · 이벤트 메모: ' + mlines[0]);
+        for (var mi = 1; mi < mlines.length; mi++) out.push('   ' + mlines[mi]);
+      }
+      out.push('');
+      out.push('▶ 주인공 관련 퀴즈 항목 · 정답');
+      if (d.dol.quiz.length) {
+        for (var qi = 0; qi < d.dol.quiz.length; qi++) {
+          var qz = d.dol.quiz[qi];
+          out.push(' ' + (qi + 1) + '. ' + qz.label + ' — ' + (qz.answer ? qz.answer.replace(/\r?\n/g, ' / ') : '정답 미입력'));
+        }
+      } else {
+        out.push(' 선택 없음');
+      }
+      out.push('');
+      out.push('▶ 돌잡이 복돈 방식: ' + (d.dol.money || '미선택'));
+      out.push('▶ 엄마·아빠 인사말: ' + (d.dol.speech.length ? d.dol.speech.join(' · ') : '미선택'));
+    }
     out.push('');
     out.push('▶ 진행 요청 · 특별 메모');
     out.push(d.memo || '전달사항 없음');
     out.push('');
+    out.push('※ ' + NOTICE_TEXT);
     out.push('※ ' + DESK_LINE);
     return out.join('\n');
   }
@@ -2227,6 +2564,7 @@
   }
 
   function onChange() {
+    paintDol();
     saveDraft();
     renderPreview();
   }
@@ -2236,9 +2574,14 @@
     sel.eventType = tabEvent(html.getAttribute('data-tab') || 'dol');
     sel.style = '';
     sel.consent = '';
+    dolSel.events = [DOL_EVENT_DEFAULT];
+    dolSel.quiz = {};
+    dolSel.money = '';
+    dolSel.speech = [];
     paintGroup('eventType');
     paintGroup('style');
     paintGroup('consent');
+    paintDol();
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
     renderPreview();
     showToast('입력 내용을 초기화했습니다');
@@ -2264,6 +2607,45 @@
   fields.forEach(function (f) {
     f.addEventListener('input', onChange);
     f.addEventListener('change', onChange);
+  });
+  (groups.dolEvents || []).forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var val = chip.getAttribute('data-value');
+      var idx = dolSel.events.indexOf(val);
+      if (idx >= 0) dolSel.events.splice(idx, 1);
+      else dolSel.events.push(val);
+      onChange();
+    });
+  });
+  (groups.dolMoney || []).forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var val = chip.getAttribute('data-value');
+      dolSel.money = (dolSel.money === val) ? '' : val;
+      onChange();
+    });
+  });
+  (groups.dolSpeech || []).forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var val = chip.getAttribute('data-value');
+      if (val === '생략') {
+        dolSel.speech = (dolSel.speech.indexOf('생략') >= 0) ? [] : ['생략'];
+      } else {
+        var withoutShort = dolSel.speech.filter(function (x) { return x !== '생략'; });
+        if (withoutShort.indexOf(val) >= 0) {
+          dolSel.speech = withoutShort.filter(function (x) { return x !== val; });
+        } else {
+          dolSel.speech = withoutShort.concat([val]);
+        }
+      }
+      onChange();
+    });
+  });
+  quizToggles.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-quiz-toggle');
+      dolSel.quiz[key] = !dolSel.quiz[key];
+      onChange();
+    });
   });
   var resetBtn = $('resetBtn');
   if (resetBtn) resetBtn.addEventListener('click', resetAll);
@@ -2339,9 +2721,11 @@
   sel.eventType = EVENTS.indexOf(draft.eventType) >= 0 ? draft.eventType : tabEvent(keyFromHash());
   sel.style = STYLES.indexOf(draft.style) >= 0 ? draft.style : '';
   sel.consent = CONSENTS.indexOf(draft.consent) >= 0 ? draft.consent : '';
+  restoreDol(draft);
   paintGroup('eventType');
   paintGroup('style');
   paintGroup('consent');
+  paintDol();
   renderPreview();
   activate(keyFromHash(), {});
 
@@ -2473,6 +2857,8 @@
       ],
       steps: d.steps,
       memo: d.memo,
+      notice: NOTICE_TEXT,
+      dol: d.dol,
       consent: d.consent,
       consentDeny: d.consentDeny,
       consentSelected: d.consentSelected
@@ -2494,7 +2880,13 @@
     ctx.font = cf(700, 33);
     L.subLines = wrapLines(ctx, data.whenLine, CW);
     L.subLh = 46;
-    L.subY = y; y += L.subLines.length * L.subLh + 46;
+    L.subY = y; y += L.subLines.length * L.subLh + 14;
+
+    // 사전 미팅 안내 (모든 행사 공통)
+    ctx.font = cf(600, 23);
+    L.noticeLines = wrapLines(ctx, '※ ' + data.notice, CW);
+    L.noticeLh = 33;
+    L.noticeY = y; y += L.noticeLines.length * L.noticeLh + 36;
     L.headerBottom = y;
 
     // Info strip (2 columns × 2 rows)
@@ -2553,6 +2945,60 @@
     tl.bottom = ty;
     L.tl = tl;
     y = ty + 46;
+
+    // 돌잔치 전용 체크리스트 (선택 이벤트·퀴즈 정답·복돈·인사말)
+    if (data.dol) {
+      L.dolSecY = y; y += 40 + 16;
+      var dd = data.dol;
+      var dPadX = 30, dPadY = 22, dLabelW = 224, dGap = 22;
+      var dValW = CW - dPadX * 2 - dLabelW - dGap;
+      var dLh = 39, dSubLh = 33, dQLh = 37, dLabLh = 30, dRowPad = 17;
+
+      ctx.font = cf(700, 27);
+      var evLines = wrapLines(ctx, dd.events.length ? dd.events.join(' · ') : '선택 없음', dValW);
+      var evSub = [];
+      if (dd.memo) {
+        ctx.font = cf(500, 23);
+        evSub = wrapLines(ctx, '메모: ' + dd.memo, dValW);
+      }
+
+      ctx.font = cf(600, 26);
+      var quizLines = [], quizInd = [];
+      for (var qi = 0; qi < dd.quiz.length; qi++) {
+        var qz = dd.quiz[qi];
+        var ansParts = String(qz.answer || '정답 미입력').split(/\r?\n/);
+        for (var ai = 0; ai < ansParts.length; ai++) {
+          var cont = ai > 0;
+          var prefix = cont ? '' : ('• ' + qz.label + ' — ');
+          var qls = wrapLines(ctx, prefix + ansParts[ai], dValW - (cont ? 20 : 0));
+          for (var qli = 0; qli < qls.length; qli++) {
+            quizLines.push(qls[qli]);
+            quizInd.push(cont ? 20 : 0);
+          }
+        }
+      }
+      if (!quizLines.length) { quizLines = ['선택 없음']; quizInd = [0]; }
+
+      var defs = [
+        { label: '선택 이벤트', lines: evLines, indents: null, sub: evSub, lh: dLh, subLh: dSubLh, subFont: cf(500, 23), font: cf(700, 27), empty: !dd.events.length && !dd.memo },
+        { label: '퀴즈 항목·정답', lines: quizLines, indents: quizInd, sub: null, lh: dQLh, subLh: dSubLh, subFont: null, font: cf(600, 26), empty: !dd.quiz.length },
+        { label: '복돈 방식', lines: [dd.money || '미선택'], indents: null, sub: null, lh: dLh, subLh: dSubLh, subFont: null, font: cf(700, 27), empty: !dd.money },
+        { label: '엄마·아빠 인사말', lines: [dd.speech.length ? dd.speech.join(' · ') : '미선택'], indents: null, sub: null, lh: dLh, subLh: dSubLh, subFont: null, font: cf(700, 27), empty: !dd.speech.length }
+      ];
+      var dRows = [];
+      var by = y + dPadY;
+      for (var di = 0; di < defs.length; di++) {
+        var df = defs[di];
+        var vh = df.lines.length * df.lh + (df.sub && df.sub.length ? 6 + df.sub.length * df.subLh : 0);
+        var rh = Math.max(dLabLh, vh) + dRowPad * 2;
+        dRows.push({ y: by, h: rh, label: df.label, lines: df.lines, indents: df.indents, sub: df.sub, lh: df.lh, subLh: df.subLh, subFont: df.subFont, font: df.font, empty: df.empty });
+        by += rh;
+        if (di < defs.length - 1) by += 1.5;
+      }
+      var dBoxH = (by + dPadY) - y;
+      L.dolBox = { top: y, h: dBoxH, rows: dRows, padX: dPadX, padY: dPadY, labelW: dLabelW, gap: dGap, labLh: dLabLh };
+      y = y + dBoxH + 46;
+    }
 
     // Notes
     L.notesTitleY = y; y += 40 + 14;
@@ -2635,6 +3081,11 @@
     ctx.fillStyle = P.accentInk;
     for (var i = 0; i < L.subLines.length; i++) ctx.fillText(L.subLines[i], M, L.subY + i * L.subLh);
 
+    // 사전 미팅 안내
+    ctx.font = cf(600, 23);
+    ctx.fillStyle = P.subtle;
+    for (var ni = 0; ni < L.noticeLines.length; ni++) ctx.fillText(L.noticeLines[ni], M, L.noticeY + ni * L.noticeLh);
+
     // Info strip
     var st = L.strip;
     rrPath(ctx, M, st.top, CW, st.bottom - st.top, 26);
@@ -2700,6 +3151,48 @@
       if (rowI < tl.rows.length - 1) {
         ctx.fillStyle = P.boxLine;
         ctx.fillRect(M, row.y + row.h - 0.75, CW, 1.5);
+      }
+    }
+
+    // 돌잔치 진행 체크
+    if (L.dolBox) {
+      var db = L.dolBox;
+      drawDiamond(ctx, M + 8, L.dolSecY + 20, 12, P.accent);
+      ctx.font = cf(800, 30);
+      ctx.fillStyle = P.ink;
+      ctx.fillText('돌잔치 진행 체크', M + 30, L.dolSecY);
+
+      rrPath(ctx, M, db.top, CW, db.h, 22);
+      ctx.fillStyle = P.tint2;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = P.line;
+      ctx.stroke();
+
+      for (var dri = 0; dri < db.rows.length; dri++) {
+        var dr = db.rows[dri];
+        if (dri > 0) {
+          ctx.fillStyle = P.boxLine;
+          ctx.fillRect(M + db.padX, dr.y - 0.75, CW - db.padX * 2, 1.5);
+        }
+        ctx.font = cf(700, 21);
+        ctx.fillStyle = P.accentInk;
+        ctx.fillText(dr.label, M + db.padX, dr.y + db.padY + 2);
+        var vx = M + db.padX + db.labelW + db.gap;
+        ctx.font = dr.font;
+        ctx.fillStyle = dr.empty ? P.faint : P.ink;
+        for (var dli = 0; dli < dr.lines.length; dli++) {
+          var dind = dr.indents ? dr.indents[dli] : 0;
+          ctx.fillText(dr.lines[dli], vx + dind, dr.y + db.padY + dli * dr.lh);
+        }
+        if (dr.sub && dr.sub.length) {
+          ctx.font = dr.subFont;
+          ctx.fillStyle = P.subtle;
+          var dsy = dr.y + db.padY + dr.lines.length * dr.lh + 6;
+          for (var dsi = 0; dsi < dr.sub.length; dsi++) {
+            ctx.fillText(dr.sub[dsi], vx, dsy + dsi * dr.subLh);
+          }
+        }
       }
     }
 
@@ -2936,6 +3429,7 @@
     h += '<p class="ps-kicker">EVENT HEROES · FAMILY EVENT</p>';
     h += '<h1>' + escHtml(d.eventType) + ' 진행 신청서</h1>';
     h += '<p class="ps-when">' + escHtml(d.whenLine) + '</p>';
+    h += '<p class="ps-notice">※ ' + escHtml(d.notice) + '</p>';
     h += '</div>';
     h += '<div class="ps-info">';
     for (var i = 0; i < d.cells.length; i++) {
@@ -2951,6 +3445,25 @@
       h += '</div></li>';
     }
     h += '</ol>';
+    if (d.dol) {
+      var dl = d.dol;
+      h += '<section class="ps-dol"><h2 class="ps-sec">돌잔치 진행 체크</h2><table class="ps-dol-table"><tbody>';
+      h += '<tr><th>선택 이벤트</th><td><span class="ps-val' + (dl.events.length ? '' : ' is-empty') + '">' + escHtml(dl.events.length ? dl.events.join(' · ') : '선택 없음') + '</span>';
+      if (dl.memo) h += '<span class="ps-dol-memo">메모: ' + escHtml(dl.memo) + '</span>';
+      h += '</td></tr>';
+      h += '<tr><th>퀴즈 항목·정답</th><td>';
+      if (dl.quiz.length) {
+        for (var qi = 0; qi < dl.quiz.length; qi++) {
+          h += '<span class="ps-q">• ' + escHtml(dl.quiz[qi].label) + ' — ' + escHtml(dl.quiz[qi].answer || '정답 미입력') + '</span>';
+        }
+      } else {
+        h += '<span class="ps-val is-empty">선택 없음</span>';
+      }
+      h += '</td></tr>';
+      h += '<tr><th>복돈 방식</th><td><span class="ps-val' + (dl.money ? '' : ' is-empty') + '">' + escHtml(dl.money || '미선택') + '</span></td></tr>';
+      h += '<tr><th>엄마·아빠 인사말</th><td><span class="ps-val' + (dl.speech.length ? '' : ' is-empty') + '">' + escHtml(dl.speech.length ? dl.speech.join(' · ') : '미선택') + '</span></td></tr>';
+      h += '</tbody></table></section>';
+    }
     h += '<section class="ps-notes"><h2>진행 요청 · 특별 메모</h2><p' + (d.memo ? '' : ' class="is-empty"') + '>' + escHtml(d.memo || '전달사항 없음') + '</p></section>';
     h += '<section class="ps-consent' + (d.consentDeny ? ' is-deny' : '') + '"><span>사진·영상 촬영 및 홍보 활용 동의</span><strong' + (d.consentSelected ? '' : ' class="is-empty"') + '>' + escHtml(d.consent) + '</strong>';
     if (d.consentDeny) h += '<em>※ 홍보용 사진·영상 촬영 및 게시 금지</em>';
