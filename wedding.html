@@ -520,7 +520,7 @@
     left: 50%;
     bottom: calc(84px + env(safe-area-inset-bottom));
     transform: translate(-50%, 10px);
-    z-index: 60;
+    z-index: 90;
     max-width: calc(100vw - 32px);
     padding: 11px 17px;
     border-radius: 14px;
@@ -547,15 +547,337 @@
     color: var(--gold-ink);
   }
 
+  /* Export actions (cue sheet image / PDF / text copy) */
+  .export { margin-top: 14px; display: grid; gap: 8px; }
+  .exp-primary {
+    min-height: 54px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #2B3644 0%, #1F2937 100%);
+    color: #fff;
+    font-size: clamp(14px, 4vw, 15.5px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    touch-action: manipulation;
+    box-shadow: 0 8px 20px rgb(31 41 55 / .2), inset 0 0 0 1px rgb(201 164 92 / .6);
+    transition: transform .12s ease, box-shadow .18s ease;
+  }
+  .exp-primary:active { transform: scale(.985); }
+  .exp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .exp-sub {
+    min-width: 0;
+    min-height: 46px;
+    padding: 0 6px;
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    background: #fff;
+    color: var(--ink);
+    font-size: clamp(12.5px, 3.6vw, 14px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color .16s ease, color .16s ease, border-color .16s ease, transform .1s ease;
+  }
+  .exp-sub .copy-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .exp-sub:active { transform: scale(.98); }
+  .exp-pdf { border-color: var(--gold-line); color: var(--gold-ink); }
+  .exp-pdf:hover, .exp-copy:hover { border-color: var(--gold-2); }
+  .exp-copy.is-copied {
+    background: linear-gradient(180deg, #B58A44 0%, #8A642A 100%);
+    border-color: #8A642A;
+    color: #fff;
+  }
+  .exp-primary:focus-visible,
+  .exp-sub:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  /* Cue sheet image preview modal */
+  html.modal-open, html.modal-open body { overflow: hidden; }
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 14px calc(14px + env(safe-area-inset-bottom));
+  }
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgb(15 23 42 / .62);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+  }
+  .modal-panel {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    max-height: calc(100vh - 28px);
+    max-height: calc(100dvh - 28px);
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 22px;
+    box-shadow: 0 24px 60px rgb(15 23 42 / .38);
+    overflow: hidden;
+  }
+  .modal-head { padding: 18px 18px 10px; }
+  .modal-kicker {
+    margin: 0 0 6px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+  }
+  .modal-head h2 {
+    margin: 0;
+    font-size: 17.5px;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .modal-tip {
+    margin: 9px 0 0;
+    padding: 8px 11px;
+    border: 1px solid var(--gold-line);
+    border-radius: 11px;
+    background: var(--gold-tint);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    color: var(--gold-ink);
+  }
+  .modal-imgwrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 4px 18px 12px;
+  }
+  .modal-imgwrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 8px 22px rgb(31 41 55 / .1);
+  }
+  .modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 10px 18px 16px;
+    border-top: 1px solid var(--line);
+    background: #fff;
+  }
+  .m-btn {
+    min-height: 48px;
+    padding: 0 8px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .m-btn.primary {
+    grid-column: 1 / -1;
+    border: 0;
+    background: linear-gradient(180deg, #2B3644 0%, #1F2937 100%);
+    color: #fff;
+    box-shadow: 0 8px 20px rgb(31 41 55 / .2), inset 0 0 0 1px rgb(201 164 92 / .6);
+  }
+  .m-btn.share { border: 1px solid var(--gold-line); background: #fff; color: var(--gold-ink); }
+  .m-btn.close { border: 1px solid var(--line-2); background: #fff; color: var(--body); }
+  .modal-actions.no-share .m-btn.close { grid-column: 1 / -1; }
+  .m-btn:active { transform: scale(.985); }
+  .m-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .modal:not([hidden]) .modal-backdrop { animation: fadeIn .2s ease both; }
+    .modal:not([hidden]) .modal-panel { animation: modalIn .24s ease both; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(.985); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+
+  /* Print-only single-page A4 cue sheet */
+  .print-sheet { display: none; }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: .001ms !important; animation-duration: .001ms !important; }
   }
 
   @media print {
-    .dock, .toast, .topbar-tel, .reset-btn { display: none !important; }
-    body { padding-bottom: 0; background: #fff; }
-    .card, .summary-card { break-inside: avoid; }
+    @page { size: A4 portrait; margin: 10mm 11mm; }
+    html, body {
+      background: #fff !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+    body > *:not(.print-sheet) { display: none !important; }
+    .print-sheet {
+      display: block !important;
+      color: #1F2937;
+      font-family: var(--font);
+      font-size: 10pt;
+      line-height: 1.45;
+      letter-spacing: -0.005em;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .print-sheet * {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .ps-head { padding: 2.4mm 0 3.2mm; border-top: 1.3mm solid #A67C37; border-bottom: 0.7pt solid #E7D7B7; }
+    .ps-kicker {
+      margin: 0 0 1.2mm;
+      font-size: 7.6pt;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      color: #A67C37;
+    }
+    .ps-head h1 {
+      margin: 0;
+      font-size: 21pt;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: #1F2937;
+    }
+    .ps-when { margin: 1.8mm 0 0; font-size: 11pt; font-weight: 700; color: #8A642A; }
+    .ps-couple {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-top: 3.4mm;
+      border: 0.7pt solid #E7D7B7;
+      border-radius: 2.4mm;
+      background: #FAF8F5;
+      overflow: hidden;
+    }
+    .ps-cell { padding: 2.1mm 3.6mm; }
+    .ps-cell:nth-child(odd) { border-right: 0.5pt solid #EAE3D7; }
+    .ps-cell:nth-child(-n+2) { border-bottom: 0.5pt solid #EAE3D7; }
+    .ps-cell span {
+      display: block;
+      font-size: 7.8pt;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #8A642A;
+    }
+    .ps-cell strong {
+      display: block;
+      margin-top: 0.4mm;
+      font-size: 12pt;
+      font-weight: 800;
+      color: #1F2937;
+    }
+    .ps-cell strong.is-empty, .ps-notes p.is-empty { color: #9CA3AF; font-weight: 600; }
+    .ps-sec {
+      margin: 4mm 0 1.3mm;
+      font-size: 9pt;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #A67C37;
+    }
+    .ps-table { width: 100%; border-collapse: collapse; }
+    .ps-table tr { break-inside: avoid; }
+    .ps-table th {
+      width: 33mm;
+      padding: 1.85mm 3.5mm 1.85mm 0;
+      text-align: left;
+      vertical-align: top;
+      font-size: 10.2pt;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #1F2937;
+      border-top: 0.5pt solid #EAE3D7;
+    }
+    .ps-table td {
+      padding: 1.85mm 0;
+      vertical-align: top;
+      border-top: 0.5pt solid #EAE3D7;
+    }
+    .ps-table tr:first-child th, .ps-table tr:first-child td { border-top: 0.9pt solid #DCD1BE; }
+    .ps-table tr:last-child th, .ps-table tr:last-child td { border-bottom: 0.9pt solid #DCD1BE; }
+    .ps-val { font-size: 10.8pt; font-weight: 600; color: #374151; }
+    .ps-detail { display: block; margin-top: 0.5mm; font-size: 9pt; font-weight: 500; color: #6B7280; }
+    .ps-pill {
+      display: inline-block;
+      margin-left: 1.6mm;
+      padding: 0.3mm 2.2mm 0.5mm;
+      border-radius: 99px;
+      background: #E9A823;
+      color: #3B2A07;
+      font-size: 8.2pt;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .ps-table tr.is-warn th,
+    .ps-table tr.is-warn td { background: #FFF7E4; border-top-color: #E9C97F; border-bottom-color: #E9C97F; }
+    .ps-table tr.is-warn th {
+      color: #6E4E12;
+      border-left: 1.4mm solid #E0A12B;
+      padding-left: 2.6mm;
+    }
+    .ps-table tr.is-warn .ps-val { color: #5E4510; font-weight: 700; }
+    .ps-table tr.is-warn .ps-detail { color: #7A5514; }
+    .ps-notes { margin-top: 4mm; break-inside: avoid; }
+    .ps-notes h2 {
+      margin: 0 0 1.3mm;
+      font-size: 10.2pt;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #1F2937;
+    }
+    .ps-notes p {
+      margin: 0;
+      padding: 2.8mm 3.4mm;
+      border: 0.6pt solid #E7D7B7;
+      border-radius: 2.2mm;
+      background: #FBF6EC;
+      font-size: 9.8pt;
+      font-weight: 500;
+      line-height: 1.55;
+      color: #374151;
+      white-space: pre-wrap;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .ps-foot {
+      margin: 4mm 0 0;
+      padding-top: 2.2mm;
+      border-top: 0.6pt solid #E7D7B7;
+      text-align: center;
+      font-size: 8.2pt;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #6B7280;
+    }
   }
 </style>
 </head>
@@ -574,7 +896,7 @@
   <p class="hero-kicker">EVENT HEROES · WEDDING DESK</p>
   <h1>웨딩 식순 체크리스트</h1>
   <p class="hero-sub">포레스트한울웨딩홀 맞춤 상담표</p>
-  <p class="hero-desc">원하시는 진행 방식을 편하게 선택하신 뒤, 맨 아래 <strong>요약본 복사</strong> 버튼을 눌러 상담실 카카오톡으로 보내 주세요. 작성해 주신 내용을 바탕으로 예식 당일 전문 사회자와 함께 꼼꼼히 준비하겠습니다.</p>
+  <p class="hero-desc">원하시는 진행 방식을 편하게 선택하신 뒤, 맨 아래에서 <strong>식순표 이미지</strong>나 <strong>PDF</strong>로 저장하시거나 <strong>요약본 복사</strong>로 상담실 카카오톡에 보내 주세요. 완성된 식순표는 예식 당일 전문 사회자가 그대로 확인해 진행합니다.</p>
   <noscript><p class="noscript-note">스크립트가 꺼져 있어 자동 요약이 되지 않습니다. 전화 상담은 010-3177-5060으로 연락 주세요.</p></noscript>
 </header>
 
@@ -890,7 +1212,14 @@
         <button type="button" class="reset-btn" id="resetBtn">초기화</button>
       </div>
       <pre class="preview" id="summaryPreview"></pre>
-      <p class="summary-note">선택하신 내용이 실시간으로 정리됩니다. 아래 <strong>요약본 복사</strong> 버튼을 누른 뒤 상담실 카카오톡에 붙여 보내 주세요. 아직 고르지 않은 항목은 '미선택'으로 표시됩니다.</p>
+      <div class="export" role="group" aria-label="식순표 저장 및 복사">
+        <button type="button" class="exp-primary" id="imgBtn">🖼️ 식순표 이미지 저장</button>
+        <div class="exp-row">
+          <button type="button" class="exp-sub exp-pdf" id="pdfBtn">📄 PDF 저장</button>
+          <button type="button" class="exp-sub exp-copy" id="copyBtn"><span class="copy-label" id="copyLabel">📋 요약본 복사</span></button>
+        </div>
+      </div>
+      <p class="summary-note">선택하신 내용이 실시간으로 정리됩니다. <strong>식순표 이미지</strong>나 <strong>PDF</strong>로 저장해 상담실 카카오톡으로 보내 주시면 당일 사회자가 한눈에 보고 그대로 진행합니다. 아직 고르지 않은 항목은 '미선택'으로 표시됩니다.</p>
     </section>
 
   </div>
@@ -902,10 +1231,10 @@
 </footer>
 
 <!-- Sticky bottom bar -->
-<div class="dock" role="region" aria-label="요약본 복사 및 전화 상담">
+<div class="dock" role="region" aria-label="식순표 이미지 저장 및 전화 상담">
   <div class="container dock-inner">
-    <button class="dock-copy" type="button" id="copyBtn">
-      <span class="copy-label" id="copyLabel">📋 상담실 전송용 요약본 복사</span>
+    <button class="dock-copy" type="button" id="dockImgBtn">
+      <span class="copy-label">🖼️ 식순표 이미지 저장</span>
     </button>
     <a class="dock-call" href="tel:01031775060" aria-label="전화 상담 010-3177-5060">010-3177-5060</a>
   </div>
@@ -913,13 +1242,36 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- Cue sheet image preview modal -->
+<div class="modal" id="imgModal" hidden role="dialog" aria-modal="true" aria-labelledby="imgModalTitle">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-panel" role="document">
+    <div class="modal-head">
+      <p class="modal-kicker">CUE SHEET READY</p>
+      <h2 id="imgModalTitle">식순표 이미지가 완성되었습니다</h2>
+      <p class="modal-tip">길게 눌러 사진첩에 저장한 뒤 오픈채팅방으로 보내 주세요!</p>
+    </div>
+    <div class="modal-imgwrap">
+      <img id="modalImg" alt="웨딩 식순 큐시트 이미지" decoding="async">
+    </div>
+    <div class="modal-actions" id="modalActions">
+      <a class="m-btn primary" id="modalSave" href="#" download>⬇️ 기기에 저장</a>
+      <button class="m-btn share" id="modalShare" type="button" hidden>공유하기</button>
+      <button class="m-btn close" id="modalClose" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- Print-only single-page A4 cue sheet (filled by JS, shown only in @media print) -->
+<div class="print-sheet" id="printSheet" aria-hidden="true"></div>
+
 <script>
 (function () {
   'use strict';
 
   var STORAGE_KEY = 'ehw.v1.draft';
   var HALL_DEFAULT = '포레스트한울웨딩홀';
-  var COPY_LABEL_DEFAULT = '📋 상담실 전송용 요약본 복사';
+  var COPY_LABEL_DEFAULT = '📋 요약본 복사';
   var COPY_LABEL_DONE = '복사 완료 ✓';
   var BGM_NATURAL = '자연스러운 현장 호흡으로 진행 (권장)';
   var BGM_TIMED = '특정 구간 타이밍 요청 (사전 협의)';
@@ -1081,6 +1433,7 @@
     toggle('row-bowStyle', sel.bowOrder !== '생략');
     toggle('row-exitCustom', sel.exit === '직접 입력');
     renderSummary();
+    renderPrint();
     saveDraft();
   }
 
@@ -1238,6 +1591,623 @@
   }
 
   copyBtn.addEventListener('click', copySummary);
+
+  // ────────────────────────────────────────────────
+  // Cue sheet export: PNG canvas (1080 design @2x) + A4 print sheet
+  // ────────────────────────────────────────────────
+  function cueData() {
+    var d = fmtDate(txt('date'));
+    var t = sel.time === '직접 입력' ? txt('timeCustom') : (sel.time || '');
+    var when;
+    if (d && t) when = d + ' ' + t;
+    else if (d) when = d + ' · 시간 미선택';
+    else if (t) when = '날짜 미선택 · ' + t;
+    else when = '일시 미선택';
+    var hall = txt('hall') || HALL_DEFAULT;
+
+    var rows = [];
+
+    var candle;
+    if (sel.candleTarget === '생략') candle = '생략';
+    else if (!sel.candleTarget) candle = '미선택';
+    else {
+      candle = sel.candleTarget === '직접 입력' ? (txt('candleTargetCustom') || '직접 입력') : sel.candleTarget;
+      if (sel.candleEntry) candle += ' · ' + sel.candleEntry;
+    }
+    rows.push({ label: '화촉점화', value: candle });
+
+    rows.push({ label: '화동 입장', value: pick('flowerGirl'), detail: sel.flowerGirl === '있음' ? txt('flowerGirlNote') : '' });
+
+    rows.push({ label: '신랑 입장', value: pick('groomEntry'), detail: txt('groomNote') ? '입장곡·연출: ' + txt('groomNote') : '' });
+
+    var brideV = sel.brideEntry === '직접 입력' ? (txt('brideCustom') || '직접 입력') : pick('brideEntry');
+    rows.push({ label: '신부 입장', value: brideV });
+
+    if (sel.bgmTiming === BGM_TIMED) {
+      rows.push({ label: '입장 음원(BGM) 타이밍', value: BGM_TIMED, detail: txt('bgmNote') || '원하는 구간·음원 파일을 예식 3일 전까지 전달', warn: true });
+    } else {
+      rows.push({ label: '입장 음원(BGM) 타이밍', value: pick('bgmTiming') });
+    }
+
+    rows.push({ label: '예물 교환', value: pick('rings'), detail: sel.rings === '있음' && txt('ringsNote') ? '전달: ' + txt('ringsNote') : '' });
+    rows.push({ label: '혼인서약서', value: pick('vows') });
+    rows.push({ label: '성혼선언문', value: pick('declaration') });
+    rows.push({ label: '축사·덕담', value: pick('speech'), detail: sel.speech === '있음' && txt('speechNote') ? '성함·관계: ' + txt('speechNote') : '' });
+    rows.push({ label: '축가', value: pick('song'), detail: sel.song !== '없음' && txt('songNote') ? '관계·곡명·MR: ' + txt('songNote') : '' });
+
+    var bow;
+    if (sel.bowOrder === '생략') bow = '생략';
+    else {
+      bow = pick('bowOrder');
+      if (sel.bowStyle) bow += ' · ' + sel.bowStyle;
+    }
+    rows.push({ label: '양가 부모님 인사', value: bow });
+
+    var exitV = sel.exit === '직접 입력' ? (txt('exitCustom') || '직접 입력') : pick('exit');
+    rows.push({ label: '행진 연출', value: exitV });
+
+    return {
+      whenLine: when + ' · ' + hall,
+      cells: [
+        { label: '신랑', value: txt('groom') || '미선택' },
+        { label: '신부', value: txt('bride') || '미선택' },
+        { label: '연락처', value: txt('phone') || '미선택' },
+        { label: '예식 형태', value: pick('ceremony') }
+      ],
+      rows: rows,
+      memo: txt('memo')
+    };
+  }
+
+  // ── Canvas PNG rendering (logical 1080px wide, exported at 2× = 2160px) ──
+  var CUE_W = 1080;
+  var CUE_SCALE = 2;
+  var CUE_FONT = '"Pretendard","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo",system-ui,-apple-system,"Malgun Gothic","맑은 고딕",sans-serif';
+  var CUE_C = {
+    ink: '#1F2937', body: '#374151', subtle: '#6B7280', faint: '#9CA3AF',
+    line: '#EAE3D7', line2: '#DCD1BE', ivory: '#FAF8F5', goldTint: '#FBF6EC',
+    gold: '#A67C37', goldInk: '#8A642A', goldLine: '#E7D7B7',
+    warnBg: '#FFF7E4', warnLine: '#E9C97F', warnBar: '#E0A12B', warnInk: '#6E4E12', warnText: '#5E4510',
+    warnDetail: '#7A5514', pillBg: '#E9A823', pillInk: '#3B2A07'
+  };
+
+  function cf(weight, size) { return weight + ' ' + size + 'px ' + CUE_FONT; }
+
+  function rrPath(ctx, x, y, w, h, r) {
+    var rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.lineTo(x + w - rad, y);
+    ctx.arcTo(x + w, y, x + w, y + rad, rad);
+    ctx.lineTo(x + w, y + h - rad);
+    ctx.arcTo(x + w, y + h, x + w - rad, y + h, rad);
+    ctx.lineTo(x + rad, y + h);
+    ctx.arcTo(x, y + h, x, y + h - rad, rad);
+    ctx.lineTo(x, y + rad);
+    ctx.arcTo(x, y, x + rad, y, rad);
+    ctx.closePath();
+  }
+
+  function goldGrad(ctx, x0, x1) {
+    var g = ctx.createLinearGradient(x0, 0, x1, 0);
+    g.addColorStop(0, '#C9A45C');
+    g.addColorStop(0.5, '#A67C37');
+    g.addColorStop(1, '#C9A45C');
+    return g;
+  }
+
+  function drawDiamond(ctx, cx, cy, side, color) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = color;
+    ctx.fillRect(-side / 2, -side / 2, side, side);
+    ctx.restore();
+  }
+
+  function trackedWidth(ctx, text, tr) {
+    var w = 0;
+    for (var i = 0; i < text.length; i++) {
+      w += ctx.measureText(text.charAt(i)).width;
+      if (i < text.length - 1) w += tr;
+    }
+    return w;
+  }
+
+  function drawTracked(ctx, text, x, y, tr) {
+    var cx = x;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      ctx.fillText(ch, cx, y);
+      cx += ctx.measureText(ch).width + tr;
+    }
+    return cx - tr - x;
+  }
+
+  function wrapLines(ctx, text, maxW) {
+    var out = [];
+    var paras = String(text == null ? '' : text).split(/\r?\n/);
+    for (var p = 0; p < paras.length; p++) {
+      var para = paras[p];
+      if (para === '') { out.push(''); continue; }
+      var words = para.split(' ');
+      var line = '';
+      for (var i = 0; i < words.length; i++) {
+        var w = words[i];
+        if (w === '') continue;
+        var test = line ? line + ' ' + w : w;
+        if (ctx.measureText(test).width <= maxW) { line = test; continue; }
+        if (line) { out.push(line); line = ''; }
+        if (ctx.measureText(w).width <= maxW) { line = w; continue; }
+        var chunk = '';
+        for (var c = 0; c < w.length; c++) {
+          var ch = w.charAt(c);
+          if (chunk && ctx.measureText(chunk + ch).width > maxW) { out.push(chunk); chunk = ch; }
+          else chunk += ch;
+        }
+        line = chunk;
+      }
+      if (line) out.push(line);
+    }
+    if (!out.length) out.push('');
+    return out;
+  }
+
+  function layoutCue(ctx, data) {
+    var W = CUE_W, M = 72, CW = W - M * 2;
+    var L = { W: W, M: M, CW: CW };
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+
+    // Header band
+    var y = 86;
+    L.kickerY = y; y += 30 + 22;
+    L.titleY = y; y += 92 + 22;
+    L.ruleY = y; y += 5 + 26;
+    ctx.font = cf(700, 36);
+    L.subLines = wrapLines(ctx, data.whenLine, CW);
+    L.subLh = 50;
+    L.subY = y; y += L.subLines.length * L.subLh + 46;
+    L.headerBottom = y;
+
+    // Couple info strip (2 × 2)
+    var padX = 30, padY = 24, colW = CW / 2;
+    var cellLabelBox = 30, cellGap = 6, cellLh = 48;
+    var cp = { top: y, colW: colW, rows: [] };
+    var cy = y + padY;
+    ctx.font = cf(800, 36);
+    for (var r = 0; r < 2; r++) {
+      var c0 = data.cells[r * 2], c1 = data.cells[r * 2 + 1];
+      var lines0 = wrapLines(ctx, c0.value, colW - padX * 2);
+      var lines1 = wrapLines(ctx, c1.value, colW - padX * 2);
+      var n = Math.max(lines0.length, lines1.length);
+      var rowH = cellLabelBox + cellGap + n * cellLh;
+      cp.rows.push({ y: cy, x0: M + padX, x1: M + colW + padX, label0: c0.label, label1: c1.label, lines0: lines0, lines1: lines1 });
+      cy += rowH;
+      if (r === 0) { cy += 20; cp.midY = cy; cy += 1 + 20; }
+    }
+    cp.bottom = cy + padY;
+    L.couple = cp;
+    y = cp.bottom + 44;
+
+    // Section header (예식 순서)
+    L.secY = y; y += 38 + 14;
+
+    // Ceremony rows
+    var labelFont = cf(800, 30), labelLh = 42;
+    var valFont = cf(600, 33), valLh = 46;
+    var detFont = cf(500, 29), detLh = 41;
+    ctx.font = labelFont;
+    var maxLabel = 0;
+    for (var i = 0; i < data.rows.length; i++) maxLabel = Math.max(maxLabel, ctx.measureText(data.rows[i].label).width);
+    var labelW = Math.min(400, Math.max(210, Math.ceil(maxLabel) + 8));
+    var gap = 26;
+    L.labelW = labelW;
+    L.valX = M + labelW + gap;
+    L.valW = CW - labelW - gap;
+
+    ctx.font = cf(800, 25);
+    L.pillW = ctx.measureText('※ 확인 필요').width + 44;
+
+    L.rows = [];
+    L.rowsTop = y;
+    var ry = y;
+    for (var j = 0; j < data.rows.length; j++) {
+      var row = data.rows[j];
+      ctx.font = labelFont; var lLines = wrapLines(ctx, row.label, labelW);
+      ctx.font = valFont; var vLines = wrapLines(ctx, row.value, L.valW);
+      ctx.font = detFont; var dLines = row.detail ? wrapLines(ctx, row.detail, L.valW) : [];
+      var labelH = lLines.length * labelLh;
+      var valueH = vLines.length * valLh;
+      var pillBlock = row.warn ? 10 + 46 + 2 : 0;
+      var detailBlock = dLines.length ? 9 + dLines.length * detLh : 0;
+      var contentH = Math.max(labelH, valueH + pillBlock + detailBlock);
+      var rh = 19 + contentH + 19;
+      L.rows.push({ y: ry, h: rh, warn: !!row.warn, lLines: lLines, vLines: vLines, dLines: dLines });
+      ry += rh;
+    }
+    L.rowsBottom = ry;
+    y = ry + 46;
+
+    // Notes (기타 요청 · 사회자 전달사항)
+    L.notesTitleY = y; y += 40 + 14;
+    var nbPadX = 30, nbPadY = 26, nbLh = 51;
+    ctx.font = cf(500, 31);
+    var nbLines = wrapLines(ctx, data.memo || '전달사항 없음', CW - nbPadX * 2);
+    var nbH = nbPadY * 2 + nbLines.length * nbLh;
+    L.notesBox = { top: y, h: nbH, lines: nbLines, empty: !data.memo };
+    y += nbH + 42;
+
+    // Footer
+    L.footLineY = y;
+    L.footY = y + 1.5 + 26;
+    y = L.footY + 36 + 46;
+    L.height = y;
+    return L;
+  }
+
+  function drawCueCell(ctx, x, y, label, lines) {
+    ctx.textAlign = 'left';
+    ctx.font = cf(700, 23);
+    ctx.fillStyle = CUE_C.goldInk;
+    ctx.fillText(label, x, y);
+    ctx.font = cf(800, 36);
+    for (var i = 0; i < lines.length; i++) {
+      ctx.fillStyle = lines[i] === '미선택' ? CUE_C.faint : CUE_C.ink;
+      ctx.fillText(lines[i], x, y + 36 + i * 48);
+    }
+  }
+
+  function drawCue(ctx, data, L) {
+    var W = L.W, M = L.M, CW = L.CW, H = L.height;
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, W, H);
+
+    // Header wash (champagne tint fading into white)
+    var hg = ctx.createLinearGradient(0, 0, 0, L.headerBottom);
+    hg.addColorStop(0, '#FAF3E4');
+    hg.addColorStop(0.55, '#FCF8EF');
+    hg.addColorStop(1, '#FFFFFF');
+    ctx.fillStyle = hg;
+    ctx.fillRect(0, 0, W, L.headerBottom);
+
+    // Top gold bar
+    ctx.fillStyle = goldGrad(ctx, 0, W);
+    ctx.fillRect(0, 0, W, 12);
+
+    // Kicker
+    ctx.font = cf(800, 24);
+    ctx.fillStyle = CUE_C.gold;
+    drawTracked(ctx, 'EVENT HEROES · WEDDING DESK', M, L.kickerY, 5);
+
+    // Title
+    ctx.font = cf(800, 76);
+    ctx.fillStyle = CUE_C.ink;
+    ctx.fillText('웨딩 식순 큐시트', M, L.titleY);
+
+    // Gold rule
+    ctx.fillStyle = goldGrad(ctx, M, M + 96);
+    rrPath(ctx, M, L.ruleY, 96, 5, 2.5);
+    ctx.fill();
+
+    // Date/time & hall
+    ctx.font = cf(700, 36);
+    ctx.fillStyle = CUE_C.goldInk;
+    for (var i = 0; i < L.subLines.length; i++) ctx.fillText(L.subLines[i], M, L.subY + i * L.subLh);
+
+    // Couple strip
+    var cp = L.couple;
+    rrPath(ctx, M, cp.top, CW, cp.bottom - cp.top, 26);
+    ctx.fillStyle = CUE_C.ivory;
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = CUE_C.goldLine;
+    ctx.stroke();
+    ctx.fillStyle = CUE_C.line;
+    ctx.fillRect(M + cp.colW - 0.75, cp.top + 24, 1.5, cp.bottom - cp.top - 48);
+    ctx.fillRect(M + 24, cp.midY, CW - 48, 1.5);
+    for (var r = 0; r < cp.rows.length; r++) {
+      var crow = cp.rows[r];
+      drawCueCell(ctx, crow.x0, crow.y, crow.label0, crow.lines0);
+      drawCueCell(ctx, crow.x1, crow.y, crow.label1, crow.lines1);
+    }
+
+    // Section header
+    drawDiamond(ctx, M + 8, L.secY + 19, 12, CUE_C.gold);
+    ctx.font = cf(800, 28);
+    ctx.fillStyle = CUE_C.gold;
+    var sw = drawTracked(ctx, '예식 순서', M + 30, L.secY, 3);
+    ctx.fillStyle = CUE_C.goldLine;
+    ctx.fillRect(M + 30 + sw + 18, L.secY + 19, CW - sw - 48, 1.5);
+
+    // Ceremony rows
+    var valX = L.valX;
+    for (var k = 0; k < L.rows.length; k++) {
+      var row = L.rows[k];
+      var top = row.y, h = row.h;
+      if (row.warn) {
+        rrPath(ctx, M - 24, top, CW + 48, h, 22);
+        ctx.fillStyle = CUE_C.warnBg;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = CUE_C.warnLine;
+        ctx.stroke();
+        ctx.save();
+        rrPath(ctx, M - 24, top, CW + 48, h, 22);
+        ctx.clip();
+        ctx.fillStyle = CUE_C.warnBar;
+        ctx.fillRect(M - 24, top, 10, h);
+        ctx.restore();
+      }
+      ctx.textAlign = 'left';
+      ctx.font = cf(800, 30);
+      ctx.fillStyle = row.warn ? CUE_C.warnInk : CUE_C.ink;
+      for (var a = 0; a < row.lLines.length; a++) ctx.fillText(row.lLines[a], M, top + 19 + a * 42);
+
+      ctx.font = cf(600, 33);
+      ctx.fillStyle = row.warn ? CUE_C.warnText : CUE_C.body;
+      for (var b = 0; b < row.vLines.length; b++) ctx.fillText(row.vLines[b], valX, top + 19 + b * 46);
+      var after = top + 19 + row.vLines.length * 46;
+
+      if (row.warn) {
+        var py = after + 12;
+        rrPath(ctx, valX, py, L.pillW, 46, 23);
+        ctx.fillStyle = CUE_C.pillBg;
+        ctx.fill();
+        ctx.font = cf(800, 25);
+        ctx.fillStyle = CUE_C.pillInk;
+        var ptxt = '※ 확인 필요';
+        var ptw = ctx.measureText(ptxt).width;
+        ctx.fillText(ptxt, valX + (L.pillW - ptw) / 2, py + 9);
+        after = py + 46;
+      }
+      if (row.dLines.length) {
+        ctx.font = cf(500, 29);
+        ctx.fillStyle = row.warn ? CUE_C.warnDetail : CUE_C.subtle;
+        var dy = after + 9;
+        for (var d = 0; d < row.dLines.length; d++) ctx.fillText(row.dLines[d], valX, dy + d * 41);
+      }
+      var next = L.rows[k + 1];
+      if (next && !row.warn && !next.warn) {
+        ctx.fillStyle = CUE_C.line;
+        ctx.fillRect(M, top + h - 0.75, CW, 1.5);
+      }
+    }
+    ctx.fillStyle = CUE_C.line2;
+    if (L.rows.length && !L.rows[0].warn) ctx.fillRect(M, L.rowsTop, CW, 2);
+    if (L.rows.length && !L.rows[L.rows.length - 1].warn) ctx.fillRect(M, L.rowsBottom - 2, CW, 2);
+
+    // Notes
+    drawDiamond(ctx, M + 8, L.notesTitleY + 19, 12, CUE_C.gold);
+    ctx.font = cf(800, 30);
+    ctx.fillStyle = CUE_C.ink;
+    ctx.fillText('기타 요청 · 사회자 전달사항', M + 30, L.notesTitleY);
+
+    var nb = L.notesBox;
+    rrPath(ctx, M, nb.top, CW, nb.h, 22);
+    ctx.fillStyle = CUE_C.goldTint;
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = CUE_C.goldLine;
+    ctx.stroke();
+    ctx.font = cf(500, 31);
+    ctx.fillStyle = nb.empty ? CUE_C.faint : CUE_C.body;
+    for (var m = 0; m < nb.lines.length; m++) ctx.fillText(nb.lines[m], M + 30, nb.top + 26 + m * 51);
+
+    // Footer
+    ctx.fillStyle = CUE_C.goldLine;
+    ctx.fillRect(M, L.footLineY, CW, 1.5);
+    ctx.font = cf(600, 26);
+    ctx.fillStyle = CUE_C.subtle;
+    ctx.textAlign = 'center';
+    ctx.fillText('이벤트히어로즈 웨딩 상담실 · 010-3177-5060 · @eventheroes_2015', W / 2, L.footY);
+    ctx.textAlign = 'left';
+
+    // Bottom gold bar
+    ctx.fillStyle = goldGrad(ctx, 0, W);
+    ctx.fillRect(0, H - 12, W, 12);
+  }
+
+  function buildCueCanvas(data) {
+    var mc = document.createElement('canvas');
+    mc.width = 8;
+    mc.height = 8;
+    var mctx = mc.getContext('2d');
+    var L = layoutCue(mctx, data);
+    var canvas = document.createElement('canvas');
+    canvas.width = Math.round(CUE_W * CUE_SCALE);
+    canvas.height = Math.round(L.height * CUE_SCALE);
+    var ctx = canvas.getContext('2d');
+    ctx.scale(CUE_SCALE, CUE_SCALE);
+    drawCue(ctx, data, L);
+    return { canvas: canvas, height: L.height };
+  }
+
+  function cleanName(s) {
+    return String(s || '').replace(/[\\/:*?"<>|\u0000-\u001F]/g, '').replace(/\s+/g, '').slice(0, 20);
+  }
+
+  function cueBaseName() {
+    var who = cleanName(txt('groom')) + cleanName(txt('bride'));
+    if (!who) {
+      var dv = txt('date');
+      if (dv) who = dv.replace(/-/g, '');
+    }
+    return '이벤트히어로즈_웨딩식순표' + (who ? '_' + who : '');
+  }
+
+  function cueFilename() { return cueBaseName() + '.png'; }
+
+  // ── Preview modal ──
+  var modal = $('imgModal');
+  var modalImg = $('modalImg');
+  var modalSave = $('modalSave');
+  var modalShare = $('modalShare');
+  var modalClose = $('modalClose');
+  var modalBackdrop = $('modalBackdrop');
+  var modalActions = $('modalActions');
+  var modalUrl = null;
+  var modalFile = null;
+  var lastFocus = null;
+
+  function triggerDownload(url, filename) {
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    try { a.click(); } catch (e) {}
+    setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 500);
+  }
+
+  function closeCueModal(silent) {
+    if (modalUrl) {
+      try { URL.revokeObjectURL(modalUrl); } catch (e) {}
+      modalUrl = null;
+    }
+    modalFile = null;
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.documentElement.classList.remove('modal-open');
+    modalImg.removeAttribute('src');
+    if (!silent && lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+  }
+
+  function canShareCue(file) {
+    if (!file || !navigator.share || !navigator.canShare) return false;
+    try { return !!navigator.canShare({ files: [file] }); } catch (e) { return false; }
+  }
+
+  function showCueModal(blob, filename) {
+    closeCueModal(true);
+    modalUrl = URL.createObjectURL(blob);
+    try { modalFile = new File([blob], filename, { type: 'image/png' }); } catch (e) { modalFile = null; }
+    modalImg.src = modalUrl;
+    modalSave.href = modalUrl;
+    modalSave.setAttribute('download', filename);
+    var shareOk = canShareCue(modalFile);
+    modalShare.hidden = !shareOk;
+    modalActions.classList.toggle('no-share', !shareOk);
+
+    // Direct download attempt (works on most Android/iOS browsers)
+    triggerDownload(modalUrl, filename);
+
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.documentElement.classList.add('modal-open');
+    try { modalClose.focus(); } catch (e) {}
+  }
+
+  function generateCueImage() {
+    var made;
+    try {
+      made = buildCueCanvas(cueData());
+    } catch (e) {
+      showToast('이미지 생성에 실패했어요. PDF 저장을 이용해 주세요.');
+      return;
+    }
+    var filename = cueFilename();
+    var canvas = made.canvas;
+    if (canvas.toBlob) {
+      canvas.toBlob(function (blob) {
+        if (blob) showCueModal(blob, filename);
+        else showToast('이미지 생성에 실패했어요. PDF 저장을 이용해 주세요.');
+      }, 'image/png');
+    } else {
+      try {
+        var url = canvas.toDataURL('image/png');
+        var bin = atob(url.split(',')[1]);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        showCueModal(new Blob([bytes], { type: 'image/png' }), filename);
+      } catch (e) {
+        showToast('이미지 생성에 실패했어요. PDF 저장을 이용해 주세요.');
+      }
+    }
+  }
+
+  modalClose.addEventListener('click', function () { closeCueModal(false); });
+  modalBackdrop.addEventListener('click', function () { closeCueModal(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal && !modal.hidden) closeCueModal(false);
+  });
+  modalShare.addEventListener('click', function () {
+    if (!modalFile) return;
+    try {
+      navigator.share({ files: [modalFile], title: '이벤트히어로즈 웨딩 식순 큐시트' }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        showToast('공유가 막혀 있어요. 이미지를 길게 눌러 저장해 주세요.');
+      });
+    } catch (e) {
+      showToast('공유가 막혀 있어요. 이미지를 길게 눌러 저장해 주세요.');
+    }
+  });
+
+  // ── Print-only A4 sheet (PDF 저장 via window.print) ──
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : c === '"' ? '&quot;' : '&#39;';
+    });
+  }
+
+  function renderPrint() {
+    var sheet = $('printSheet');
+    if (!sheet) return;
+    var d = cueData();
+    var h = '';
+    h += '<div class="ps-head">';
+    h += '<p class="ps-kicker">EVENT HEROES · WEDDING DESK</p>';
+    h += '<h1>웨딩 식순 큐시트</h1>';
+    h += '<p class="ps-when">' + escHtml(d.whenLine) + '</p>';
+    h += '</div>';
+    h += '<div class="ps-couple">';
+    for (var i = 0; i < d.cells.length; i++) {
+      var c = d.cells[i];
+      h += '<div class="ps-cell"><span>' + escHtml(c.label) + '</span><strong' + (c.value === '미선택' ? ' class="is-empty"' : '') + '>' + escHtml(c.value) + '</strong></div>';
+    }
+    h += '</div>';
+    h += '<h2 class="ps-sec">예식 순서</h2>';
+    h += '<table class="ps-table"><tbody>';
+    for (var j = 0; j < d.rows.length; j++) {
+      var r = d.rows[j];
+      h += '<tr' + (r.warn ? ' class="is-warn"' : '') + '><th scope="row">' + escHtml(r.label) + '</th><td>';
+      h += '<span class="ps-val">' + escHtml(r.value) + '</span>';
+      if (r.warn) h += ' <span class="ps-pill">※ 확인 필요</span>';
+      if (r.detail) h += '<span class="ps-detail">' + escHtml(r.detail) + '</span>';
+      h += '</td></tr>';
+    }
+    h += '</tbody></table>';
+    h += '<section class="ps-notes"><h2>기타 요청 · 사회자 전달사항</h2><p' + (d.memo ? '' : ' class="is-empty"') + '>' + escHtml(d.memo || '전달사항 없음') + '</p></section>';
+    h += '<p class="ps-foot">이벤트히어로즈 웨딩 상담실 · 010-3177-5060 · @eventheroes_2015</p>';
+    sheet.innerHTML = h;
+  }
+
+  function savePdf() {
+    renderPrint();
+    var prev = document.title;
+    document.title = cueBaseName();
+    var restore = function () {
+      document.title = prev;
+      window.removeEventListener('afterprint', restore);
+    };
+    window.addEventListener('afterprint', restore);
+    setTimeout(function () {
+      try { window.print(); } catch (e) { restore(); }
+    }, 40);
+    setTimeout(restore, 4000);
+  }
+
+  // Wiring
+  var imgBtn = $('imgBtn');
+  var dockImgBtn = $('dockImgBtn');
+  var pdfBtn = $('pdfBtn');
+  if (imgBtn) imgBtn.addEventListener('click', generateCueImage);
+  if (dockImgBtn) dockImgBtn.addEventListener('click', generateCueImage);
+  if (pdfBtn) pdfBtn.addEventListener('click', savePdf);
 })();
 </script>
 
