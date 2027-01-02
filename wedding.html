@@ -337,6 +337,13 @@
     line-height: 1.65;
     color: var(--muted);
   }
+  .multi-hint {
+    margin: -6px 0 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--gold-ink);
+  }
   .cond.callout {
     background: #FFF9EA;
     border-color: #EAD08E;
@@ -754,7 +761,7 @@
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
-    .ps-head { padding: 2.4mm 0 3.2mm; border-top: 1.3mm solid #A67C37; border-bottom: 0.7pt solid #E7D7B7; }
+    .ps-head { padding: 2mm 0 2.6mm; border-top: 1.3mm solid #A67C37; border-bottom: 0.7pt solid #E7D7B7; }
     .ps-kicker {
       margin: 0 0 1.2mm;
       font-size: 7.6pt;
@@ -774,13 +781,13 @@
     .ps-couple {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      margin-top: 3.4mm;
+      margin-top: 2.8mm;
       border: 0.7pt solid #E7D7B7;
       border-radius: 2.4mm;
       background: #FAF8F5;
       overflow: hidden;
     }
-    .ps-cell { padding: 1.85mm 3.6mm; }
+    .ps-cell { padding: 1.5mm 3.6mm; }
     .ps-cell:nth-child(odd) { border-right: 0.5pt solid #EAE3D7; }
     .ps-cell:not(:nth-last-child(-n+2)) { border-bottom: 0.5pt solid #EAE3D7; }
     .ps-cell span {
@@ -799,7 +806,7 @@
     }
     .ps-cell strong.is-empty, .ps-notes p.is-empty { color: #9CA3AF; font-weight: 600; }
     .ps-sec {
-      margin: 3.4mm 0 1.3mm;
+      margin: 2.6mm 0 1.1mm;
       font-size: 9pt;
       font-weight: 800;
       letter-spacing: 0.08em;
@@ -809,7 +816,7 @@
     .ps-table tr { break-inside: avoid; }
     .ps-table th {
       width: 33mm;
-      padding: 1.45mm 3.5mm 1.45mm 0;
+      padding: 1.15mm 3.5mm 1.15mm 0;
       text-align: left;
       vertical-align: top;
       font-size: 10.2pt;
@@ -819,7 +826,7 @@
       border-top: 0.5pt solid #EAE3D7;
     }
     .ps-table td {
-      padding: 1.45mm 0;
+      padding: 1.15mm 0;
       vertical-align: top;
       border-top: 0.5pt solid #EAE3D7;
     }
@@ -847,7 +854,7 @@
     }
     .ps-table tr.is-warn .ps-val { color: #5E4510; font-weight: 700; }
     .ps-table tr.is-warn .ps-detail { color: #7A5514; }
-    .ps-notes { margin-top: 3.2mm; break-inside: avoid; }
+    .ps-notes { margin-top: 2.6mm; break-inside: avoid; }
     .ps-notes h2 {
       margin: 0 0 1.3mm;
       font-size: 10.2pt;
@@ -857,7 +864,7 @@
     }
     .ps-notes p {
       margin: 0;
-      padding: 2.8mm 3.4mm;
+      padding: 2.2mm 3.2mm;
       border: 0.6pt solid #E7D7B7;
       border-radius: 2.2mm;
       background: #FBF6EC;
@@ -870,8 +877,8 @@
       overflow-wrap: anywhere;
     }
     .ps-foot {
-      margin: 4mm 0 0;
-      padding-top: 2.2mm;
+      margin: 3mm 0 0;
+      padding-top: 1.8mm;
       border-top: 0.6pt solid #E7D7B7;
       text-align: center;
       font-size: 8.2pt;
@@ -1016,26 +1023,10 @@
       </div>
     </section>
 
-    <!-- 05 화동 입장 -->
-    <section class="card" aria-labelledby="s04">
-      <div class="card-head">
-        <span class="num" aria-hidden="true">05</span>
-        <h2 id="s04">화동 입장</h2>
-      </div>
-      <div class="chips" role="radiogroup" aria-labelledby="s04" data-group="flowerGirl">
-        <button type="button" class="chip" role="radio" aria-checked="false" data-value="있음">있음</button>
-        <button type="button" class="chip" role="radio" aria-checked="false" data-value="없음">없음</button>
-      </div>
-      <div class="cond" id="row-flowerGirlNote" hidden>
-        <label for="flowerGirlNote">화동 메모 (선택)</label>
-        <input id="flowerGirlNote" data-save type="text" placeholder="화동 인원·역할 메모, 예: 조카 2명 꽃바구니" autocomplete="off">
-      </div>
-    </section>
-
-    <!-- 06 신랑 입장 -->
+    <!-- 05 신랑 입장 -->
     <section class="card" aria-labelledby="s05">
       <div class="card-head">
-        <span class="num" aria-hidden="true">06</span>
+        <span class="num" aria-hidden="true">05</span>
         <h2 id="s05">신랑 입장</h2>
       </div>
       <div class="chips" role="radiogroup" aria-labelledby="s05" data-group="groomEntry">
@@ -1049,29 +1040,35 @@
       </div>
     </section>
 
-    <!-- 07 신부 입장 -->
+    <!-- 06 신부 입장 -->
     <section class="card" aria-labelledby="s06">
       <div class="card-head">
-        <span class="num" aria-hidden="true">07</span>
+        <span class="num" aria-hidden="true">06</span>
         <h2 id="s06">신부 입장</h2>
       </div>
       <div class="chips" role="radiogroup" aria-labelledby="s06" data-group="brideEntry">
-        <button type="button" class="chip" role="radio" aria-checked="false" data-value="아버님 손잡고 입장">아버님 손잡고 입장</button>
-        <button type="button" class="chip" role="radio" aria-checked="false" data-value="단독 입장">단독 입장</button>
-        <button type="button" class="chip" role="radio" aria-checked="false" data-value="양가 부모님 동반">양가 부모님 동반</button>
-        <button type="button" class="chip" role="radio" aria-checked="false" data-value="앞 LED 열리며 입장">앞 LED 열리며 입장</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="버진로드 단독 입장">버진로드 단독 입장</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="버진로드 아버님과 입장">버진로드 아버님과 입장</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="버진로드 프로포즈 입장 (신랑 부케 전달)">버진로드 프로포즈 입장 (신랑 부케 전달)</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="앞 LED 단독 입장">앞 LED 단독 입장</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="앞 LED 아버님과 입장">앞 LED 아버님과 입장</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="앞 LED 프로포즈 입장 (신랑 부케 전달)">앞 LED 프로포즈 입장 (신랑 부케 전달)</button>
         <button type="button" class="chip" role="radio" aria-checked="false" data-value="직접 입력">직접 입력</button>
       </div>
       <div class="cond" id="row-brideCustom" hidden>
         <label for="brideCustom">신부 입장 직접 입력</label>
         <input id="brideCustom" data-save type="text" placeholder="예: 어머님과 함께 입장" autocomplete="off">
       </div>
+      <div class="field" style="margin-top:12px;">
+        <label for="brideNote">신부 입장곡·연출 메모 (선택)</label>
+        <input id="brideNote" data-save type="text" placeholder="예: 입장곡 · 신랑님이 부케 전달" autocomplete="off">
+      </div>
     </section>
 
-    <!-- 08 입장 음원(BGM) 타이밍 -->
+    <!-- 07 입장 음원(BGM) 타이밍 -->
     <section class="card" aria-labelledby="s-bgm">
       <div class="card-head">
-        <span class="num" aria-hidden="true">08</span>
+        <span class="num" aria-hidden="true">07</span>
         <h2 id="s-bgm">입장 음원(BGM) 타이밍</h2>
       </div>
       <div class="chips" role="radiogroup" aria-labelledby="s-bgm" data-group="bgmTiming">
@@ -1089,10 +1086,10 @@
       </div>
     </section>
 
-    <!-- 09 신랑·신부 맞절 -->
+    <!-- 08 신랑·신부 맞절 -->
     <section class="card" aria-labelledby="s-bow">
       <div class="card-head">
-        <span class="num" aria-hidden="true">09</span>
+        <span class="num" aria-hidden="true">08</span>
         <h2 id="s-bow">신랑·신부 맞절</h2>
       </div>
       <div class="chips" role="radiogroup" aria-labelledby="s-bow" data-group="bow">
@@ -1105,26 +1102,10 @@
       </div>
     </section>
 
-    <!-- 10 예물 교환 -->
-    <section class="card" aria-labelledby="s07">
-      <div class="card-head">
-        <span class="num" aria-hidden="true">10</span>
-        <h2 id="s07">예물 교환</h2>
-      </div>
-      <div class="chips" role="radiogroup" aria-labelledby="s07" data-group="rings">
-        <button type="button" class="chip" role="radio" aria-checked="false" data-value="있음">있음</button>
-        <button type="button" class="chip" role="radio" aria-checked="false" data-value="없음">없음</button>
-      </div>
-      <div class="cond" id="row-ringsNote" hidden>
-        <label for="ringsNote">반지 전달자 메모 (선택)</label>
-        <input id="ringsNote" data-save type="text" placeholder="반지 전달자 메모, 예: 화동 / 신랑 들러리 / 직접" autocomplete="off">
-      </div>
-    </section>
-
-    <!-- 11 혼인서약서 -->
+    <!-- 09 혼인서약서 -->
     <section class="card" aria-labelledby="s08">
       <div class="card-head">
-        <span class="num" aria-hidden="true">11</span>
+        <span class="num" aria-hidden="true">09</span>
         <h2 id="s08">혼인서약서</h2>
       </div>
       <div class="chips" role="radiogroup" aria-labelledby="s08" data-group="vows">
@@ -1137,6 +1118,38 @@
       <p class="vows-tip" id="row-vowsTip" hidden>사회자 문답식: “서로 사랑하고 존중하겠습니까?” → 신랑·신부 “네!” 호응으로 이끌어 갑니다.</p>
     </section>
 
+    <!-- 10 화동 입장 -->
+    <section class="card" aria-labelledby="s04">
+      <div class="card-head">
+        <span class="num" aria-hidden="true">10</span>
+        <h2 id="s04">화동 입장</h2>
+      </div>
+      <div class="chips" role="radiogroup" aria-labelledby="s04" data-group="flowerGirl">
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="있음">있음</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="없음">없음</button>
+      </div>
+      <div class="cond" id="row-flowerGirlNote" hidden>
+        <label for="flowerGirlNote">화동 메모 (선택)</label>
+        <input id="flowerGirlNote" data-save type="text" placeholder="화동 인원·역할 메모, 예: 조카 2명 꽃바구니" autocomplete="off">
+      </div>
+    </section>
+
+    <!-- 11 예물 교환 -->
+    <section class="card" aria-labelledby="s07">
+      <div class="card-head">
+        <span class="num" aria-hidden="true">11</span>
+        <h2 id="s07">예물 교환</h2>
+      </div>
+      <div class="chips" role="radiogroup" aria-labelledby="s07" data-group="rings">
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="있음">있음</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="없음">없음</button>
+      </div>
+      <div class="cond" id="row-ringsNote" hidden>
+        <label for="ringsNote">반지 전달자 메모 (선택)</label>
+        <input id="ringsNote" data-save type="text" placeholder="반지 전달자 메모, 예: 화동 / 신랑 들러리 / 직접" autocomplete="off">
+      </div>
+    </section>
+
     <!-- 12 성혼선언문 -->
     <section class="card" aria-labelledby="s09">
       <div class="card-head">
@@ -1146,7 +1159,6 @@
       <div class="chips" role="radiogroup" aria-labelledby="s09" data-group="declaration">
         <button type="button" class="chip" role="radio" aria-checked="false" data-value="신랑측 혼주">신랑측 혼주</button>
         <button type="button" class="chip" role="radio" aria-checked="false" data-value="신부측 혼주">신부측 혼주</button>
-        <button type="button" class="chip" role="radio" aria-checked="false" data-value="양가 혼주 공동">양가 혼주 공동</button>
         <button type="button" class="chip" role="radio" aria-checked="false" data-value="사회자 대독">사회자 대독</button>
         <button type="button" class="chip" role="radio" aria-checked="false" data-value="주례 선생님">주례 선생님</button>
       </div>
@@ -1196,8 +1208,6 @@
         <span class="label" id="lbl-bowOrder">순서</span>
         <div class="chips" role="radiogroup" aria-labelledby="lbl-bowOrder" data-group="bowOrder">
           <button type="button" class="chip" role="radio" aria-checked="false" data-value="신부측 → 신랑측">신부측 → 신랑측</button>
-          <button type="button" class="chip" role="radio" aria-checked="false" data-value="신랑측 → 신부측">신랑측 → 신부측</button>
-          <button type="button" class="chip" role="radio" aria-checked="false" data-value="양가 동시">양가 동시</button>
           <button type="button" class="chip" role="radio" aria-checked="false" data-value="생략">생략</button>
         </div>
       </div>
@@ -1209,11 +1219,11 @@
         </div>
       </div>
       <div class="cond" id="row-bowExtra">
-        <span class="label" id="lbl-bowExtra">마무리 연출 · 복수 선택 가능</span>
-        <div class="chips" role="group" aria-labelledby="lbl-bowExtra" data-group="bowExtra" data-multi="true">
-          <button type="button" class="chip" role="checkbox" aria-checked="false" data-value="포옹">포옹 포함 (일어나셔서 포옹)</button>
-          <button type="button" class="chip" role="checkbox" aria-checked="false" data-value="신랑·신부·혼주 함께 손 모으고 만세 (우리 가족 파이팅)">신랑·신부·혼주 함께 손 모으고 만세 (우리 가족 파이팅)</button>
-          <button type="button" class="chip" role="checkbox" aria-checked="false" data-value="없음">없음</button>
+        <span class="label" id="lbl-bowExtra">마무리 연출</span>
+        <div class="chips" role="radiogroup" aria-labelledby="lbl-bowExtra" data-group="bowExtra">
+          <button type="button" class="chip" role="radio" aria-checked="false" data-value="포옹 포함 (일어나셔서 포옹)">포옹 포함 (일어나셔서 포옹)</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-value="신랑·신부·혼주 함께 손 모으고 만세 (눈물 방지용 · 우리 가족 파이팅)">신랑·신부·혼주 함께 손 모으고 만세 (눈물 방지용 · 우리 가족 파이팅)</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-value="없음">없음</button>
         </div>
       </div>
     </section>
@@ -1224,12 +1234,13 @@
         <span class="num" aria-hidden="true">16</span>
         <h2 id="s13">행진 연출</h2>
       </div>
-      <div class="chips" role="radiogroup" aria-labelledby="s13" data-group="exit">
-        <button type="button" class="chip" role="radio" aria-checked="false" data-value="일반 행진">일반 행진</button>
-        <button type="button" class="chip" role="radio" aria-checked="false" data-value="플라워샤워">플라워샤워</button>
-        <button type="button" class="chip" role="radio" aria-checked="false" data-value="만세 삼창·이벤트">만세 삼창·이벤트</button>
-        <button type="button" class="chip" role="radio" aria-checked="false" data-value="행진댄스">행진댄스</button>
-        <button type="button" class="chip" role="radio" aria-checked="false" data-value="직접 입력">직접 입력</button>
+      <p class="multi-hint">복수 선택 가능</p>
+      <div class="chips" role="group" aria-labelledby="s13" data-group="exit" data-multi="true">
+        <button type="button" class="chip" role="checkbox" aria-checked="false" data-value="일반 행진">일반 행진</button>
+        <button type="button" class="chip" role="checkbox" aria-checked="false" data-value="행진댄스">행진댄스</button>
+        <button type="button" class="chip" role="checkbox" aria-checked="false" data-value="사회자 이벤트">사회자 이벤트</button>
+        <button type="button" class="chip" role="checkbox" aria-checked="false" data-value="플라워샤워 (행진 후 진행)">플라워샤워 (행진 후 진행)</button>
+        <button type="button" class="chip" role="checkbox" aria-checked="false" data-value="직접 입력">직접 입력</button>
       </div>
       <div class="cond" id="row-exitDanceNote" hidden>
         <label for="exitDanceNote">행진댄스 곡명·멘트 메모 (선택)</label>
@@ -1253,7 +1264,7 @@
       </div>
     </section>
 
-    <!-- 15 요약본 -->
+    <!-- 요약본 -->
     <section class="summary-card" aria-labelledby="summary-title">
       <div class="summary-head">
         <div>
@@ -1365,6 +1376,24 @@
     return sel[name] ? sel[name] : '미선택';
   }
 
+  function exitList() {
+    return Array.isArray(sel.exit) ? sel.exit : [];
+  }
+
+  function exitValue() {
+    var arr = exitList();
+    if (!arr.length) return '미선택';
+    return arr.map(function (v) {
+      return v === '직접 입력' ? (txt('exitCustom') || '직접 입력') : v;
+    }).join(' · ');
+  }
+
+  function mapExit(v) {
+    if (v === '만세 삼창·이벤트') return '사회자 이벤트';
+    if (v === '플라워샤워' || v === '플라워샤워·버블') return '플라워샤워 (행진 후 진행)';
+    return v;
+  }
+
   function fmtDate(v) {
     if (!v) return '';
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
@@ -1373,31 +1402,36 @@
     return m[1] + '년 ' + Number(m[2]) + '월 ' + Number(m[3]) + '일 (' + WEEK[d.getDay()] + ')';
   }
 
-  var BOW_HUG = '포옹';
-  var BOW_CHEER = '신랑·신부·혼주 함께 손 모으고 만세 (우리 가족 파이팅)';
+  var BOW_HUG = '포옹 포함 (일어나셔서 포옹)';
+  var BOW_CHEER = '신랑·신부·혼주 함께 손 모으고 만세 (눈물 방지용 · 우리 가족 파이팅)';
+  var BOW_CHEER_OLD = '신랑·신부·혼주 함께 손 모으고 만세 (우리 가족 파이팅)';
   var VOWS_QA = '사회자 진행 (문답식)';
   var VOWS_READ = '신랑·신부 직접 낭독';
 
-  function bowExtras() {
-    var arr = Array.isArray(sel.bowExtra) ? sel.bowExtra : [];
-    var out = [];
-    if (arr.indexOf(BOW_HUG) >= 0) out.push(BOW_HUG);
-    if (arr.indexOf(BOW_CHEER) >= 0) out.push(BOW_CHEER);
-    return out;
+  // 마무리 연출 is single-select; returns one choice (or '' for 없음/미선택)
+  function bowOutro() {
+    var v = sel.bowExtra;
+    if (!v || v === '없음') return '';
+    return v;
+  }
+
+  function mapBowOutro(v) {
+    if (v === BOW_HUG || v === '포옹') return BOW_HUG;
+    if (v === BOW_CHEER || v === BOW_CHEER_OLD || v === '만세' || (typeof v === 'string' && v.indexOf('만세') >= 0)) return BOW_CHEER;
+    if (v === '없음') return '없음';
+    return '';
   }
 
   function bowValue() {
     if (sel.bowOrder === '생략') return '생략';
+    if (!sel.bowOrder) return '미선택';
     var bow = pick('bowOrder');
-    var extras = bowExtras();
+    var outro = bowOutro();
     if (sel.bowStyle) {
       bow += ' · ' + sel.bowStyle;
-      if (extras.length) {
-        bow += ' 후 ' + extras[0];
-        for (var i = 1; i < extras.length; i++) bow += ' · ' + extras[i];
-      }
-    } else {
-      for (var j = 0; j < extras.length; j++) bow += ' · ' + extras[j];
+      if (outro) bow += ' 후 ' + outro;
+    } else if (outro) {
+      bow += ' · ' + outro;
     }
     return bow;
   }
@@ -1433,15 +1467,12 @@
     }
     lines.push('• 화촉점화: ' + candle);
 
-    var fg = pick('flowerGirl');
-    if (sel.flowerGirl === '있음' && txt('flowerGirlNote')) fg += ' (' + txt('flowerGirlNote') + ')';
-    lines.push('• 화동 입장: ' + fg);
-
     var groom = pick('groomEntry');
     if (txt('groomNote')) groom += ' (입장곡·연출: ' + txt('groomNote') + ')';
     lines.push('• 신랑 입장: ' + groom);
 
     var bride = sel.brideEntry === '직접 입력' ? (txt('brideCustom') || '직접 입력') : pick('brideEntry');
+    if (txt('brideNote')) bride += ' (입장곡·연출: ' + txt('brideNote') + ')';
     lines.push('• 신부 입장: ' + bride);
 
     var bgm;
@@ -1457,11 +1488,16 @@
     if (sel.bow === '있음' && txt('bowNote')) matchBow += ' (연출: ' + txt('bowNote') + ')';
     lines.push('• 신랑·신부 맞절: ' + matchBow);
 
+    lines.push('• 혼인서약서: ' + pick('vows'));
+
+    var fg = pick('flowerGirl');
+    if (sel.flowerGirl === '있음' && txt('flowerGirlNote')) fg += ' (' + txt('flowerGirlNote') + ')';
+    lines.push('• 화동 입장: ' + fg);
+
     var rings = pick('rings');
     if (sel.rings === '있음' && txt('ringsNote')) rings += ' (전달: ' + txt('ringsNote') + ')';
     lines.push('• 예물 교환: ' + rings);
 
-    lines.push('• 혼인서약서: ' + pick('vows'));
     lines.push('• 성혼선언문: ' + pick('declaration'));
 
     var speech = pick('speech');
@@ -1474,8 +1510,8 @@
 
     lines.push('• 양가 부모님 인사: ' + bowValue());
 
-    var exit = sel.exit === '직접 입력' ? (txt('exitCustom') || '직접 입력') : pick('exit');
-    if (sel.exit === '행진댄스' && txt('exitDanceNote')) exit += ' (곡명·멘트: ' + txt('exitDanceNote') + ')';
+    var exit = exitValue();
+    if (exitList().indexOf('행진댄스') >= 0 && txt('exitDanceNote')) exit += ' (곡명·멘트: ' + txt('exitDanceNote') + ')';
     lines.push('• 행진 연출: ' + exit);
 
     var memo = txt('memo');
@@ -1517,8 +1553,8 @@
     toggle('row-songNote', sel.song !== '없음');
     toggle('row-bowStyle', sel.bowOrder !== '생략');
     toggle('row-bowExtra', sel.bowOrder !== '생략');
-    toggle('row-exitCustom', sel.exit === '직접 입력');
-    toggle('row-exitDanceNote', sel.exit === '행진댄스');
+    toggle('row-exitCustom', exitList().indexOf('직접 입력') >= 0);
+    toggle('row-exitDanceNote', exitList().indexOf('행진댄스') >= 0);
     renderSummary();
     renderPrint();
     saveDraft();
@@ -1651,20 +1687,70 @@
       } else if (data.g.vows === '신랑·신부 낭독') {
         data.g.vows = VOWS_READ;
       }
-      // Migrate older 행진 연출 label (버블 제외)
-      if (data.g.exit === '플라워샤워·버블') {
-        data.g.exit = '플라워샤워';
+      // Migrate older 행진 연출 labels and wrap older single string drafts into an array
+      if (typeof data.g.exit === 'string') {
+        data.g.exit = [data.g.exit];
+      }
+      if (Array.isArray(data.g.exit)) {
+        var mappedExit = [];
+        data.g.exit.forEach(function (v) {
+          var mv = mapExit(v);
+          if (typeof mv === 'string' && mappedExit.indexOf(mv) < 0) mappedExit.push(mv);
+        });
+        mappedExit.sort(function (a, b) {
+          var ia = -1, ib = -1;
+          groups.exit.forEach(function (c, i) {
+            var cv = c.getAttribute('data-value');
+            if (cv === a) ia = i;
+            if (cv === b) ib = i;
+          });
+          return ia - ib;
+        });
+        data.g.exit = mappedExit;
+      }
+      // Removed 성혼선언문 option (양가 혼주 공동): clear older drafts to unselected
+      if (data.g.declaration === '양가 혼주 공동') {
+        delete data.g.declaration;
+      }
+      // Migrate older 신부 입장 labels to the new 입장 위치 + 방식 choices
+      if (data.g.brideEntry === '아버님 손잡고 입장') {
+        data.g.brideEntry = '버진로드 아버님과 입장';
+      } else if (data.g.brideEntry === '단독 입장') {
+        data.g.brideEntry = '버진로드 단독 입장';
+      } else if (data.g.brideEntry === '앞 LED 열리며 입장') {
+        data.g.brideEntry = '앞 LED 단독 입장';
+      }
+      // Removed 양가 부모님 인사 options (신랑측 → 신부측, 양가 동시): clear them (and their 후속 연출) to unselected
+      if (data.g.bowOrder === '신랑측 → 신부측' || data.g.bowOrder === '양가 동시') {
+        delete data.g.bowOrder;
+        delete data.g.bowStyle;
+        delete data.g.bowExtra;
       }
       // Migrate older single-choice bowStyle drafts to the new 인사 방식 + 마무리 연출 pair
       if (data.g.bowStyle === '정중한 목례') {
         data.g.bowStyle = '목례(허리 숙여 인사)';
       } else if (data.g.bowStyle === '포옹') {
         data.g.bowStyle = undefined;
-        if (!Array.isArray(data.g.bowExtra)) data.g.bowExtra = [BOW_HUG];
+        if (!data.g.bowExtra) data.g.bowExtra = BOW_HUG;
       }
       if (data.g.bowHug) {
-        if (!Array.isArray(data.g.bowExtra) && data.g.bowHug === '포옹 포함') data.g.bowExtra = [BOW_HUG];
+        if (!data.g.bowExtra && data.g.bowHug === '포옹 포함') data.g.bowExtra = BOW_HUG;
         delete data.g.bowHug;
+      }
+      // 마무리 연출 is now single-select: take the first item from older multi-select arrays
+      if (Array.isArray(data.g.bowExtra)) {
+        var firstExtra = mapBowOutro(data.g.bowExtra[0]);
+        if (firstExtra) data.g.bowExtra = firstExtra; else delete data.g.bowExtra;
+      } else if (typeof data.g.bowExtra === 'string') {
+        var mappedExtra = mapBowOutro(data.g.bowExtra);
+        if (mappedExtra) data.g.bowExtra = mappedExtra; else delete data.g.bowExtra;
+      }
+      // Older drafts may carry the outro under bowOutro as an array (e.g. ['포옹', '만세'])
+      if (data.g.bowOutro !== undefined) {
+        var rawOutro = Array.isArray(data.g.bowOutro) ? data.g.bowOutro[0] : data.g.bowOutro;
+        var mappedOutro = mapBowOutro(rawOutro);
+        if (mappedOutro) data.g.bowExtra = mappedOutro; else delete data.g.bowExtra;
+        delete data.g.bowOutro;
       }
       Object.keys(groups).forEach(function (name) {
         var v = data.g[name];
@@ -1786,12 +1872,10 @@
     }
     rows.push({ label: '화촉점화', value: candle });
 
-    rows.push({ label: '화동 입장', value: pick('flowerGirl'), detail: sel.flowerGirl === '있음' ? txt('flowerGirlNote') : '' });
-
     rows.push({ label: '신랑 입장', value: pick('groomEntry'), detail: txt('groomNote') ? '입장곡·연출: ' + txt('groomNote') : '' });
 
     var brideV = sel.brideEntry === '직접 입력' ? (txt('brideCustom') || '직접 입력') : pick('brideEntry');
-    rows.push({ label: '신부 입장', value: brideV });
+    rows.push({ label: '신부 입장', value: brideV, detail: txt('brideNote') ? '입장곡·연출: ' + txt('brideNote') : '' });
 
     if (sel.bgmTiming === BGM_TIMED) {
       rows.push({ label: '입장 음원(BGM) 타이밍', value: BGM_TIMED, detail: txt('bgmNote') || '원하는 구간·음원 파일을 예식 3일 전까지 전달', warn: true });
@@ -1800,16 +1884,17 @@
     }
 
     rows.push({ label: '신랑·신부 맞절', value: pick('bow'), detail: sel.bow === '있음' && txt('bowNote') ? '연출: ' + txt('bowNote') : '' });
-    rows.push({ label: '예물 교환', value: pick('rings'), detail: sel.rings === '있음' && txt('ringsNote') ? '전달: ' + txt('ringsNote') : '' });
     rows.push({ label: '혼인서약서', value: pick('vows') });
+    rows.push({ label: '화동 입장', value: pick('flowerGirl'), detail: sel.flowerGirl === '있음' ? txt('flowerGirlNote') : '' });
+    rows.push({ label: '예물 교환', value: pick('rings'), detail: sel.rings === '있음' && txt('ringsNote') ? '전달: ' + txt('ringsNote') : '' });
     rows.push({ label: '성혼선언문', value: pick('declaration') });
     rows.push({ label: '축사·덕담', value: pick('speech'), detail: sel.speech === '있음' && txt('speechNote') ? '성함·관계: ' + txt('speechNote') : '' });
     rows.push({ label: '축가', value: pick('song'), detail: sel.song !== '없음' && txt('songNote') ? '관계·곡명·MR: ' + txt('songNote') : '' });
 
     rows.push({ label: '양가 부모님 인사', value: bowValue() });
 
-    var exitV = sel.exit === '직접 입력' ? (txt('exitCustom') || '직접 입력') : pick('exit');
-    rows.push({ label: '행진 연출', value: exitV, detail: sel.exit === '행진댄스' && txt('exitDanceNote') ? '곡명·멘트: ' + txt('exitDanceNote') : '' });
+    var exitV = exitValue();
+    rows.push({ label: '행진 연출', value: exitV, detail: exitList().indexOf('행진댄스') >= 0 && txt('exitDanceNote') ? '곡명·멘트: ' + txt('exitDanceNote') : '' });
 
     return {
       whenLine: when + ' · ' + hall,
