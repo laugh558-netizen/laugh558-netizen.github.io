@@ -53,7 +53,7 @@
     word-break: keep-all;
     overflow-wrap: break-word;
     -webkit-tap-highlight-color: transparent;
-    padding-bottom: calc(44px + env(safe-area-inset-bottom));
+    padding-bottom: calc(86px + env(safe-area-inset-bottom));
   }
   a { color: inherit; }
   .container {
@@ -543,6 +543,56 @@
   .footer strong { color: #A9B2C2; }
   .footer a { color: #A9B2C2; text-decoration: none; }
   .footer a:hover { color: var(--accent); }
+
+  /* Floating BGM toggle */
+  .bgm-toggle {
+    position: fixed;
+    right: max(14px, env(safe-area-inset-right));
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 0 16px 0 13px;
+    border-radius: 999px;
+    border: 1px solid rgb(229 185 92 / .45);
+    background: rgb(21 26 36 / .92);
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgb(0 0 0 / .45);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: transform 120ms ease-out, background 160ms ease-out, color 160ms ease-out, border-color 160ms ease-out;
+    touch-action: manipulation;
+  }
+  .bgm-toggle:active { transform: scale(.96); }
+  .bgm-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .bgm-ico { width: 17px; height: 17px; flex: none; display: none; }
+  .bgm-toggle[aria-pressed="false"] .bgm-ico-play { display: block; }
+  .bgm-toggle[aria-pressed="true"] .bgm-ico-pause { display: block; }
+  .bgm-toggle[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-dark);
+    animation: bgm-pulse 2.2s ease-in-out infinite;
+  }
+  .bgm-toggle[data-state="error"] {
+    opacity: .55;
+    cursor: default;
+  }
+  @keyframes bgm-pulse {
+    0%, 100% { box-shadow: 0 10px 26px rgb(0 0 0 / .45), 0 0 0 0 rgb(229 185 92 / .40); }
+    50% { box-shadow: 0 10px 26px rgb(0 0 0 / .45), 0 0 0 7px rgb(229 185 92 / 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bgm-toggle[aria-pressed="true"] { animation: none; }
+  }
 </style>
 </head>
 <body>
@@ -785,6 +835,14 @@
   </footer>
 </div>
 
+<!-- Floating BGM toggle (starts paused; loads audio only on tap) -->
+<button class="bgm-toggle" id="ehBgmBtn" type="button" aria-label="배경음악 재생" aria-pressed="false">
+  <svg class="bgm-ico bgm-ico-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9 18.5a2.5 2.5 0 1 1-2-2.45V5.6l11-2.1v11.55a2.5 2.5 0 1 1-2-2.45V7.1L9 8.6z"/></svg>
+  <svg class="bgm-ico bgm-ico-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+  <span class="bgm-label">BGM 재생</span>
+</button>
+<audio id="eh-bgm" src="bgm.mp3" loop preload="none"></audio>
+
 <script>
 (function() {
   const buttons = document.querySelectorAll('#filterRow .tab-chip');
@@ -796,6 +854,60 @@
       cards.forEach(c => c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat));
     });
   });
+})();
+
+(function() {
+  const btn = document.getElementById('ehBgmBtn');
+  const audio = document.getElementById('eh-bgm');
+  if (!btn || !audio) return;
+  const label = btn.querySelector('.bgm-label');
+  const VOLUME = 0.35;
+  let failed = false;
+  let retryTimer = 0;
+
+  try { audio.volume = VOLUME; } catch (e) {}
+  audio.addEventListener('loadedmetadata', () => { try { audio.volume = VOLUME; } catch (e) {} });
+
+  function setUI(playing) {
+    btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    btn.setAttribute('aria-label', playing ? '배경음악 정지' : '배경음악 재생');
+    label.textContent = playing ? 'BGM 재생 중' : 'BGM 재생';
+  }
+
+  function markError() {
+    failed = true;
+    btn.dataset.state = 'error';
+    btn.setAttribute('aria-pressed', 'false');
+    btn.setAttribute('aria-label', '배경음악을 불러올 수 없습니다');
+    label.textContent = 'BGM 사용 불가';
+  }
+
+  btn.addEventListener('click', async () => {
+    if (failed) return;
+    clearTimeout(retryTimer);
+    if (audio.paused) {
+      try {
+        try { audio.volume = VOLUME; } catch (e) {}
+        await audio.play();
+        setUI(true);
+      } catch (err) {
+        setUI(false);
+        if (audio.error) {
+          markError();
+        } else {
+          label.textContent = '재생 실패 · 다시 눌러주세요';
+          retryTimer = setTimeout(() => { if (audio.paused && !failed) setUI(false); }, 2200);
+        }
+      }
+    } else {
+      audio.pause();
+      setUI(false);
+    }
+  });
+
+  audio.addEventListener('play', () => { if (!failed) setUI(true); });
+  audio.addEventListener('pause', () => { if (!failed) setUI(false); });
+  audio.addEventListener('error', markError);
 })();
 </script>
 </body>
