@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>이벤트히어로즈 가족행사 안내서 | 돌잔치 · 고희연 · 산수연</title>
-<meta name="description" content="MC이상민이 준비한 돌잔치·칠순·팔순 식순과 사전 준비 안내서입니다.">
-<meta name="author" content="이벤트히어로즈 MC이상민">
+<meta name="description" content="이벤트히어로즈 가족행사 상담실이 준비한 돌잔치·칠순·팔순 식순과 사전 준비 안내서입니다.">
+<meta name="author" content="이벤트히어로즈 가족행사 상담실">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://eventheroes.kr/family">
 <meta name="theme-color" content="#FFFFFF">
@@ -17,11 +17,11 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://eventheroes.kr/family">
 <meta property="og:title" content="이벤트히어로즈 가족행사 안내서 | 돌잔치 · 고희연 · 산수연">
-<meta property="og:description" content="MC이상민이 준비한 돌잔치·칠순·팔순 식순과 사전 준비 안내서입니다.">
+<meta property="og:description" content="이벤트히어로즈 가족행사 상담실이 준비한 돌잔치·칠순·팔순 식순과 사전 준비 안내서입니다.">
 <meta property="og:image" content="https://eventheroes.kr/og-thumb.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="이벤트히어로즈 MC이상민">
+<meta property="og:image:alt" content="이벤트히어로즈 가족행사 상담실">
 
 <script>
 (function(){
@@ -71,6 +71,7 @@
   }
 
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html, body { margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
@@ -283,21 +284,12 @@
     white-space: nowrap;
   }
 
-  /* Greeting card */
+  /* Greeting card (상담실 인사말) */
   .greet {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 20px;
     overflow: hidden;
-  }
-  .greet-photo { margin: 0; background: var(--surface-2); line-height: 0; }
-  .greet-photo img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 11;
-    object-fit: cover;
-    object-position: 50% 16%;
   }
   .greet-copy { padding: 20px 18px 22px; }
   .greet-hello {
@@ -309,6 +301,21 @@
     color: var(--ink);
   }
   .greet-hello .hl { color: var(--accent-ink); }
+  .greet-desk {
+    margin: -4px 0 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: var(--accent-tint);
+    border: 1px solid var(--accent-line);
+    color: var(--accent-ink);
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+  }
   .greet-copy p.msg { margin: 0; font-size: 15px; line-height: 1.78; color: var(--body); }
   .greet-copy p.msg + p.msg { margin-top: 8px; }
   .greet-sign {
@@ -321,10 +328,7 @@
     color: var(--subtle) !important;
   }
   @media (min-width: 700px) {
-    .greet { display: grid; grid-template-columns: 250px 1fr; align-items: stretch; }
-    .greet-photo { height: 100%; }
-    .greet-photo img { height: 100%; min-height: 320px; aspect-ratio: auto; object-position: 50% 14%; }
-    .greet-copy { padding: 26px 26px 26px 24px; }
+    .greet-copy { padding: 26px 26px; }
   }
 
   /* Step list */
@@ -757,51 +761,52 @@
     grid-template-columns: 1.35fr 1fr;
     gap: 10px;
   }
-  .dock-call {
-    display: flex;
-    align-items: center;
-    gap: 9px;
+  .dock-save {
+    min-width: 0;
     min-height: 54px;
-    padding: 0 13px;
+    padding: 0 8px;
+    border: 0;
     border-radius: 16px;
-    background: var(--accent);
+    background: linear-gradient(180deg, var(--accent) 0%, var(--accent-ink) 100%);
     color: #fff;
-    text-decoration: none;
+    font-size: clamp(13px, 3.6vw, 15px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
     box-shadow: 0 8px 20px var(--accent-soft);
     transition: transform .12s ease;
   }
-  .dock-call svg { flex: none; }
-  .dock-call-txt { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
-  .dock-call-txt strong {
-    font-size: 16px;
-    font-weight: 800;
-    letter-spacing: 0.01em;
-    white-space: nowrap;
-  }
-  .dock-call-txt span { font-size: 11.5px; font-weight: 700; opacity: .92; }
-  .dock-copy {
+  .dock-tel {
+    min-width: 0;
     min-height: 54px;
+    padding: 0 6px;
     border-radius: 16px;
     border: 1px solid var(--line-2);
     background: #fff;
     color: var(--ink);
-    font-size: 14.5px;
+    font-size: clamp(13px, 3.6vw, 15px);
     font-weight: 800;
+    letter-spacing: -0.02em;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
     touch-action: manipulation;
-    transition: transform .12s ease, border-color .18s ease, color .18s ease;
+    transition: transform .12s ease, border-color .18s ease;
   }
-  .dock-copy.is-copied,
   .foot-btn-copy.is-copied { border-color: var(--accent); color: var(--accent-ink); }
-  .dock-call:active,
-  .dock-copy:active,
+  .dock-save:active,
+  .dock-tel:active,
   .foot-btn:active { transform: scale(.98); }
-  .dock-call:focus-visible,
-  .dock-copy:focus-visible,
+  .dock-save:focus-visible,
+  .dock-tel:focus-visible,
   .foot-btn:focus-visible,
   .mast-tel:focus-visible,
   .foot-phone:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -833,11 +838,606 @@
     *, *::before, *::after { transition-duration: .001ms !important; animation-duration: .001ms !important; }
   }
 
+  /* ===== 간편 접수 · 사전 안내서 ===== */
+  .hero-desk {
+    margin: 12px 0 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--accent-tint);
+    border: 1px solid var(--accent-line);
+    color: var(--accent-ink);
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+  }
+  .hero-desk::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .apply-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .apply-head > div { min-width: 0; }
+  .reset-btn {
+    flex: none;
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--subtle);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: border-color .16s ease, color .16s ease, background-color .16s ease;
+  }
+  .reset-btn:hover { border-color: var(--accent-line); color: var(--accent-ink); }
+  .reset-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .apply-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 18px 16px 20px;
+  }
+  .field { min-width: 0; }
+  .field + .field,
+  .field + .field-grid,
+  .field-grid + .field,
+  .field-grid + .field-grid { margin-top: 14px; }
+  .field > label,
+  .field > .f-label {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--body);
+  }
+  .opt {
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--subtle);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+  .field input[type="text"],
+  .field input[type="tel"],
+  .field input[type="date"],
+  .field input[type="time"],
+  .field textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 13px;
+    border: 1px solid var(--line-2);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color .16s ease, box-shadow .16s ease;
+  }
+  .field input[type="date"],
+  .field input[type="time"] { padding: 0 11px; }
+  .field textarea {
+    min-height: 108px;
+    padding: 12px 13px;
+    line-height: 1.7;
+    resize: vertical;
+  }
+  .field input::placeholder,
+  .field textarea::placeholder { color: #9CA3AF; font-weight: 400; }
+  .field input:focus,
+  .field textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 339px) { .field-grid { grid-template-columns: 1fr; } }
+
+  .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .chips-4 { grid-template-columns: repeat(2, 1fr); }
+  .chip {
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 8px 8px;
+    border: 1px solid var(--line-2);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--body);
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-align: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .1s ease;
+  }
+  .chip:hover { border-color: var(--accent-line); }
+  .chip:active { transform: scale(.97); }
+  .chip[aria-checked="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 6px 16px var(--accent-soft), inset 0 1px 0 rgb(255 255 255 / .18);
+  }
+  .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .chips-consent { grid-template-columns: 1fr; gap: 8px; }
+  .chip-consent {
+    justify-content: flex-start;
+    text-align: left;
+    min-height: 48px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.45;
+    white-space: normal;
+  }
+  .chip-consent::before {
+    content: "";
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-right: 9px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line-2);
+    background: #fff;
+    box-shadow: inset 0 0 0 3px #fff;
+    transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease;
+  }
+  .chip-consent[aria-checked="true"]::before {
+    border-color: #fff;
+    background: #fff;
+    box-shadow: inset 0 0 0 4px var(--chip-dot, var(--accent));
+  }
+  .chip-consent[data-value^="비동의"][aria-checked="true"] {
+    --chip-dot: #DC2626;
+    background: #DC2626;
+    border-color: #DC2626;
+    box-shadow: 0 6px 16px rgb(220 38 38 / .2);
+  }
+  .consent-helper,
+  .style-helper {
+    margin: 9px 0 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--subtle);
+  }
+
+  /* Export card */
+  .export-card {
+    margin-top: 14px;
+    background: #fff;
+    border: 1px solid var(--line-2);
+    border-radius: 20px;
+    padding: 18px 16px 16px;
+    box-shadow: 0 14px 34px rgb(15 23 42 / .05);
+  }
+  .export-head { margin-bottom: 12px; }
+  .export-kicker {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+  }
+  .export-head h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .preview {
+    margin: 0;
+    padding: 15px 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 13.8px;
+    line-height: 1.78;
+    color: var(--ink);
+    white-space: pre-wrap;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  .export {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .exp-primary {
+    width: 100%;
+    min-height: 54px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 16px;
+    background: linear-gradient(180deg, var(--accent) 0%, var(--accent-ink) 100%);
+    color: #fff;
+    font-size: clamp(14.5px, 4vw, 15.5px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    touch-action: manipulation;
+    box-shadow: 0 8px 20px var(--accent-soft);
+    transition: transform .12s ease;
+  }
+  .exp-primary:active { transform: scale(.985); }
+  .exp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .exp-sub {
+    min-width: 0;
+    min-height: 46px;
+    padding: 0 6px;
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    background: #fff;
+    color: var(--ink);
+    font-size: clamp(13px, 3.6vw, 14px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color .16s ease, color .16s ease, border-color .16s ease, transform .1s ease;
+  }
+  .exp-sub .copy-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .exp-sub:active { transform: scale(.98); }
+  .exp-pdf { border-color: var(--accent-line); color: var(--accent-ink); }
+  .exp-pdf:hover, .exp-copy:hover { border-color: var(--accent); }
+  .exp-copy.is-copied {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .exp-primary:focus-visible,
+  .exp-sub:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .apply-note {
+    margin: 11px 0 0;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--subtle);
+  }
+  .apply-note strong { color: var(--accent-ink); font-weight: 800; }
+
+  /* Application sheet image preview modal */
+  html.modal-open, html.modal-open body { overflow: hidden; }
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 14px calc(14px + env(safe-area-inset-bottom));
+  }
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgb(15 23 42 / .62);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+  }
+  .modal-panel {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    max-height: calc(100vh - 28px);
+    max-height: calc(100dvh - 28px);
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 22px;
+    box-shadow: 0 24px 60px rgb(15 23 42 / .38);
+    overflow: hidden;
+  }
+  .modal-head { padding: 18px 18px 10px; }
+  .modal-kicker {
+    margin: 0 0 6px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+  }
+  .modal-head h2 {
+    margin: 0;
+    font-size: 17.5px;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .modal-tip {
+    margin: 9px 0 0;
+    padding: 8px 11px;
+    border: 1px solid var(--accent-line);
+    border-radius: 11px;
+    background: var(--accent-tint);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    color: var(--accent-ink);
+  }
+  .modal-imgwrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 4px 18px 12px;
+  }
+  .modal-imgwrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 8px 22px rgb(15 23 42 / .1);
+  }
+  .modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 10px 18px 16px;
+    border-top: 1px solid var(--line);
+    background: #fff;
+  }
+  .m-btn {
+    min-height: 48px;
+    padding: 0 8px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .m-btn.primary {
+    grid-column: 1 / -1;
+    border: 0;
+    background: linear-gradient(180deg, var(--accent) 0%, var(--accent-ink) 100%);
+    color: #fff;
+    box-shadow: 0 8px 20px var(--accent-soft);
+  }
+  .m-btn.share { border: 1px solid var(--accent-line); background: #fff; color: var(--accent-ink); }
+  .m-btn.close { border: 1px solid var(--line-2); background: #fff; color: var(--body); }
+  .modal-actions.no-share .m-btn.close { grid-column: 1 / -1; }
+  .m-btn:active { transform: scale(.985); }
+  .m-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .modal:not([hidden]) .modal-backdrop { animation: fadeIn .2s ease both; }
+    .modal:not([hidden]) .modal-panel { animation: modalIn .24s ease both; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(.985); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+
+  /* Print-only single-page A4 application sheet */
+  .print-sheet { display: none; }
+
   @media print {
-    .tabbar, .dock, .toast, .mast-tel { display: none !important; }
-    body { padding-bottom: 0; background: #fff; }
-    .tab { box-shadow: none; }
-    .faq, .step-card, .prep-item, .greet { break-inside: avoid; }
+    @page { size: A4 portrait; margin: 10mm 11mm; }
+    html, body {
+      background: #fff !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+    body > *:not(.print-sheet) { display: none !important; }
+    .print-sheet {
+      display: block !important;
+      color: #0F172A;
+      font-family: var(--font);
+      font-size: 10pt;
+      line-height: 1.45;
+      letter-spacing: -0.005em;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .print-sheet * {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .print-sheet.ps-dol { --ps: #2563EB; --ps-ink: #1D4ED8; --ps-tint: #EFF6FF; --ps-line: #BFDBFE; --ps-soft: #F5F9FF; }
+    .print-sheet.ps-70th { --ps: #9A3412; --ps-ink: #7C2D12; --ps-tint: #FFF7ED; --ps-line: #FED7AA; --ps-soft: #FFFBF5; }
+    .ps-head { padding: 2mm 0 2.6mm; border-top: 1.3mm solid var(--ps); border-bottom: 0.7pt solid var(--ps-line); }
+    .ps-kicker {
+      margin: 0 0 1.2mm;
+      font-size: 7.6pt;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      color: var(--ps);
+    }
+    .ps-head h1 {
+      margin: 0;
+      font-size: 20pt;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: #0F172A;
+    }
+    .ps-when { margin: 1.8mm 0 0; font-size: 10.5pt; font-weight: 700; color: var(--ps-ink); }
+    .ps-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-top: 2.8mm;
+      border: 0.7pt solid var(--ps-line);
+      border-radius: 2.4mm;
+      background: var(--ps-soft);
+      overflow: hidden;
+    }
+    .ps-cell { padding: 1.5mm 3.6mm; }
+    .ps-cell:nth-child(odd) { border-right: 0.5pt solid var(--ps-line); }
+    .ps-cell:not(:nth-last-child(-n+2)) { border-bottom: 0.5pt solid var(--ps-line); }
+    .ps-cell span {
+      display: block;
+      font-size: 7.8pt;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ps-ink);
+    }
+    .ps-cell strong {
+      display: block;
+      margin-top: 0.4mm;
+      font-size: 11.5pt;
+      font-weight: 800;
+      color: #0F172A;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .ps-cell strong.is-empty, .ps-notes p.is-empty, .ps-consent strong.is-empty { color: #9CA3AF; font-weight: 600; }
+    .ps-sec {
+      margin: 2.6mm 0 1.1mm;
+      font-size: 9pt;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--ps);
+    }
+    .ps-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1mm 4.5mm;
+    }
+    .ps-steps li {
+      display: grid;
+      grid-template-columns: 5.4mm 1fr;
+      gap: 1.6mm;
+      align-items: start;
+      break-inside: avoid;
+      border-top: 0.5pt solid var(--ps-line);
+      padding-top: 1.1mm;
+    }
+    .ps-n {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 4.8mm;
+      height: 4.8mm;
+      border-radius: 50%;
+      background: var(--ps-tint);
+      border: 0.5pt solid var(--ps-line);
+      color: var(--ps-ink);
+      font-size: 7pt;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .ps-steps strong { display: block; font-size: 9.8pt; font-weight: 800; letter-spacing: -0.01em; color: #0F172A; }
+    .ps-steps em { display: block; margin-top: 0.2mm; font-style: normal; font-size: 8.2pt; font-weight: 500; color: #64748B; }
+    .ps-notes { margin-top: 2.6mm; break-inside: avoid; }
+    .ps-notes h2 {
+      margin: 0 0 1.3mm;
+      font-size: 9.8pt;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #0F172A;
+    }
+    .ps-notes p {
+      margin: 0;
+      padding: 2.2mm 3.2mm;
+      border: 0.6pt solid var(--ps-line);
+      border-radius: 2.2mm;
+      background: var(--ps-soft);
+      font-size: 9.6pt;
+      font-weight: 500;
+      line-height: 1.55;
+      color: #334155;
+      white-space: pre-wrap;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .ps-consent {
+      margin-top: 2.4mm;
+      padding: 1.8mm 3.2mm;
+      border: 0.6pt solid var(--ps-line);
+      border-left: 1.4mm solid var(--ps);
+      border-radius: 2.2mm;
+      background: var(--ps-tint);
+      break-inside: avoid;
+    }
+    .ps-consent span {
+      display: block;
+      font-size: 7.8pt;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--ps-ink);
+    }
+    .ps-consent strong { display: block; margin-top: 0.3mm; font-size: 10.5pt; font-weight: 800; color: #0F172A; }
+    .ps-consent em { display: block; margin-top: 0.3mm; font-style: normal; font-size: 8.4pt; font-weight: 800; color: #B91C1C; }
+    .ps-consent.is-deny {
+      background: #FEF2F2;
+      border-color: #FCA5A5;
+      border-left-color: #DC2626;
+    }
+    .ps-consent.is-deny span { color: #991B1B; }
+    .ps-consent.is-deny strong { color: #991B1B; }
+    .ps-foot {
+      margin: 3mm 0 0;
+      padding-top: 1.8mm;
+      border-top: 0.6pt solid var(--ps-line);
+      text-align: center;
+      font-size: 8.2pt;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #64748B;
+    }
   }
 </style>
 
@@ -865,6 +1465,7 @@
     <h1 id="page-title">가족행사 안내서</h1>
     <p class="hero-sub">돌잔치 · 고희연 · 산수연</p>
     <p class="hero-desc">돌잔치와 고희연·산수연, 두 가지 안내서를 준비했습니다.<br>해당하는 안내서를 선택해 주세요.</p>
+    <p class="hero-desk">이벤트히어로즈 가족행사 상담실 · 행사 일정에 맞춰 최적의 전문 MC가 배정됩니다.</p>
   </section>
 </div>
 
@@ -888,17 +1489,15 @@
     <section class="block" aria-labelledby="dol-greet-title">
       <header class="sec-head">
         <p class="sec-kicker"><span>01</span>GREETING</p>
-        <h2 id="dol-greet-title">MC 인사말</h2>
+        <h2 id="dol-greet-title">상담실 인사말</h2>
       </header>
       <div class="greet">
-        <figure class="greet-photo">
-          <img src="mc_cut.jpg" alt="이벤트히어로즈 전문 MC이상민" width="800" height="1051" loading="lazy" decoding="async">
-        </figure>
         <div class="greet-copy">
-          <p class="greet-hello">안녕하세요,<br><span class="hl">이벤트히어로즈 전문 MC이상민</span>입니다.</p>
+          <p class="greet-hello">안녕하세요,<br><span class="hl">이벤트히어로즈 가족행사 상담실</span>입니다.</p>
+          <p class="greet-desk">행사 일정에 맞춰 최적의 전문 MC가 배정됩니다.</p>
           <p class="msg">먼저, 자녀분의 소중한 첫 생일을 진심으로 축하드립니다.</p>
           <p class="msg">돌잔치는 물론 고희연·산수연, 축제, 기업행사, 체육행사, 레크레이션 등 다양한 무대를 함께하고 있습니다.</p>
-          <p class="msg greet-sign">EVENT HEROES · MC이상민</p>
+          <p class="msg greet-sign">EVENT HEROES · 가족행사 상담실</p>
         </div>
       </div>
     </section>
@@ -1040,17 +1639,15 @@
     <section class="block" aria-labelledby="sev-greet-title">
       <header class="sec-head">
         <p class="sec-kicker"><span>01</span>GREETING</p>
-        <h2 id="sev-greet-title">MC 인사말</h2>
+        <h2 id="sev-greet-title">상담실 인사말</h2>
       </header>
       <div class="greet">
-        <figure class="greet-photo">
-          <img src="mc_cut.jpg" alt="이벤트히어로즈 전문 MC이상민" width="800" height="1051" loading="lazy" decoding="async">
-        </figure>
         <div class="greet-copy">
-          <p class="greet-hello">안녕하세요,<br><span class="hl">이벤트히어로즈 전문 MC이상민</span>입니다.</p>
+          <p class="greet-hello">안녕하세요,<br><span class="hl">이벤트히어로즈 가족행사 상담실</span>입니다.</p>
+          <p class="greet-desk">행사 일정에 맞춰 최적의 전문 MC가 배정됩니다.</p>
           <p class="msg">소중한 어르신의 생신 자리를 진심으로 축하드립니다.</p>
           <p class="msg">고희연·산수연은 물론 돌잔치, 축제, 기업행사, 체육행사, 레크레이션 등 다양한 무대를 함께하고 있습니다.</p>
-          <p class="msg greet-sign">EVENT HEROES · MC이상민</p>
+          <p class="msg greet-sign">EVENT HEROES · 가족행사 상담실</p>
         </div>
       </div>
     </section>
@@ -1208,6 +1805,104 @@
 
   </div><!-- /panel-70th -->
 
+  <!-- ============================================================
+       간편 접수 · 사전 안내서 (공통)
+  ============================================================ -->
+  <section class="block apply" id="apply" aria-labelledby="apply-title">
+    <header class="sec-head apply-head">
+      <div>
+        <p class="sec-kicker"><span>04</span>QUICK APPLY</p>
+        <h2 id="apply-title">간편 접수 · 사전 안내서</h2>
+      </div>
+      <button type="button" class="reset-btn" id="resetBtn">초기화</button>
+    </header>
+
+    <div class="apply-card">
+      <div class="field">
+        <span class="f-label" id="eventTypeLabel">행사 구분</span>
+        <div class="chips" data-group="eventType" role="radiogroup" aria-labelledby="eventTypeLabel">
+          <button class="chip" type="button" role="radio" aria-checked="false" data-value="돌잔치">돌잔치</button>
+          <button class="chip" type="button" role="radio" aria-checked="false" data-value="고희연">고희연</button>
+          <button class="chip" type="button" role="radio" aria-checked="false" data-value="산수연">산수연</button>
+        </div>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="date">날짜</label>
+          <input type="date" id="date" data-save>
+        </div>
+        <div class="field">
+          <label for="time">시간</label>
+          <input type="time" id="time" data-save>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="place">행사 장소 · 홀명</label>
+        <input type="text" id="place" data-save placeholder="예: ○○웨딩홀 3층 그랜드홀" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="hero">주인공 성함 / 애칭</label>
+        <input type="text" id="hero" data-save placeholder="예: 아기 지안이 / 어머님 김OO 여사님" autocomplete="off">
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="applicant">신청인 성함</label>
+          <input type="text" id="applicant" data-save placeholder="예: 보호자 성함" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="phone">연락처</label>
+          <input type="tel" id="phone" data-save inputmode="tel" placeholder="010-0000-0000" autocomplete="tel">
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="f-label" id="styleLabel">원하는 진행 스타일 <span class="opt">선택</span></span>
+        <div class="chips chips-4" data-group="style" role="radiogroup" aria-labelledby="styleLabel">
+          <button class="chip" type="button" role="radio" aria-checked="false" data-value="차분·격식">차분·격식</button>
+          <button class="chip" type="button" role="radio" aria-checked="false" data-value="따뜻·감동">따뜻·감동</button>
+          <button class="chip" type="button" role="radio" aria-checked="false" data-value="유쾌·화기애애">유쾌·화기애애</button>
+          <button class="chip" type="button" role="radio" aria-checked="false" data-value="상담 후 추천">상담 후 추천</button>
+        </div>
+        <p class="style-helper">원하시는 스타일을 알려 주시면 행사 일정에 맞춰 최적의 전문 MC가 배정됩니다.</p>
+      </div>
+
+      <div class="field">
+        <label for="memo">진행 요청 · 특별 메모 <span class="opt">선택</span></label>
+        <textarea id="memo" data-save rows="4" placeholder="예: 덕담하실 분 성함, 성장영상/축하영상 유무, 조심할 호칭 등"></textarea>
+      </div>
+
+      <div class="field">
+        <span class="f-label" id="consentLabel">사진·영상 촬영 및 홍보 활용 동의 <span class="opt">선택</span></span>
+        <div class="chips chips-consent" data-group="consent" role="radiogroup" aria-labelledby="consentLabel">
+          <button class="chip chip-consent" type="button" role="radio" aria-checked="false" data-value="동의 (얼굴 블러·모자이크 처리 후 활용)">동의 (얼굴 블러·모자이크 처리 후 활용)</button>
+          <button class="chip chip-consent" type="button" role="radio" aria-checked="false" data-value="동의 (원본 활용 가능)">동의 (원본 활용 가능)</button>
+          <button class="chip chip-consent" type="button" role="radio" aria-checked="false" data-value="비동의 (홍보 활용 안 함)">비동의 (홍보 활용 안 함)</button>
+        </div>
+        <p class="consent-helper">미동의 시에도 행사 진행에는 전혀 영향이 없습니다. (블로그·인스타 행사 스케치 활용)</p>
+      </div>
+    </div>
+
+    <div class="export-card">
+      <div class="export-head">
+        <p class="export-kicker">APPLICATION SHEET</p>
+        <h3>신청서 이미지 · PDF · 요약본</h3>
+      </div>
+      <pre class="preview" id="summaryPreview"></pre>
+      <div class="export" role="group" aria-label="신청서 저장 및 복사">
+        <button type="button" class="exp-primary" id="imgBtn">🖼️ 신청서 이미지 저장</button>
+        <div class="exp-row">
+          <button type="button" class="exp-sub exp-pdf" id="pdfBtn">📄 PDF 저장</button>
+          <button type="button" class="exp-sub exp-copy" id="copyBtn"><span class="copy-label" id="copyLabel">📋 요약본 복사</span></button>
+        </div>
+      </div>
+      <p class="apply-note">작성 내용은 이 기기에 자동 저장됩니다. <strong>신청서 이미지</strong>나 <strong>PDF</strong>로 저장해 상담실 카톡으로 보내 주시면, 행사 일정에 맞춰 최적의 전문 MC가 배정됩니다.</p>
+    </div>
+  </section>
+
 </main>
 
 <footer class="foot">
@@ -1225,44 +1920,347 @@
           <span class="copy-label">링크 복사</span>
         </button>
       </div>
-      <p class="foot-brand">이벤트히어로즈 · 전문 MC이상민 · <a href="https://www.instagram.com/eventheroes_2015" target="_blank" rel="noopener">@eventheroes_2015</a></p>
+      <p class="foot-brand">이벤트히어로즈 가족행사 상담실 · 010-3177-5060 · <a href="https://www.instagram.com/eventheroes_2015" target="_blank" rel="noopener">@eventheroes_2015</a></p>
     </div>
   </div>
 </footer>
 
 <!-- Sticky bottom bar -->
-<div class="dock" role="region" aria-label="전화 문의 및 링크 복사">
+<div class="dock" role="region" aria-label="신청서 이미지 저장 및 전화 문의">
   <div class="container dock-inner">
-    <a class="dock-call" href="tel:01031775060" aria-label="전화 문의 010-3177-5060">
-      <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-      <span class="dock-call-txt"><strong>010-3177-5060</strong><span>전화 문의</span></span>
-    </a>
-    <button class="dock-copy" type="button" data-copy>
-      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-      <span class="copy-label">링크 복사</span>
-    </button>
+    <button class="dock-save" type="button" id="dockImgBtn">🖼️ 신청서 이미지 저장</button>
+    <a class="dock-tel" href="tel:01031775060" aria-label="전화 문의 010-3177-5060">010-3177-5060</a>
   </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- Application sheet image preview modal -->
+<div class="modal" id="imgModal" hidden role="dialog" aria-modal="true" aria-labelledby="imgModalTitle">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-panel" role="document">
+    <div class="modal-head">
+      <p class="modal-kicker">APPLICATION SHEET READY</p>
+      <h2 id="imgModalTitle">신청서 이미지가 완성되었습니다</h2>
+      <p class="modal-tip">길게 눌러 사진첩에 저장한 뒤 카톡으로 보내 주세요!</p>
+    </div>
+    <div class="modal-imgwrap">
+      <img id="modalImg" alt="가족행사 진행 신청서 이미지" decoding="async">
+    </div>
+    <div class="modal-actions" id="modalActions">
+      <a class="m-btn primary" id="modalSave" href="#" download>⬇️ 기기에 저장</a>
+      <button class="m-btn share" id="modalShare" type="button" hidden>공유하기</button>
+      <button class="m-btn close" id="modalClose" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- Print-only single-page A4 application sheet (filled by JS, shown only in @media print) -->
+<div class="print-sheet" id="printSheet" aria-hidden="true"></div>
+
 <script>
 (function () {
+  'use strict';
+
+  var DESK = '이벤트히어로즈 가족행사 상담실';
+  var DESK_LINE = '행사 일정에 맞춰 최적의 전문 MC가 배정됩니다.';
+  var STORAGE_KEY = 'ehf.v1.draft';
+  var EVENTS = ['돌잔치', '고희연', '산수연'];
+  var STYLES = ['차분·격식', '따뜻·감동', '유쾌·화기애애', '상담 후 추천'];
+  var CONSENTS = [
+    '동의 (얼굴 블러·모자이크 처리 후 활용)',
+    '동의 (원본 활용 가능)',
+    '비동의 (홍보 활용 안 함)'
+  ];
+  var TIMELINES = {
+    '돌잔치': [
+      ['안내멘트', '행운권 추첨 및 시작 안내'],
+      ['성장 동영상', ''],
+      ['엄마·아빠·주인공 입장', '입장 후 차렷 경례'],
+      ['촛불 점화 및 생일 축하 노래', ''],
+      ['돌잡이 용품 소개', ''],
+      ['돌잡이 진행', '“○○아~ 잡아라~”'],
+      ['돌잡이 추첨 선물 이벤트', '쪽집게상·아차상·장거리·가위바위보·퀴즈 등 8종'],
+      ['엄마·아빠 인사말', ''],
+      ['마무리 (사회자)', '']
+    ],
+    '고희연': [
+      ['안내멘트', ''],
+      ['주빈 소개', '약력 · 가족'],
+      ['주빈 입장', ''],
+      ['가족 입장', ''],
+      ['가족 소개 및 인사', ''],
+      ['감사 인사', '장남 또는 장녀'],
+      ['헌화 또는 헌주식', '자녀 → 손주 → 친인척 · 세 번의 절'],
+      ['생일축하 노래 · 케이크 커팅', ''],
+      ['편지 낭독', '별도 이벤트'],
+      ['건배사', '주빈·가족 중'],
+      ['꽃마차', '사위 또는 아들'],
+      ['2부 · 여흥행사', '']
+    ],
+    '산수연': [
+      ['안내멘트', ''],
+      ['주빈 소개', '약력 · 가족'],
+      ['주빈 입장', ''],
+      ['가족 입장', ''],
+      ['가족 소개 및 인사', ''],
+      ['감사 인사', '장남 또는 장녀'],
+      ['헌화 또는 헌주식', '자녀 → 손주 → 친인척 · 세 번의 절'],
+      ['생일축하 노래 · 케이크 커팅', ''],
+      ['편지 낭독', '별도 이벤트'],
+      ['건배사', '주빈·가족 중'],
+      ['꽃마차', '사위 또는 아들'],
+      ['2부 · 여흥행사', '']
+    ]
+  };
+  var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+  var COPY_LABEL_DEFAULT = '📋 요약본 복사';
+  var COPY_LABEL_DONE = '복사 완료 ✓';
+
+  function $(id) { return document.getElementById(id); }
+
   var html = document.documentElement;
-  var tabbar = document.getElementById('tabbar');
+  var tabbar = $('tabbar');
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
   var panels = {
-    'dol': document.getElementById('panel-dol'),
-    '70th': document.getElementById('panel-70th')
+    'dol': $('panel-dol'),
+    '70th': $('panel-70th')
   };
   var keys = ['dol', '70th'];
   var reduceMotion = false;
   try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
+  var toast = $('toast');
+  var toastTimer = null;
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('is-show'); }, 2200);
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    return ok;
+  }
+
+  /* ---------- Copy link (footer) ---------- */
+  var COPY_URL = 'https://eventheroes.kr/family';
+
+  function markLinkCopied(ok) {
+    if (!ok) { showToast('주소창의 링크를 길게 눌러 복사해 주세요'); return; }
+    showToast('링크가 복사되었습니다');
+    document.querySelectorAll('[data-copy]').forEach(function (b) {
+      b.classList.add('is-copied');
+      var lbl = b.querySelector('.copy-label');
+      if (lbl) lbl.textContent = '복사 완료';
+    });
+    clearTimeout(markLinkCopied._t);
+    markLinkCopied._t = setTimeout(function () {
+      document.querySelectorAll('[data-copy]').forEach(function (b) {
+        b.classList.remove('is-copied');
+        var lbl = b.querySelector('.copy-label');
+        if (lbl) lbl.textContent = '링크 복사';
+      });
+    }, 2000);
+  }
+
+  function copyLink() {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(COPY_URL).then(
+        function () { markLinkCopied(true); },
+        function () { markLinkCopied(legacyCopy(COPY_URL)); }
+      );
+    } else {
+      markLinkCopied(legacyCopy(COPY_URL));
+    }
+  }
+
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', copyLink);
+  });
+
+  /* ---------- 간편 접수 · 사전 안내서 ---------- */
+  var groups = {};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-group]'), function (g) {
+    groups[g.getAttribute('data-group')] = Array.prototype.slice.call(g.querySelectorAll('.chip'));
+  });
+  var fields = Array.prototype.slice.call(document.querySelectorAll('[data-save]'));
+  var sel = { eventType: '', style: '', consent: '' };
+  var previewEl = $('summaryPreview');
+  var copyBtn = $('copyBtn');
+  var copyLabel = $('copyLabel');
+
+  function tabEvent(key) {
+    return key === '70th' ? '고희연' : '돌잔치';
+  }
+
   function keyFromHash() {
     return location.hash.replace(/^#/, '') === '70th' ? '70th' : 'dol';
   }
 
+  function paintGroup(name) {
+    (groups[name] || []).forEach(function (chip) {
+      var on = chip.getAttribute('data-value') === sel[name];
+      chip.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  }
+
+  function v(id) {
+    var el = $(id);
+    return el ? String(el.value || '').trim() : '';
+  }
+
+  function loadDraft() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      var d = JSON.parse(raw);
+      return (d && typeof d === 'object') ? d : null;
+    } catch (e) { return null; }
+  }
+
+  function saveDraft() {
+    var data = {
+      eventType: sel.eventType,
+      style: sel.style,
+      consent: sel.consent,
+      date: v('date'),
+      time: v('time'),
+      place: v('place'),
+      hero: v('hero'),
+      applicant: v('applicant'),
+      phone: v('phone'),
+      memo: v('memo')
+    };
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+  }
+
+  function fmtDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    if (!m) return '';
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var dt = new Date(y, mo - 1, d);
+    return y + '년 ' + mo + '월 ' + d + '일 (' + WEEK[dt.getDay()] + ')';
+  }
+
+  function formatWhen() {
+    var d = fmtDate(v('date'));
+    var t = v('time');
+    if (d && t) return d + ' ' + t;
+    if (d) return d + ' · 시간 미협의';
+    if (t) return '날짜 미협의 · ' + t;
+    return '일시 미선택';
+  }
+
+  function applyData() {
+    var ev = EVENTS.indexOf(sel.eventType) >= 0 ? sel.eventType : tabEvent(html.getAttribute('data-tab') || 'dol');
+    var when = formatWhen();
+    var place = v('place') || '장소 미선택';
+    var style = STYLES.indexOf(sel.style) >= 0 ? sel.style : '미선택';
+    var consent = CONSENTS.indexOf(sel.consent) >= 0 ? sel.consent : '미선택';
+    return {
+      eventType: ev,
+      palette: ev === '돌잔치' ? 'dol' : '70th',
+      when: when,
+      place: place,
+      whenLine: when + ' · ' + place,
+      hero: v('hero') || '미선택',
+      applicant: v('applicant') || '미선택',
+      phone: v('phone') || '미선택',
+      style: style,
+      consent: consent,
+      consentDeny: consent === CONSENTS[2],
+      consentSelected: consent !== '미선택',
+      memo: v('memo'),
+      steps: TIMELINES[ev] || TIMELINES['돌잔치']
+    };
+  }
+
+  function summaryText() {
+    var d = applyData();
+    var out = [];
+    out.push('[' + DESK + ']');
+    out.push(d.eventType + ' 진행 신청서');
+    out.push('');
+    out.push('■ 행사 구분: ' + d.eventType);
+    out.push('■ 일시: ' + d.when);
+    out.push('■ 장소: ' + d.place);
+    out.push('■ 주인공: ' + d.hero);
+    out.push('■ 신청인: ' + d.applicant);
+    out.push('■ 연락처: ' + d.phone);
+    out.push('■ 원하는 진행 스타일: ' + d.style);
+    out.push('■ 사진·영상 촬영 및 홍보 활용 동의: ' + d.consent);
+    out.push('');
+    out.push('▶ 진행 순서');
+    for (var i = 0; i < d.steps.length; i++) {
+      out.push(' ' + (i + 1) + '. ' + d.steps[i][0] + (d.steps[i][1] ? ' — ' + d.steps[i][1] : ''));
+    }
+    out.push('');
+    out.push('▶ 진행 요청 · 특별 메모');
+    out.push(d.memo || '전달사항 없음');
+    out.push('');
+    out.push('※ ' + DESK_LINE);
+    return out.join('\n');
+  }
+
+  function renderPreview() {
+    if (previewEl) previewEl.textContent = summaryText();
+  }
+
+  function onChange() {
+    saveDraft();
+    renderPreview();
+  }
+
+  function resetAll() {
+    fields.forEach(function (f) { f.value = ''; });
+    sel.eventType = tabEvent(html.getAttribute('data-tab') || 'dol');
+    sel.style = '';
+    sel.consent = '';
+    paintGroup('eventType');
+    paintGroup('style');
+    paintGroup('consent');
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    renderPreview();
+    showToast('입력 내용을 초기화했습니다');
+  }
+
+  (groups.eventType || []).forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      sel.eventType = chip.getAttribute('data-value');
+      paintGroup('eventType');
+      onChange();
+    });
+  });
+  ['style', 'consent'].forEach(function (name) {
+    (groups[name] || []).forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var val = chip.getAttribute('data-value');
+        sel[name] = (sel[name] === val) ? '' : val;
+        paintGroup(name);
+        onChange();
+      });
+    });
+  });
+  fields.forEach(function (f) {
+    f.addEventListener('input', onChange);
+    f.addEventListener('change', onChange);
+  });
+  var resetBtn = $('resetBtn');
+  if (resetBtn) resetBtn.addEventListener('click', resetAll);
+
+  /* ---------- Tabs (돌잔치 / 고희연 · 산수연) ---------- */
   function scrollToPanelTop(key) {
     var panel = panels[key];
     if (!panel) return;
@@ -1271,6 +2269,15 @@
     if (window.scrollY > panelTop - offset) {
       window.scrollTo({ top: Math.max(0, panelTop - offset), behavior: reduceMotion ? 'auto' : 'smooth' });
     }
+  }
+
+  function syncEventToTab(key) {
+    var want = tabEvent(key);
+    if (sel.eventType === want) return false;
+    if (key === '70th' && sel.eventType === '산수연') return false;
+    sel.eventType = want;
+    paintGroup('eventType');
+    return true;
   }
 
   function activate(key, opts) {
@@ -1283,12 +2290,13 @@
       t.tabIndex = on ? 0 : -1;
     });
     keys.forEach(function (k) { panels[k].hidden = (k !== key); });
+    if (syncEventToTab(key)) onChange();
     if (opts.hash) {
       try { history.replaceState(null, '', '#' + key); } catch (e) { location.hash = key; }
     }
     if (opts.scroll) scrollToPanelTop(key);
     if (opts.focus) {
-      var el = document.getElementById('tab-' + key);
+      var el = $('tab-' + key);
       if (el) el.focus();
     }
   }
@@ -1315,67 +2323,656 @@
     activate(keyFromHash(), { scroll: true });
   });
 
-  // Initial state (respects #dol / #70th)
+  // Restore draft, then set initial tab state (respects #dol / #70th)
+  var draft = loadDraft() || {};
+  fields.forEach(function (f) {
+    if (typeof draft[f.id] === 'string') f.value = draft[f.id];
+  });
+  sel.eventType = EVENTS.indexOf(draft.eventType) >= 0 ? draft.eventType : tabEvent(keyFromHash());
+  sel.style = STYLES.indexOf(draft.style) >= 0 ? draft.style : '';
+  sel.consent = CONSENTS.indexOf(draft.consent) >= 0 ? draft.consent : '';
+  paintGroup('eventType');
+  paintGroup('style');
+  paintGroup('consent');
+  renderPreview();
   activate(keyFromHash(), {});
 
-  /* ---------- Copy link ---------- */
-  var COPY_URL = 'https://eventheroes.kr/family';
-  var toast = document.getElementById('toast');
-  var toastTimer = null;
-
-  function showToast(msg) {
-    toast.textContent = msg;
-    toast.classList.add('is-show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.classList.remove('is-show'); }, 2200);
-  }
-
-  function legacyCopy(text) {
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
-    document.body.appendChild(ta);
-    ta.focus();
-    ta.select();
-    var ok = false;
-    try { ok = document.execCommand('copy'); } catch (e) {}
-    ta.remove();
-    return ok;
-  }
-
-  function markCopied(ok) {
-    if (!ok) { showToast('주소창의 링크를 길게 눌러 복사해 주세요'); return; }
-    showToast('링크가 복사되었습니다');
-    document.querySelectorAll('[data-copy]').forEach(function (b) {
-      b.classList.add('is-copied');
-      var lbl = b.querySelector('.copy-label');
-      if (lbl) lbl.textContent = '복사 완료';
-    });
-    clearTimeout(markCopied._t);
-    markCopied._t = setTimeout(function () {
-      document.querySelectorAll('[data-copy]').forEach(function (b) {
-        b.classList.remove('is-copied');
-        var lbl = b.querySelector('.copy-label');
-        if (lbl) lbl.textContent = '링크 복사';
-      });
+  /* ---------- 요약본 복사 ---------- */
+  function markSummaryCopied(ok) {
+    if (!ok) { showToast('요약본을 복사하지 못했어요. 길게 눌러 복사해 주세요.'); return; }
+    showToast('요약본이 복사되었습니다');
+    copyBtn.classList.add('is-copied');
+    copyLabel.textContent = COPY_LABEL_DONE;
+    clearTimeout(markSummaryCopied._t);
+    markSummaryCopied._t = setTimeout(function () {
+      copyBtn.classList.remove('is-copied');
+      copyLabel.textContent = COPY_LABEL_DEFAULT;
     }, 2000);
   }
 
-  function copyLink() {
+  function copySummary() {
+    var text = summaryText();
     if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(COPY_URL).then(
-        function () { markCopied(true); },
-        function () { markCopied(legacyCopy(COPY_URL)); }
+      navigator.clipboard.writeText(text).then(
+        function () { markSummaryCopied(true); },
+        function () { markSummaryCopied(legacyCopy(text)); }
       );
     } else {
-      markCopied(legacyCopy(COPY_URL));
+      markSummaryCopied(legacyCopy(text));
     }
   }
 
-  document.querySelectorAll('[data-copy]').forEach(function (b) {
-    b.addEventListener('click', copyLink);
+  if (copyBtn) copyBtn.addEventListener('click', copySummary);
+
+  /* ================================================================
+     신청서 이미지 (Canvas 2× PNG) + 미리보기 모달 + A4 PDF
+  ================================================================ */
+  var CUE_W = 1080;
+  var CUE_SCALE = 2;
+  var CUE_FONT = '"Pretendard","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo",system-ui,-apple-system,"Malgun Gothic","맑은 고딕",sans-serif';
+  var PAL = {
+    dol: {
+      accent: '#2563EB', accentInk: '#1D4ED8', tint: '#EFF6FF', tint2: '#F5F9FF',
+      line: '#BFDBFE', ink: '#0F172A', body: '#334155', subtle: '#475569', faint: '#94A3B8',
+      box: '#F8FAFC', boxLine: '#E2E8F0'
+    },
+    '70th': {
+      accent: '#9A3412', accentInk: '#7C2D12', tint: '#FFF7ED', tint2: '#FFFBF5',
+      line: '#FED7AA', ink: '#0F172A', body: '#334155', subtle: '#475569', faint: '#94A3B8',
+      box: '#F8FAFC', boxLine: '#E2E8F0'
+    }
+  };
+  var DENY = {
+    bg: '#FEF2F2', line: '#FCA5A5', bar: '#DC2626', ink: '#991B1B', text: '#B91C1C'
+  };
+
+  function cf(weight, size) { return weight + ' ' + size + 'px ' + CUE_FONT; }
+
+  function rrPath(ctx, x, y, w, h, r) {
+    var rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.lineTo(x + w - rad, y);
+    ctx.arcTo(x + w, y, x + w, y + rad, rad);
+    ctx.lineTo(x + w, y + h - rad);
+    ctx.arcTo(x + w, y + h, x + w - rad, y + h, rad);
+    ctx.lineTo(x + rad, y + h);
+    ctx.arcTo(x, y + h, x, y + h - rad, rad);
+    ctx.lineTo(x, y + rad);
+    ctx.arcTo(x, y, x + rad, y, rad);
+    ctx.closePath();
+  }
+
+  function drawDiamond(ctx, cx, cy, side, color) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = color;
+    ctx.fillRect(-side / 2, -side / 2, side, side);
+    ctx.restore();
+  }
+
+  function drawTracked(ctx, text, x, y, tr) {
+    var cx = x;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      ctx.fillText(ch, cx, y);
+      cx += ctx.measureText(ch).width + tr;
+    }
+    return cx - tr - x;
+  }
+
+  function wrapLines(ctx, text, maxW) {
+    var out = [];
+    var paras = String(text == null ? '' : text).split(/\r?\n/);
+    for (var p = 0; p < paras.length; p++) {
+      var para = paras[p];
+      if (para === '') { out.push(''); continue; }
+      var words = para.split(' ');
+      var line = '';
+      for (var i = 0; i < words.length; i++) {
+        var w = words[i];
+        if (w === '') continue;
+        var test = line ? line + ' ' + w : w;
+        if (ctx.measureText(test).width <= maxW) { line = test; continue; }
+        if (line) { out.push(line); line = ''; }
+        if (ctx.measureText(w).width <= maxW) { line = w; continue; }
+        var chunk = '';
+        for (var c = 0; c < w.length; c++) {
+          var ch = w.charAt(c);
+          if (chunk && ctx.measureText(chunk + ch).width > maxW) { out.push(chunk); chunk = ch; }
+          else chunk += ch;
+        }
+        line = chunk;
+      }
+      if (line) out.push(line);
+    }
+    if (!out.length) out.push('');
+    return out;
+  }
+
+  function sheetData() {
+    var d = applyData();
+    return {
+      eventType: d.eventType,
+      palette: d.palette,
+      whenLine: d.whenLine,
+      cells: [
+        { label: '주인공', value: d.hero },
+        { label: '신청인', value: d.applicant },
+        { label: '연락처', value: d.phone },
+        { label: '원하는 진행 스타일', value: d.style }
+      ],
+      steps: d.steps,
+      memo: d.memo,
+      consent: d.consent,
+      consentDeny: d.consentDeny,
+      consentSelected: d.consentSelected
+    };
+  }
+
+  function layoutSheet(ctx, data) {
+    var P = PAL[data.palette];
+    var W = CUE_W, M = 72, CW = W - M * 2;
+    var L = { W: W, M: M, CW: CW, P: P };
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+
+    // Header band
+    var y = 86;
+    L.kickerY = y; y += 30 + 22;
+    L.titleY = y; y += 92 + 22;
+    L.ruleY = y; y += 5 + 26;
+    ctx.font = cf(700, 33);
+    L.subLines = wrapLines(ctx, data.whenLine, CW);
+    L.subLh = 46;
+    L.subY = y; y += L.subLines.length * L.subLh + 46;
+    L.headerBottom = y;
+
+    // Info strip (2 columns × 2 rows)
+    var padX = 30, padY = 24, colW = CW / 2;
+    var cellLabelH = 32, cellGap = 6, cellLh = 46;
+    var strip = { top: y, colW: colW, rows: [], dividers: [] };
+    var sy = y + padY;
+    ctx.font = cf(800, 34);
+    var stripRows = Math.ceil(data.cells.length / 2);
+    for (var r = 0; r < stripRows; r++) {
+      var c0 = data.cells[r * 2], c1 = data.cells[r * 2 + 1] || { label: '', value: '' };
+      var l0 = wrapLines(ctx, c0.value, colW - padX * 2);
+      var l1 = wrapLines(ctx, c1.value, colW - padX * 2);
+      var n = Math.max(l0.length, l1.length);
+      var rowH = cellLabelH + cellGap + n * cellLh;
+      strip.rows.push({ y: sy, x0: M + padX, x1: M + colW + padX, label0: c0.label, label1: c1.label, lines0: l0, lines1: l1 });
+      sy += rowH;
+      if (r < stripRows - 1) { sy += 20; strip.dividers.push(sy); sy += 1 + 20; }
+    }
+    strip.bottom = sy + padY;
+    L.strip = strip;
+    y = strip.bottom + 46;
+
+    // Section: 진행 순서
+    L.secY = y; y += 38 + 18;
+
+    // Fixed timeline (2 columns)
+    var gapX = 30, colW2 = (CW - gapX) / 2;
+    var badge = 38, badgeGap = 15;
+    var tW = colW2 - badge - badgeGap;
+    var titleFont = cf(800, 27), titleLh = 37;
+    var subFont = cf(500, 22), subLh = 31;
+    var tl = { gapX: gapX, colW: colW2, badge: badge, badgeGap: badgeGap, rows: [] };
+    var steps = data.steps;
+    var nRows = Math.ceil(steps.length / 2);
+    var ty = y;
+    for (var rr = 0; rr < nRows; rr++) {
+      var items = [];
+      var rowContentH = 0;
+      for (var cc = 0; cc < 2; cc++) {
+        var idx = rr * 2 + cc;
+        if (idx >= steps.length) break;
+        var st = steps[idx];
+        ctx.font = titleFont;
+        var tLines = wrapLines(ctx, st[0], tW);
+        ctx.font = subFont;
+        var sLines = st[1] ? wrapLines(ctx, st[1], tW) : [];
+        var ch = tLines.length * titleLh + (sLines.length ? 5 + sLines.length * subLh : 0);
+        items.push({ num: idx + 1, col: cc, y: ty, tLines: tLines, sLines: sLines });
+        if (ch > rowContentH) rowContentH = ch;
+      }
+      var boxH = Math.max(badge, rowContentH) + 30;
+      tl.rows.push({ y: ty, h: boxH, items: items });
+      ty += boxH;
+    }
+    tl.bottom = ty;
+    L.tl = tl;
+    y = ty + 46;
+
+    // Notes
+    L.notesTitleY = y; y += 40 + 14;
+    var nbPadX = 30, nbPadY = 26, nbLh = 49;
+    ctx.font = cf(500, 30);
+    var nbLines = wrapLines(ctx, data.memo || '전달사항 없음', CW - nbPadX * 2);
+    var nbH = nbPadY * 2 + nbLines.length * nbLh;
+    L.notesBox = { top: y, h: nbH, lines: nbLines, empty: !data.memo, padX: nbPadX, padY: nbPadY, lh: nbLh };
+    y += nbH + 42;
+
+    // Consent box
+    var cbPadX = 30, cbPadY = 24, cbLabelH = 30, cbGap = 8, cbLh = 42;
+    ctx.font = cf(800, 29);
+    var cvLines = wrapLines(ctx, data.consent, CW - cbPadX * 2);
+    var cbSubH = data.consentDeny ? 10 + 32 : 0;
+    var cbH = cbPadY * 2 + cbLabelH + cbGap + cvLines.length * cbLh + cbSubH;
+    L.consentBox = {
+      top: y, h: cbH, lines: cvLines, deny: data.consentDeny, selected: data.consentSelected,
+      padX: cbPadX, padY: cbPadY, labelH: cbLabelH, gap: cbGap, lh: cbLh
+    };
+    y += cbH + 44;
+
+    // Footer
+    L.footLineY = y;
+    L.footY = y + 1.5 + 26;
+    y = L.footY + 34 + 46;
+    L.height = y;
+    return L;
+  }
+
+  function drawCell(ctx, x, y, label, lines, P) {
+    ctx.textAlign = 'left';
+    ctx.font = cf(700, 22);
+    ctx.fillStyle = P.accentInk;
+    ctx.fillText(label, x, y);
+    ctx.font = cf(800, 34);
+    for (var i = 0; i < lines.length; i++) {
+      ctx.fillStyle = lines[i] === '미선택' ? P.faint : P.ink;
+      ctx.fillText(lines[i], x, y + 38 + i * 46);
+    }
+  }
+
+  function drawSheet(ctx, data, L) {
+    var P = L.P, W = L.W, M = L.M, CW = L.CW, H = L.height;
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, W, H);
+
+    // Header wash
+    var hg = ctx.createLinearGradient(0, 0, 0, L.headerBottom);
+    hg.addColorStop(0, P.tint);
+    hg.addColorStop(0.55, P.tint2);
+    hg.addColorStop(1, '#FFFFFF');
+    ctx.fillStyle = hg;
+    ctx.fillRect(0, 0, W, L.headerBottom);
+
+    // Top accent bar
+    ctx.fillStyle = P.accent;
+    ctx.fillRect(0, 0, W, 12);
+
+    // Kicker
+    ctx.font = cf(800, 24);
+    ctx.fillStyle = P.accent;
+    drawTracked(ctx, 'EVENT HEROES · FAMILY EVENT', M, L.kickerY, 5);
+
+    // Title
+    ctx.font = cf(800, 74);
+    ctx.fillStyle = P.ink;
+    ctx.fillText(data.eventType + ' 진행 신청서', M, L.titleY);
+
+    // Accent rule
+    ctx.fillStyle = P.accent;
+    rrPath(ctx, M, L.ruleY, 96, 5, 2.5);
+    ctx.fill();
+
+    // Date/time · place
+    ctx.font = cf(700, 33);
+    ctx.fillStyle = P.accentInk;
+    for (var i = 0; i < L.subLines.length; i++) ctx.fillText(L.subLines[i], M, L.subY + i * L.subLh);
+
+    // Info strip
+    var st = L.strip;
+    rrPath(ctx, M, st.top, CW, st.bottom - st.top, 26);
+    ctx.fillStyle = P.box;
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = P.line;
+    ctx.stroke();
+    ctx.fillStyle = P.boxLine;
+    ctx.fillRect(M + st.colW - 0.75, st.top + 24, 1.5, st.bottom - st.top - 48);
+    for (var dv = 0; dv < st.dividers.length; dv++) {
+      ctx.fillRect(M + 24, st.dividers[dv], CW - 48, 1.5);
+    }
+    for (var r = 0; r < st.rows.length; r++) {
+      var crow = st.rows[r];
+      drawCell(ctx, crow.x0, crow.y, crow.label0, crow.lines0, P);
+      drawCell(ctx, crow.x1, crow.y, crow.label1, crow.lines1, P);
+    }
+
+    // Section header: 진행 순서
+    drawDiamond(ctx, M + 8, L.secY + 19, 12, P.accent);
+    ctx.font = cf(800, 28);
+    ctx.fillStyle = P.accent;
+    var sw = drawTracked(ctx, '진행 순서', M + 30, L.secY, 3);
+    ctx.fillStyle = P.line;
+    ctx.fillRect(M + 30 + sw + 18, L.secY + 19, CW - sw - 48, 1.5);
+
+    // Timeline
+    var tl = L.tl;
+    for (var rowI = 0; rowI < tl.rows.length; rowI++) {
+      var row = tl.rows[rowI];
+      for (var k = 0; k < row.items.length; k++) {
+        var it = row.items[k];
+        var cx = M + it.col * (tl.colW + tl.gapX);
+        var bx = cx + tl.badge / 2, by = it.y + 15 + tl.badge / 2;
+        ctx.beginPath();
+        ctx.arc(bx, by, tl.badge / 2, 0, Math.PI * 2);
+        ctx.fillStyle = P.tint;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = P.line;
+        ctx.stroke();
+        ctx.save();
+        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'center';
+        ctx.font = cf(800, 22);
+        ctx.fillStyle = P.accentInk;
+        ctx.fillText(String(it.num), bx, by + 1);
+        ctx.restore();
+        ctx.textAlign = 'left';
+        var tx = cx + tl.badge + tl.badgeGap;
+        var ty = it.y + 15;
+        ctx.font = cf(800, 27);
+        ctx.fillStyle = P.ink;
+        for (var t = 0; t < it.tLines.length; t++) ctx.fillText(it.tLines[t], tx, ty + t * 37);
+        if (it.sLines.length) {
+          ctx.font = cf(500, 22);
+          ctx.fillStyle = P.subtle;
+          var sTop = ty + it.tLines.length * 37 + 5;
+          for (var s = 0; s < it.sLines.length; s++) ctx.fillText(it.sLines[s], tx, sTop + s * 31);
+        }
+      }
+      if (rowI < tl.rows.length - 1) {
+        ctx.fillStyle = P.boxLine;
+        ctx.fillRect(M, row.y + row.h - 0.75, CW, 1.5);
+      }
+    }
+
+    // Notes
+    drawDiamond(ctx, M + 8, L.notesTitleY + 20, 12, P.accent);
+    ctx.font = cf(800, 30);
+    ctx.fillStyle = P.ink;
+    ctx.fillText('진행 요청 · 특별 메모', M + 30, L.notesTitleY);
+
+    var nb = L.notesBox;
+    rrPath(ctx, M, nb.top, CW, nb.h, 22);
+    ctx.fillStyle = P.tint2;
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = P.line;
+    ctx.stroke();
+    ctx.font = cf(500, 30);
+    ctx.fillStyle = nb.empty ? P.faint : P.body;
+    for (var m = 0; m < nb.lines.length; m++) {
+      ctx.fillText(nb.lines[m], M + nb.padX, nb.top + nb.padY + m * nb.lh);
+    }
+
+    // Consent box
+    var cb = L.consentBox;
+    if (cb.deny) {
+      rrPath(ctx, M, cb.top, CW, cb.h, 22);
+      ctx.fillStyle = DENY.bg;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = DENY.line;
+      ctx.stroke();
+      ctx.save();
+      rrPath(ctx, M, cb.top, CW, cb.h, 22);
+      ctx.clip();
+      ctx.fillStyle = DENY.bar;
+      ctx.fillRect(M, cb.top, 12, cb.h);
+      ctx.restore();
+    } else if (cb.selected) {
+      rrPath(ctx, M, cb.top, CW, cb.h, 22);
+      ctx.fillStyle = P.tint;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = P.line;
+      ctx.stroke();
+      ctx.save();
+      rrPath(ctx, M, cb.top, CW, cb.h, 22);
+      ctx.clip();
+      ctx.fillStyle = P.accent;
+      ctx.fillRect(M, cb.top, 12, cb.h);
+      ctx.restore();
+    } else {
+      rrPath(ctx, M, cb.top, CW, cb.h, 22);
+      ctx.fillStyle = P.box;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = P.boxLine;
+      ctx.stroke();
+    }
+    ctx.font = cf(800, 22);
+    ctx.fillStyle = cb.deny ? DENY.ink : (cb.selected ? P.accentInk : P.subtle);
+    ctx.fillText('사진·영상 촬영 및 홍보 활용 동의', M + cb.padX, cb.top + cb.padY);
+    ctx.font = cf(800, 29);
+    ctx.fillStyle = cb.deny ? DENY.ink : (cb.selected ? P.ink : P.faint);
+    var cvTop = cb.top + cb.padY + cb.labelH + cb.gap;
+    for (var c = 0; c < cb.lines.length; c++) ctx.fillText(cb.lines[c], M + cb.padX, cvTop + c * cb.lh);
+    if (cb.deny) {
+      ctx.font = cf(700, 23);
+      ctx.fillStyle = DENY.text;
+      ctx.fillText('※ 홍보용 사진·영상 촬영 및 게시 금지', M + cb.padX, cvTop + cb.lines.length * cb.lh + 10);
+    }
+
+    // Footer
+    ctx.fillStyle = P.line;
+    ctx.fillRect(M, L.footLineY, CW, 1.5);
+    ctx.font = cf(600, 25);
+    ctx.fillStyle = P.subtle;
+    ctx.textAlign = 'center';
+    ctx.fillText('이벤트히어로즈 가족행사 상담실 · 010-3177-5060 · @eventheroes_2015', W / 2, L.footY);
+    ctx.textAlign = 'left';
+
+    // Bottom accent bar
+    ctx.fillStyle = P.accent;
+    ctx.fillRect(0, H - 12, W, 12);
+  }
+
+  function buildSheetCanvas(data) {
+    var mc = document.createElement('canvas');
+    mc.width = 8;
+    mc.height = 8;
+    var mctx = mc.getContext('2d');
+    var L = layoutSheet(mctx, data);
+    var canvas = document.createElement('canvas');
+    canvas.width = Math.round(CUE_W * CUE_SCALE);
+    canvas.height = Math.round(L.height * CUE_SCALE);
+    var ctx = canvas.getContext('2d');
+    ctx.scale(CUE_SCALE, CUE_SCALE);
+    drawSheet(ctx, data, L);
+    return { canvas: canvas, height: L.height };
+  }
+
+  function cleanName(s) {
+    return String(s || '').replace(/[\\/:*?"<>|\u0000-\u001F]/g, '').replace(/\s+/g, '').slice(0, 20);
+  }
+
+  function sheetBaseName() {
+    var d = applyData();
+    var who = cleanName(v('hero'));
+    if (!who && v('date')) who = v('date').replace(/-/g, '');
+    return '이벤트히어로즈_' + d.eventType + '_진행신청서' + (who ? '_' + who : '');
+  }
+
+  function sheetFilename() { return sheetBaseName() + '.png'; }
+
+  // ── Preview modal ──
+  var modal = $('imgModal');
+  var modalImg = $('modalImg');
+  var modalSave = $('modalSave');
+  var modalShare = $('modalShare');
+  var modalClose = $('modalClose');
+  var modalBackdrop = $('modalBackdrop');
+  var modalActions = $('modalActions');
+  var modalUrl = null;
+  var modalFile = null;
+  var lastFocus = null;
+
+  function triggerDownload(url, filename) {
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    try { a.click(); } catch (e) {}
+    setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 500);
+  }
+
+  function closeCueModal(silent) {
+    if (modalUrl) {
+      try { URL.revokeObjectURL(modalUrl); } catch (e) {}
+      modalUrl = null;
+    }
+    modalFile = null;
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.documentElement.classList.remove('modal-open');
+    modalImg.removeAttribute('src');
+    if (!silent && lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+  }
+
+  function canShareFile(file) {
+    if (!file || !navigator.share || !navigator.canShare) return false;
+    try { return !!navigator.canShare({ files: [file] }); } catch (e) { return false; }
+  }
+
+  function showSheetModal(blob, filename) {
+    closeCueModal(true);
+    modalUrl = URL.createObjectURL(blob);
+    try { modalFile = new File([blob], filename, { type: 'image/png' }); } catch (e) { modalFile = null; }
+    modalImg.src = modalUrl;
+    modalSave.href = modalUrl;
+    modalSave.setAttribute('download', filename);
+    var shareOk = canShareFile(modalFile);
+    modalShare.hidden = !shareOk;
+    modalActions.classList.toggle('no-share', !shareOk);
+
+    // Direct download attempt (works on most Android/iOS browsers)
+    triggerDownload(modalUrl, filename);
+
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.documentElement.classList.add('modal-open');
+    try { modalClose.focus(); } catch (e) {}
+  }
+
+  function generateSheetImage() {
+    var made;
+    try {
+      made = buildSheetCanvas(sheetData());
+    } catch (e) {
+      showToast('이미지 생성에 실패했어요. PDF 저장을 이용해 주세요.');
+      return;
+    }
+    var filename = sheetFilename();
+    var canvas = made.canvas;
+    if (canvas.toBlob) {
+      canvas.toBlob(function (blob) {
+        if (blob) showSheetModal(blob, filename);
+        else showToast('이미지 생성에 실패했어요. PDF 저장을 이용해 주세요.');
+      }, 'image/png');
+    } else {
+      try {
+        var url = canvas.toDataURL('image/png');
+        var bin = atob(url.split(',')[1]);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        showSheetModal(new Blob([bytes], { type: 'image/png' }), filename);
+      } catch (e) {
+        showToast('이미지 생성에 실패했어요. PDF 저장을 이용해 주세요.');
+      }
+    }
+  }
+
+  modalClose.addEventListener('click', function () { closeCueModal(false); });
+  modalBackdrop.addEventListener('click', function () { closeCueModal(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal && !modal.hidden) closeCueModal(false);
   });
+  modalShare.addEventListener('click', function () {
+    if (!modalFile) return;
+    try {
+      navigator.share({ files: [modalFile], title: DESK + ' ' + applyData().eventType + ' 진행 신청서' }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        showToast('공유가 막혀 있어요. 이미지를 길게 눌러 저장해 주세요.');
+      });
+    } catch (e) {
+      showToast('공유가 막혀 있어요. 이미지를 길게 눌러 저장해 주세요.');
+    }
+  });
+
+  // ── Print-only A4 sheet (PDF 저장 via window.print) ──
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : c === '"' ? '&quot;' : '&#39;';
+    });
+  }
+
+  function renderPrint() {
+    var sheet = $('printSheet');
+    if (!sheet) return;
+    var d = sheetData();
+    sheet.className = 'print-sheet ps-' + d.palette;
+    var h = '';
+    h += '<div class="ps-head">';
+    h += '<p class="ps-kicker">EVENT HEROES · FAMILY EVENT</p>';
+    h += '<h1>' + escHtml(d.eventType) + ' 진행 신청서</h1>';
+    h += '<p class="ps-when">' + escHtml(d.whenLine) + '</p>';
+    h += '</div>';
+    h += '<div class="ps-info">';
+    for (var i = 0; i < d.cells.length; i++) {
+      var c = d.cells[i];
+      h += '<div class="ps-cell"><span>' + escHtml(c.label) + '</span><strong' + (c.value === '미선택' ? ' class="is-empty"' : '') + '>' + escHtml(c.value) + '</strong></div>';
+    }
+    h += '</div>';
+    h += '<h2 class="ps-sec">진행 순서</h2>';
+    h += '<ol class="ps-steps">';
+    for (var j = 0; j < d.steps.length; j++) {
+      h += '<li><span class="ps-n">' + (j + 1) + '</span><div><strong>' + escHtml(d.steps[j][0]) + '</strong>';
+      if (d.steps[j][1]) h += '<em>' + escHtml(d.steps[j][1]) + '</em>';
+      h += '</div></li>';
+    }
+    h += '</ol>';
+    h += '<section class="ps-notes"><h2>진행 요청 · 특별 메모</h2><p' + (d.memo ? '' : ' class="is-empty"') + '>' + escHtml(d.memo || '전달사항 없음') + '</p></section>';
+    h += '<section class="ps-consent' + (d.consentDeny ? ' is-deny' : '') + '"><span>사진·영상 촬영 및 홍보 활용 동의</span><strong' + (d.consentSelected ? '' : ' class="is-empty"') + '>' + escHtml(d.consent) + '</strong>';
+    if (d.consentDeny) h += '<em>※ 홍보용 사진·영상 촬영 및 게시 금지</em>';
+    h += '</section>';
+    h += '<p class="ps-foot">' + escHtml(DESK) + ' · 010-3177-5060 · @eventheroes_2015</p>';
+    sheet.innerHTML = h;
+  }
+
+  function savePdf() {
+    renderPrint();
+    var prev = document.title;
+    document.title = sheetBaseName();
+    var restore = function () {
+      document.title = prev;
+      window.removeEventListener('afterprint', restore);
+    };
+    window.addEventListener('afterprint', restore);
+    setTimeout(function () {
+      try { window.print(); } catch (e) { restore(); }
+    }, 40);
+    setTimeout(restore, 4000);
+  }
+
+  // Wiring
+  var imgBtn = $('imgBtn');
+  var dockImgBtn = $('dockImgBtn');
+  var pdfBtn = $('pdfBtn');
+  if (imgBtn) imgBtn.addEventListener('click', generateSheetImage);
+  if (dockImgBtn) dockImgBtn.addEventListener('click', generateSheetImage);
+  if (pdfBtn) pdfBtn.addEventListener('click', savePdf);
 })();
 </script>
 
