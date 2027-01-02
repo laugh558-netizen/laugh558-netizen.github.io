@@ -1006,6 +1006,7 @@
           <button type="button" class="chip" role="radio" aria-checked="false" data-value="양가 어머님 2분">양가 어머님 2분</button>
           <button type="button" class="chip" role="radio" aria-checked="false" data-value="양가 부모님 4분">양가 부모님 4분</button>
           <button type="button" class="chip" role="radio" aria-checked="false" data-value="직접 입력">직접 입력</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-value="사전 점화 (미리 켜두고 진행)">사전 점화 (미리 켜두고 진행)</button>
           <button type="button" class="chip" role="radio" aria-checked="false" data-value="생략">생략</button>
         </div>
         <div class="cond" id="row-candleCustom" hidden>
@@ -1419,6 +1420,7 @@
   var BOW_HUG = '포옹 포함 (일어나셔서 포옹)';
   var BOW_CHEER = '신랑·신부·혼주 함께 손 모으고 만세 (눈물 방지용 · 우리 가족 파이팅)';
   var BOW_CHEER_OLD = '신랑·신부·혼주 함께 손 모으고 만세 (우리 가족 파이팅)';
+  var CANDLE_PRELIT = '사전 점화 (미리 켜두고 진행)';
   var VOWS_QA = '사회자 진행 (문답식)';
   var VOWS_READ = '신랑·신부 직접 낭독';
 
@@ -1450,6 +1452,15 @@
     return bow;
   }
 
+  function candleValue() {
+    if (sel.candleTarget === '생략') return '생략';
+    if (!sel.candleTarget) return '미선택';
+    if (sel.candleTarget === CANDLE_PRELIT) return CANDLE_PRELIT;
+    var candle = sel.candleTarget === '직접 입력' ? (txt('candleTargetCustom') || '직접 입력') : sel.candleTarget;
+    if (sel.candleEntry) candle += ' · ' + sel.candleEntry;
+    return candle;
+  }
+
   function buildSummary() {
     var lines = [];
     lines.push('[이벤트히어로즈 웨딩 식순 요약]');
@@ -1470,16 +1481,7 @@
     lines.push('• 예식 형태: ' + pick('ceremony'));
     lines.push('• 원하는 사회자 분위기: ' + pick('mcMood'));
 
-    var candle;
-    if (sel.candleTarget === '생략') {
-      candle = '생략';
-    } else if (!sel.candleTarget) {
-      candle = '미선택';
-    } else {
-      candle = sel.candleTarget === '직접 입력' ? (txt('candleTargetCustom') || '직접 입력') : sel.candleTarget;
-      if (sel.candleEntry) candle += ' · ' + sel.candleEntry;
-    }
-    lines.push('• 화촉점화: ' + candle);
+    lines.push('• 화촉점화: ' + candleValue());
 
     var groom = pick('groomEntry');
     if (txt('groomNote')) groom += ' (입장곡·연출: ' + txt('groomNote') + ')';
@@ -1560,7 +1562,7 @@
     toggle('row-bgmB', sel.bgmTiming === BGM_TIMED);
     toggle('row-vowsTip', sel.vows === VOWS_QA);
     toggle('row-candleCustom', sel.candleTarget === '직접 입력');
-    toggle('row-candleEntry', sel.candleTarget !== '생략');
+    toggle('row-candleEntry', sel.candleTarget !== '생략' && sel.candleTarget !== CANDLE_PRELIT);
     toggle('row-flowerGirlNote', sel.flowerGirl === '있음');
     toggle('row-brideCustom', sel.brideEntry === '직접 입력');
     toggle('row-bowNote', sel.bow === '있음');
@@ -1879,14 +1881,7 @@
 
     var rows = [];
 
-    var candle;
-    if (sel.candleTarget === '생략') candle = '생략';
-    else if (!sel.candleTarget) candle = '미선택';
-    else {
-      candle = sel.candleTarget === '직접 입력' ? (txt('candleTargetCustom') || '직접 입력') : sel.candleTarget;
-      if (sel.candleEntry) candle += ' · ' + sel.candleEntry;
-    }
-    rows.push({ label: '화촉점화', value: candle });
+    rows.push({ label: '화촉점화', value: candleValue() });
 
     rows.push({ label: '신랑 입장', value: pick('groomEntry'), detail: txt('groomNote') ? '입장곡·연출: ' + txt('groomNote') : '' });
 
