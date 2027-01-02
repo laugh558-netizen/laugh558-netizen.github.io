@@ -10,6 +10,7 @@
 <link rel="canonical" href="https://eventheroes.kr/">
 <meta name="theme-color" content="#0D1016">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" as="image" href="logo-intro.png" imagesrcset="logo-intro.png 1x, logo-intro@2x.png 2x">
 <script>
 (function(){
   var d = document.documentElement, skip = false;
@@ -685,37 +686,43 @@
     animation: eh-intro-line .62s cubic-bezier(.22, .61, .36, 1) .12s forwards;
   }
   @keyframes eh-intro-line { to { transform: scaleX(1); } }
-  .eh-intro-word {
+  .eh-intro-logo {
     position: relative;
-    display: grid;
-    place-items: center;
-    margin-top: 22px;
-    font-family: Pretendard, "Noto Sans KR", system-ui, -apple-system, "Malgun Gothic", sans-serif;
-    font-size: clamp(32px, 8.8vw, 80px);
-    font-weight: 800;
-    letter-spacing: .08em;
-    line-height: 1.1;
-    white-space: nowrap;
-    animation: eh-intro-word .9s cubic-bezier(.16, .84, .24, 1) .28s both;
+    margin-top: 24px;
+    width: clamp(210px, 66vw, 330px);
+    aspect-ratio: 339 / 179;
+    opacity: 0;
+    transform: translateY(22px) scale(.9);
+    animation: eh-intro-logo-in .95s cubic-bezier(.16, .84, .24, 1) .28s forwards;
   }
-  @keyframes eh-intro-word {
-    0% { opacity: 0; transform: translateY(22px); letter-spacing: .34em; filter: blur(7px); }
+  @keyframes eh-intro-logo-in {
+    0% { opacity: 0; transform: translateY(22px) scale(.9); }
     55% { opacity: 1; }
-    100% { opacity: 1; transform: translateY(0); letter-spacing: .08em; filter: blur(0); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
   }
-  .eh-intro-word-main, .eh-intro-shine { grid-area: 1 / 1; }
-  .eh-intro-word-main .eh-w { color: #FFFFFF; }
-  .eh-intro-word-main .eh-g { color: var(--accent); }
-  .eh-intro-shine {
-    background: linear-gradient(105deg, rgb(255 255 255 / 0) 41%, rgb(255 248 228 / .95) 50%, rgb(255 255 255 / 0) 59%);
+  .eh-intro-logo-img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    filter: blur(6px) drop-shadow(0 0 0 rgb(229 185 92 / 0));
+    animation: eh-intro-logo-focus 1s cubic-bezier(.16, .84, .24, 1) .28s forwards;
+  }
+  @keyframes eh-intro-logo-focus {
+    0% { filter: blur(6px) drop-shadow(0 0 0 rgb(229 185 92 / 0)); }
+    55% { filter: blur(0) drop-shadow(0 6px 16px rgb(229 185 92 / .30)); }
+    100% { filter: blur(0) drop-shadow(0 0 24px rgb(229 185 92 / .38)); }
+  }
+  .eh-intro-logo-shine {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(105deg, rgb(255 255 255 / 0) 40%, rgb(255 250 235 / .92) 50%, rgb(255 255 255 / 0) 60%);
     background-size: 260% 100%;
     background-position: 140% 0;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    animation: eh-intro-shine .92s ease-in-out .66s both;
-    pointer-events: none;
+    -webkit-mask: url("logo-intro.png") center / contain no-repeat;
+    mask: url("logo-intro.png") center / contain no-repeat;
+    animation: eh-intro-shine .88s ease-in-out .68s both;
   }
   @keyframes eh-intro-shine { from { background-position: 140% 0; } to { background-position: -40% 0; } }
   .eh-intro-sub {
@@ -798,9 +805,9 @@
   <div class="eh-intro-glow" aria-hidden="true"></div>
   <div class="eh-intro-inner">
     <div class="eh-intro-line" aria-hidden="true"></div>
-    <div class="eh-intro-word">
-      <span class="eh-intro-word-main"><span class="eh-w">EVENT</span> <span class="eh-g">HEROES</span></span>
-      <span class="eh-intro-shine" aria-hidden="true">EVENT HEROES</span>
+    <div class="eh-intro-logo">
+      <img class="eh-intro-logo-img" src="logo-intro.png" srcset="logo-intro.png 1x, logo-intro@2x.png 2x" width="339" height="179" alt="EVENT HEROES" decoding="async">
+      <span class="eh-intro-logo-shine" aria-hidden="true"></span>
     </div>
     <p class="eh-intro-sub">MC · SOUND · PRODUCTION</p>
   </div>
