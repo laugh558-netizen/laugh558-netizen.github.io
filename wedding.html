@@ -761,7 +761,7 @@
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
-    .ps-head { padding: 2mm 0 2.6mm; border-top: 1.3mm solid #A67C37; border-bottom: 0.7pt solid #E7D7B7; }
+    .ps-head { padding: 1.8mm 0 2.2mm; border-top: 1.3mm solid #A67C37; border-bottom: 0.7pt solid #E7D7B7; }
     .ps-kicker {
       margin: 0 0 1.2mm;
       font-size: 7.6pt;
@@ -787,7 +787,7 @@
       background: #FAF8F5;
       overflow: hidden;
     }
-    .ps-cell { padding: 1.5mm 3.6mm; }
+    .ps-cell { padding: 1.35mm 3.6mm; }
     .ps-cell:nth-child(odd) { border-right: 0.5pt solid #EAE3D7; }
     .ps-cell:not(:nth-last-child(-n+2)) { border-bottom: 0.5pt solid #EAE3D7; }
     .ps-cell span {
@@ -806,7 +806,7 @@
     }
     .ps-cell strong.is-empty, .ps-notes p.is-empty { color: #9CA3AF; font-weight: 600; }
     .ps-sec {
-      margin: 2.6mm 0 1.1mm;
+      margin: 2.2mm 0 1mm;
       font-size: 9pt;
       font-weight: 800;
       letter-spacing: 0.08em;
@@ -816,7 +816,7 @@
     .ps-table tr { break-inside: avoid; }
     .ps-table th {
       width: 33mm;
-      padding: 1.15mm 3.5mm 1.15mm 0;
+      padding: 0.95mm 3.5mm 0.95mm 0;
       text-align: left;
       vertical-align: top;
       font-size: 10.2pt;
@@ -826,7 +826,7 @@
       border-top: 0.5pt solid #EAE3D7;
     }
     .ps-table td {
-      padding: 1.15mm 0;
+      padding: 0.95mm 0;
       vertical-align: top;
       border-top: 0.5pt solid #EAE3D7;
     }
@@ -854,7 +854,7 @@
     }
     .ps-table tr.is-warn .ps-val { color: #5E4510; font-weight: 700; }
     .ps-table tr.is-warn .ps-detail { color: #7A5514; }
-    .ps-notes { margin-top: 2.6mm; break-inside: avoid; }
+    .ps-notes { margin-top: 2.4mm; break-inside: avoid; }
     .ps-notes h2 {
       margin: 0 0 1.3mm;
       font-size: 10.2pt;
@@ -864,7 +864,7 @@
     }
     .ps-notes p {
       margin: 0;
-      padding: 2.2mm 3.2mm;
+      padding: 2mm 3.2mm;
       border: 0.6pt solid #E7D7B7;
       border-radius: 2.2mm;
       background: #FBF6EC;
@@ -877,8 +877,8 @@
       overflow-wrap: anywhere;
     }
     .ps-foot {
-      margin: 3mm 0 0;
-      padding-top: 1.8mm;
+      margin: 2.4mm 0 0;
+      padding-top: 1.6mm;
       border-top: 0.6pt solid #E7D7B7;
       text-align: center;
       font-size: 8.2pt;
@@ -1264,6 +1264,20 @@
       </div>
     </section>
 
+    <!-- 18 사진·영상 촬영 및 홍보 활용 동의 -->
+    <section class="card" aria-labelledby="s-consent">
+      <div class="card-head">
+        <span class="num" aria-hidden="true">18</span>
+        <h2 id="s-consent">사진·영상 촬영 및 홍보 활용 동의 (선택)</h2>
+      </div>
+      <div class="chips" role="radiogroup" aria-labelledby="s-consent" data-group="photoConsent">
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="동의 (얼굴 블러·모자이크 처리 후 활용)">동의 (얼굴 블러·모자이크 처리 후 활용)</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="동의 (원본 활용 가능)">동의 (원본 활용 가능)</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="비동의 (홍보 활용 안 함)">비동의 (홍보 활용 안 함)</button>
+      </div>
+      <p class="bgm-tip">미동의 시에도 예식 진행에는 전혀 영향이 없습니다. (블로그·인스타 행사 스케치 활용)</p>
+    </section>
+
     <!-- 요약본 -->
     <section class="summary-card" aria-labelledby="summary-title">
       <div class="summary-head">
@@ -1517,6 +1531,8 @@
     var memo = txt('memo');
     if (memo) lines.push('• 기타 요청: ' + memo.replace(/\r?\n/g, '\n  '));
     else lines.push('• 기타 요청: 없음');
+
+    lines.push('• 사진·영상 촬영 및 홍보 활용 동의: ' + pick('photoConsent'));
 
     return lines.join('\n');
   }
@@ -1895,6 +1911,7 @@
 
     var exitV = exitValue();
     rows.push({ label: '행진 연출', value: exitV, detail: exitList().indexOf('행진댄스') >= 0 && txt('exitDanceNote') ? '곡명·멘트: ' + txt('exitDanceNote') : '' });
+    rows.push({ label: '사진·영상 활용 동의', value: pick('photoConsent') });
 
     return {
       whenLine: when + ' · ' + hall,
