@@ -780,9 +780,9 @@
       background: #FAF8F5;
       overflow: hidden;
     }
-    .ps-cell { padding: 2.1mm 3.6mm; }
+    .ps-cell { padding: 1.85mm 3.6mm; }
     .ps-cell:nth-child(odd) { border-right: 0.5pt solid #EAE3D7; }
-    .ps-cell:nth-child(-n+2) { border-bottom: 0.5pt solid #EAE3D7; }
+    .ps-cell:not(:nth-last-child(-n+2)) { border-bottom: 0.5pt solid #EAE3D7; }
     .ps-cell span {
       display: block;
       font-size: 7.8pt;
@@ -799,7 +799,7 @@
     }
     .ps-cell strong.is-empty, .ps-notes p.is-empty { color: #9CA3AF; font-weight: 600; }
     .ps-sec {
-      margin: 4mm 0 1.3mm;
+      margin: 3.4mm 0 1.3mm;
       font-size: 9pt;
       font-weight: 800;
       letter-spacing: 0.08em;
@@ -809,7 +809,7 @@
     .ps-table tr { break-inside: avoid; }
     .ps-table th {
       width: 33mm;
-      padding: 1.85mm 3.5mm 1.85mm 0;
+      padding: 1.45mm 3.5mm 1.45mm 0;
       text-align: left;
       vertical-align: top;
       font-size: 10.2pt;
@@ -819,7 +819,7 @@
       border-top: 0.5pt solid #EAE3D7;
     }
     .ps-table td {
-      padding: 1.85mm 0;
+      padding: 1.45mm 0;
       vertical-align: top;
       border-top: 0.5pt solid #EAE3D7;
     }
@@ -847,7 +847,7 @@
     }
     .ps-table tr.is-warn .ps-val { color: #5E4510; font-weight: 700; }
     .ps-table tr.is-warn .ps-detail { color: #7A5514; }
-    .ps-notes { margin-top: 4mm; break-inside: avoid; }
+    .ps-notes { margin-top: 3.2mm; break-inside: avoid; }
     .ps-notes h2 {
       margin: 0 0 1.3mm;
       font-size: 10.2pt;
@@ -951,8 +951,12 @@
       </div>
 
       <div class="field">
-        <label for="phone">연락처</label>
-        <input id="phone" data-save type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel">
+        <label for="phoneGroom">신랑 연락처</label>
+        <input id="phoneGroom" data-save type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel">
+      </div>
+      <div class="field">
+        <label for="phoneBride">신부 연락처</label>
+        <input id="phoneBride" data-save type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel">
       </div>
     </section>
 
@@ -968,10 +972,25 @@
       </div>
     </section>
 
-    <!-- 03 화촉점화 -->
-    <section class="card" aria-labelledby="s03">
+    <!-- 03 원하는 사회자 분위기 -->
+    <section class="card" aria-labelledby="s-mood">
       <div class="card-head">
         <span class="num" aria-hidden="true">03</span>
+        <h2 id="s-mood">원하는 사회자 분위기</h2>
+      </div>
+      <div class="chips" role="radiogroup" aria-labelledby="s-mood" data-group="mcMood">
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="차분·격식">차분·격식</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="밝고 따뜻한">밝고 따뜻한</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="유쾌·센스">유쾌·센스</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="상담 후 추천">상담 후 추천</button>
+      </div>
+      <p class="bgm-tip">원하시는 분위기를 알려 주시면 일정에 맞춰 최적의 사회자로 배정해 드립니다.</p>
+    </section>
+
+    <!-- 04 화촉점화 -->
+    <section class="card" aria-labelledby="s03">
+      <div class="card-head">
+        <span class="num" aria-hidden="true">04</span>
         <h2 id="s03">화촉점화</h2>
       </div>
       <div class="field">
@@ -997,10 +1016,10 @@
       </div>
     </section>
 
-    <!-- 04 화동 입장 -->
+    <!-- 05 화동 입장 -->
     <section class="card" aria-labelledby="s04">
       <div class="card-head">
-        <span class="num" aria-hidden="true">04</span>
+        <span class="num" aria-hidden="true">05</span>
         <h2 id="s04">화동 입장</h2>
       </div>
       <div class="chips" role="radiogroup" aria-labelledby="s04" data-group="flowerGirl">
@@ -1013,10 +1032,10 @@
       </div>
     </section>
 
-    <!-- 05 신랑 입장 -->
+    <!-- 06 신랑 입장 -->
     <section class="card" aria-labelledby="s05">
       <div class="card-head">
-        <span class="num" aria-hidden="true">05</span>
+        <span class="num" aria-hidden="true">06</span>
         <h2 id="s05">신랑 입장</h2>
       </div>
       <div class="chips" role="radiogroup" aria-labelledby="s05" data-group="groomEntry">
@@ -1030,10 +1049,10 @@
       </div>
     </section>
 
-    <!-- 06 신부 입장 -->
+    <!-- 07 신부 입장 -->
     <section class="card" aria-labelledby="s06">
       <div class="card-head">
-        <span class="num" aria-hidden="true">06</span>
+        <span class="num" aria-hidden="true">07</span>
         <h2 id="s06">신부 입장</h2>
       </div>
       <div class="chips" role="radiogroup" aria-labelledby="s06" data-group="brideEntry">
@@ -1049,10 +1068,10 @@
       </div>
     </section>
 
-    <!-- 07 입장 음원(BGM) 타이밍 -->
+    <!-- 08 입장 음원(BGM) 타이밍 -->
     <section class="card" aria-labelledby="s-bgm">
       <div class="card-head">
-        <span class="num" aria-hidden="true">07</span>
+        <span class="num" aria-hidden="true">08</span>
         <h2 id="s-bgm">입장 음원(BGM) 타이밍</h2>
       </div>
       <div class="chips" role="radiogroup" aria-labelledby="s-bgm" data-group="bgmTiming">
@@ -1070,10 +1089,10 @@
       </div>
     </section>
 
-    <!-- 08 신랑·신부 맞절 -->
+    <!-- 09 신랑·신부 맞절 -->
     <section class="card" aria-labelledby="s-bow">
       <div class="card-head">
-        <span class="num" aria-hidden="true">08</span>
+        <span class="num" aria-hidden="true">09</span>
         <h2 id="s-bow">신랑·신부 맞절</h2>
       </div>
       <div class="chips" role="radiogroup" aria-labelledby="s-bow" data-group="bow">
@@ -1086,10 +1105,10 @@
       </div>
     </section>
 
-    <!-- 09 예물 교환 -->
+    <!-- 10 예물 교환 -->
     <section class="card" aria-labelledby="s07">
       <div class="card-head">
-        <span class="num" aria-hidden="true">09</span>
+        <span class="num" aria-hidden="true">10</span>
         <h2 id="s07">예물 교환</h2>
       </div>
       <div class="chips" role="radiogroup" aria-labelledby="s07" data-group="rings">
@@ -1102,10 +1121,10 @@
       </div>
     </section>
 
-    <!-- 10 혼인서약서 -->
+    <!-- 11 혼인서약서 -->
     <section class="card" aria-labelledby="s08">
       <div class="card-head">
-        <span class="num" aria-hidden="true">10</span>
+        <span class="num" aria-hidden="true">11</span>
         <h2 id="s08">혼인서약서</h2>
       </div>
       <div class="chips" role="radiogroup" aria-labelledby="s08" data-group="vows">
@@ -1118,10 +1137,10 @@
       <p class="vows-tip" id="row-vowsTip" hidden>사회자 문답식: “서로 사랑하고 존중하겠습니까?” → 신랑·신부 “네!” 호응으로 이끌어 갑니다.</p>
     </section>
 
-    <!-- 11 성혼선언문 -->
+    <!-- 12 성혼선언문 -->
     <section class="card" aria-labelledby="s09">
       <div class="card-head">
-        <span class="num" aria-hidden="true">11</span>
+        <span class="num" aria-hidden="true">12</span>
         <h2 id="s09">성혼선언문</h2>
       </div>
       <div class="chips" role="radiogroup" aria-labelledby="s09" data-group="declaration">
@@ -1133,10 +1152,10 @@
       </div>
     </section>
 
-    <!-- 12 축사 · 덕담 -->
+    <!-- 13 축사 · 덕담 -->
     <section class="card" aria-labelledby="s10">
       <div class="card-head">
-        <span class="num" aria-hidden="true">12</span>
+        <span class="num" aria-hidden="true">13</span>
         <h2 id="s10">축사 · 덕담</h2>
       </div>
       <div class="chips" role="radiogroup" aria-labelledby="s10" data-group="speech">
@@ -1149,10 +1168,10 @@
       </div>
     </section>
 
-    <!-- 13 축가 -->
+    <!-- 14 축가 -->
     <section class="card" aria-labelledby="s11">
       <div class="card-head">
-        <span class="num" aria-hidden="true">13</span>
+        <span class="num" aria-hidden="true">14</span>
         <h2 id="s11">축가</h2>
       </div>
       <div class="chips" role="radiogroup" aria-labelledby="s11" data-group="song">
@@ -1167,10 +1186,10 @@
       </div>
     </section>
 
-    <!-- 14 양가 부모님 인사 -->
+    <!-- 15 양가 부모님 인사 -->
     <section class="card" aria-labelledby="s12">
       <div class="card-head">
-        <span class="num" aria-hidden="true">14</span>
+        <span class="num" aria-hidden="true">15</span>
         <h2 id="s12">양가 부모님 인사</h2>
       </div>
       <div class="field">
@@ -1199,10 +1218,10 @@
       </div>
     </section>
 
-    <!-- 15 행진 연출 -->
+    <!-- 16 행진 연출 -->
     <section class="card" aria-labelledby="s13">
       <div class="card-head">
-        <span class="num" aria-hidden="true">15</span>
+        <span class="num" aria-hidden="true">16</span>
         <h2 id="s13">행진 연출</h2>
       </div>
       <div class="chips" role="radiogroup" aria-labelledby="s13" data-group="exit">
@@ -1222,10 +1241,10 @@
       </div>
     </section>
 
-    <!-- 16 기타 요청 -->
+    <!-- 17 기타 요청 -->
     <section class="card" aria-labelledby="s14">
       <div class="card-head">
-        <span class="num" aria-hidden="true">16</span>
+        <span class="num" aria-hidden="true">17</span>
         <h2 id="s14">기타 요청 · 사회자 전달사항</h2>
       </div>
       <div class="field">
@@ -1398,8 +1417,10 @@
 
     lines.push('• 홀명: ' + (txt('hall') || '미선택'));
     lines.push('• 신랑: ' + (txt('groom') || '미선택') + ' / 신부: ' + (txt('bride') || '미선택'));
-    lines.push('• 연락처: ' + (txt('phone') || '미선택'));
+    lines.push('• 신랑 연락처: ' + (txt('phoneGroom') || '미선택'));
+    lines.push('• 신부 연락처: ' + (txt('phoneBride') || '미선택'));
     lines.push('• 예식 형태: ' + pick('ceremony'));
+    lines.push('• 원하는 사회자 분위기: ' + pick('mcMood'));
 
     var candle;
     if (sel.candleTarget === '생략') {
@@ -1614,6 +1635,11 @@
     if (!data || typeof data !== 'object') return false;
 
     if (data.f && typeof data.f === 'object') {
+      // Migrate older single 연락처 field into 신랑 연락처 (only when the new field is empty)
+      if (typeof data.f.phone === 'string' && data.f.phone) {
+        if (typeof data.f.phoneGroom !== 'string' || !data.f.phoneGroom) data.f.phoneGroom = data.f.phone;
+      }
+      delete data.f.phone;
       fields.forEach(function (el) {
         if (typeof data.f[el.id] === 'string') el.value = data.f[el.id];
       });
@@ -1790,8 +1816,10 @@
       cells: [
         { label: '신랑', value: txt('groom') || '미선택' },
         { label: '신부', value: txt('bride') || '미선택' },
-        { label: '연락처', value: txt('phone') || '미선택' },
-        { label: '예식 형태', value: pick('ceremony') }
+        { label: '신랑 연락처', value: txt('phoneGroom') || '미선택' },
+        { label: '신부 연락처', value: txt('phoneBride') || '미선택' },
+        { label: '예식 형태', value: pick('ceremony') },
+        { label: '원하는 사회자 분위기', value: pick('mcMood') }
       ],
       rows: rows,
       memo: txt('memo')
@@ -1909,21 +1937,22 @@
     L.subY = y; y += L.subLines.length * L.subLh + 46;
     L.headerBottom = y;
 
-    // Couple info strip (2 × 2)
+    // Couple info strip (2 columns × N rows)
     var padX = 30, padY = 24, colW = CW / 2;
     var cellLabelBox = 30, cellGap = 6, cellLh = 48;
-    var cp = { top: y, colW: colW, rows: [] };
+    var cp = { top: y, colW: colW, rows: [], dividers: [] };
     var cy = y + padY;
     ctx.font = cf(800, 36);
-    for (var r = 0; r < 2; r++) {
-      var c0 = data.cells[r * 2], c1 = data.cells[r * 2 + 1];
+    var coupleRows = Math.ceil(data.cells.length / 2);
+    for (var r = 0; r < coupleRows; r++) {
+      var c0 = data.cells[r * 2], c1 = data.cells[r * 2 + 1] || { label: '', value: '' };
       var lines0 = wrapLines(ctx, c0.value, colW - padX * 2);
       var lines1 = wrapLines(ctx, c1.value, colW - padX * 2);
       var n = Math.max(lines0.length, lines1.length);
       var rowH = cellLabelBox + cellGap + n * cellLh;
       cp.rows.push({ y: cy, x0: M + padX, x1: M + colW + padX, label0: c0.label, label1: c1.label, lines0: lines0, lines1: lines1 });
       cy += rowH;
-      if (r === 0) { cy += 20; cp.midY = cy; cy += 1 + 20; }
+      if (r < coupleRows - 1) { cy += 20; cp.dividers.push(cy); cy += 1 + 20; }
     }
     cp.bottom = cy + padY;
     L.couple = cp;
@@ -2047,7 +2076,9 @@
     ctx.stroke();
     ctx.fillStyle = CUE_C.line;
     ctx.fillRect(M + cp.colW - 0.75, cp.top + 24, 1.5, cp.bottom - cp.top - 48);
-    ctx.fillRect(M + 24, cp.midY, CW - 48, 1.5);
+    for (var dv = 0; dv < cp.dividers.length; dv++) {
+      ctx.fillRect(M + 24, cp.dividers[dv], CW - 48, 1.5);
+    }
     for (var r = 0; r < cp.rows.length; r++) {
       var crow = cp.rows[r];
       drawCueCell(ctx, crow.x0, crow.y, crow.label0, crow.lines0);
