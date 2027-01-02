@@ -37,6 +37,15 @@
   document.documentElement.setAttribute('data-tab', k);
 })();
 </script>
+<script>
+(function(){
+  try {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('family-no-intro');
+    }
+  } catch (e) {}
+})();
+</script>
 
 <style>
   :root {
@@ -1586,6 +1595,127 @@
       color: #64748B;
     }
   }
+
+  /* ===== 1초 로고 인트로 (가족행사) ===== */
+  html.family-no-intro #familyIntro { display: none !important; }
+  #familyIntro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 22px calc(28px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(58% 42% at 34% 48%, rgb(37 99 235 / .055) 0%, rgb(37 99 235 / 0) 70%),
+      radial-gradient(58% 42% at 66% 48%, rgb(154 52 18 / .055) 0%, rgb(154 52 18 / 0) 70%),
+      #FFFFFF;
+    color: var(--ink);
+    text-align: center;
+    isolation: isolate;
+    overflow: hidden;
+    /* CSS-only safety net: even if JS never runs, the overlay is hidden by 1.6s */
+    animation: family-intro-safety .01s linear 1.6s forwards;
+  }
+  @keyframes family-intro-safety {
+    to { opacity: 0; visibility: hidden; pointer-events: none; }
+  }
+  #familyIntro.is-leaving {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .45s ease;
+  }
+  .family-intro-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 100%;
+  }
+  .family-intro-eyebrow {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .2em;
+    color: var(--subtle);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(6px);
+    animation: family-intro-rise .32s cubic-bezier(.22, .61, .36, 1) .02s forwards;
+  }
+  .family-intro-bar {
+    display: flex;
+    width: min(64vw, 260px);
+    height: 3px;
+    margin-top: 14px;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .family-intro-bar i {
+    display: block;
+    flex: 1 1 50%;
+    height: 100%;
+  }
+  .family-intro-bar i:first-child {
+    background: linear-gradient(90deg, var(--blue) 0%, #3B82F6 100%);
+    transform: scaleX(0);
+    transform-origin: right center;
+    animation: family-intro-bar .38s cubic-bezier(.22, .61, .36, 1) 0s forwards;
+  }
+  .family-intro-bar i:last-child {
+    background: linear-gradient(90deg, var(--warm) 0%, #B45309 100%);
+    transform: scaleX(0);
+    transform-origin: left center;
+    animation: family-intro-bar .38s cubic-bezier(.22, .61, .36, 1) 0s forwards;
+  }
+  @keyframes family-intro-bar { to { transform: scaleX(1); } }
+  @keyframes family-intro-rise { to { opacity: 1; transform: translateY(0); } }
+  .family-intro-title {
+    margin: 15px 0 0;
+    font-size: clamp(19px, 5.2vw, 26px);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    opacity: 0;
+    transform: translateY(8px);
+    animation: family-intro-rise .36s cubic-bezier(.22, .61, .36, 1) .06s forwards;
+  }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .family-intro-title {
+      background-image: linear-gradient(100deg, #0F172A 0%, #0F172A 42%, #2563EB 48%, #9A3412 52%, #0F172A 58%, #0F172A 100%);
+      background-size: 300% 100%;
+      background-position: 87% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation:
+        family-intro-rise .36s cubic-bezier(.22, .61, .36, 1) .06s forwards,
+        family-intro-shimmer .73s cubic-bezier(.4, 0, .2, 1) .02s both;
+    }
+  }
+  @keyframes family-intro-shimmer {
+    from { background-position: 87% 0; }
+    to { background-position: 13% 0; }
+  }
+  .family-intro-sub {
+    margin: 9px 0 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    color: var(--muted);
+    opacity: 0;
+    transform: translateY(6px);
+    animation: family-intro-rise .34s cubic-bezier(.22, .61, .36, 1) .12s forwards;
+  }
+  @media (max-width: 380px) {
+    .family-intro-eyebrow { font-size: 10px; letter-spacing: .16em; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #familyIntro { display: none !important; }
+  }
+  @media print {
+    #familyIntro { display: none !important; }
+  }
 </style>
 
 <noscript>
@@ -1596,6 +1726,43 @@
 </noscript>
 </head>
 <body>
+
+<!-- 1초 로고 인트로 — 클릭 없이 자동으로 사라짐 (모션 줄이기 설정 시 표시 안 함) -->
+<div id="familyIntro" class="family-intro" aria-hidden="true">
+  <div class="family-intro-inner">
+    <p class="family-intro-eyebrow">EVENT HEROES · FAMILY EVENT</p>
+    <div class="family-intro-bar"><i></i><i></i></div>
+    <p class="family-intro-title">이벤트히어로즈 가족행사 상담실</p>
+    <p class="family-intro-sub">돌잔치 · 고희연 · 산수연</p>
+  </div>
+</div>
+
+<script>
+/* 1초 로고 인트로: 0.75초 머문 뒤 0.45초 동안 부드럽게 사라지고 DOM에서 제거된다.
+   JS가 실패해도 CSS(1.6초) 안전장치와 타임아웃으로 페이지를 가리지 않는다. */
+(function () {
+  var el = document.getElementById('familyIntro');
+  if (!el) return;
+  var reduce = false;
+  try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  if (reduce) { if (el.parentNode) el.parentNode.removeChild(el); return; }
+  var done = false;
+  function finish() {
+    if (done) return;
+    done = true;
+    if (el && el.parentNode) el.parentNode.removeChild(el);
+  }
+  function leave() {
+    if (done || !el) return;
+    el.classList.add('is-leaving');
+    el.style.pointerEvents = 'none';
+    setTimeout(finish, 520);
+  }
+  el.addEventListener('click', leave);
+  setTimeout(leave, 750);
+  setTimeout(finish, 1900);
+})();
+</script>
 
 <div class="tri-strip" aria-hidden="true"></div>
 
