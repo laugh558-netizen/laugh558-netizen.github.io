@@ -326,7 +326,8 @@
   }
 
   /* BGM timing tip & amber callout */
-  .bgm-tip {
+  .bgm-tip,
+  .vows-tip {
     margin: 10px 0 0;
     padding: 10px 12px;
     border: 1px solid var(--line);
@@ -1069,10 +1070,26 @@
       </div>
     </section>
 
-    <!-- 08 예물 교환 -->
-    <section class="card" aria-labelledby="s07">
+    <!-- 08 신랑·신부 맞절 -->
+    <section class="card" aria-labelledby="s-bow">
       <div class="card-head">
         <span class="num" aria-hidden="true">08</span>
+        <h2 id="s-bow">신랑·신부 맞절</h2>
+      </div>
+      <div class="chips" role="radiogroup" aria-labelledby="s-bow" data-group="bow">
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="있음">있음</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="생략">생략</button>
+      </div>
+      <div class="cond" id="row-bowNote" hidden>
+        <label for="bowNote">맞절 연출·메모 (선택)</label>
+        <input id="bowNote" data-save type="text" placeholder="예: 큰절 / 가벼운 목례 / 뽀뽀" autocomplete="off">
+      </div>
+    </section>
+
+    <!-- 09 예물 교환 -->
+    <section class="card" aria-labelledby="s07">
+      <div class="card-head">
+        <span class="num" aria-hidden="true">09</span>
         <h2 id="s07">예물 교환</h2>
       </div>
       <div class="chips" role="radiogroup" aria-labelledby="s07" data-group="rings">
@@ -1085,23 +1102,26 @@
       </div>
     </section>
 
-    <!-- 09 혼인서약서 -->
+    <!-- 10 혼인서약서 -->
     <section class="card" aria-labelledby="s08">
       <div class="card-head">
-        <span class="num" aria-hidden="true">09</span>
+        <span class="num" aria-hidden="true">10</span>
         <h2 id="s08">혼인서약서</h2>
       </div>
       <div class="chips" role="radiogroup" aria-labelledby="s08" data-group="vows">
-        <button type="button" class="chip" role="radio" aria-checked="false" data-value="신랑·신부 낭독">신랑·신부 낭독</button>
-        <button type="button" class="chip" role="radio" aria-checked="false" data-value="사회자 대독">사회자 대독</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="신랑·신부 직접 낭독">신랑·신부 직접 낭독</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="사회자 진행 (문답식)">사회자 진행 (문답식)</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="주례">주례</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="혼주">혼주</button>
         <button type="button" class="chip" role="radio" aria-checked="false" data-value="생략">생략</button>
       </div>
+      <p class="vows-tip" id="row-vowsTip" hidden>사회자 문답식: “서로 사랑하고 존중하겠습니까?” → 신랑·신부 “네!” 호응으로 이끌어 갑니다.</p>
     </section>
 
-    <!-- 10 성혼선언문 -->
+    <!-- 11 성혼선언문 -->
     <section class="card" aria-labelledby="s09">
       <div class="card-head">
-        <span class="num" aria-hidden="true">10</span>
+        <span class="num" aria-hidden="true">11</span>
         <h2 id="s09">성혼선언문</h2>
       </div>
       <div class="chips" role="radiogroup" aria-labelledby="s09" data-group="declaration">
@@ -1113,10 +1133,10 @@
       </div>
     </section>
 
-    <!-- 11 축사 · 덕담 -->
+    <!-- 12 축사 · 덕담 -->
     <section class="card" aria-labelledby="s10">
       <div class="card-head">
-        <span class="num" aria-hidden="true">11</span>
+        <span class="num" aria-hidden="true">12</span>
         <h2 id="s10">축사 · 덕담</h2>
       </div>
       <div class="chips" role="radiogroup" aria-labelledby="s10" data-group="speech">
@@ -1129,10 +1149,10 @@
       </div>
     </section>
 
-    <!-- 12 축가 -->
+    <!-- 13 축가 -->
     <section class="card" aria-labelledby="s11">
       <div class="card-head">
-        <span class="num" aria-hidden="true">12</span>
+        <span class="num" aria-hidden="true">13</span>
         <h2 id="s11">축가</h2>
       </div>
       <div class="chips" role="radiogroup" aria-labelledby="s11" data-group="song">
@@ -1147,10 +1167,10 @@
       </div>
     </section>
 
-    <!-- 13 양가 부모님 인사 -->
+    <!-- 14 양가 부모님 인사 -->
     <section class="card" aria-labelledby="s12">
       <div class="card-head">
-        <span class="num" aria-hidden="true">13</span>
+        <span class="num" aria-hidden="true">14</span>
         <h2 id="s12">양가 부모님 인사</h2>
       </div>
       <div class="field">
@@ -1179,15 +1199,15 @@
       </div>
     </section>
 
-    <!-- 14 행진 연출 -->
+    <!-- 15 행진 연출 -->
     <section class="card" aria-labelledby="s13">
       <div class="card-head">
-        <span class="num" aria-hidden="true">14</span>
+        <span class="num" aria-hidden="true">15</span>
         <h2 id="s13">행진 연출</h2>
       </div>
       <div class="chips" role="radiogroup" aria-labelledby="s13" data-group="exit">
         <button type="button" class="chip" role="radio" aria-checked="false" data-value="일반 행진">일반 행진</button>
-        <button type="button" class="chip" role="radio" aria-checked="false" data-value="플라워샤워·버블">플라워샤워·버블</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="플라워샤워">플라워샤워</button>
         <button type="button" class="chip" role="radio" aria-checked="false" data-value="만세 삼창·이벤트">만세 삼창·이벤트</button>
         <button type="button" class="chip" role="radio" aria-checked="false" data-value="행진댄스">행진댄스</button>
         <button type="button" class="chip" role="radio" aria-checked="false" data-value="직접 입력">직접 입력</button>
@@ -1202,10 +1222,10 @@
       </div>
     </section>
 
-    <!-- 15 기타 요청 -->
+    <!-- 16 기타 요청 -->
     <section class="card" aria-labelledby="s14">
       <div class="card-head">
-        <span class="num" aria-hidden="true">15</span>
+        <span class="num" aria-hidden="true">16</span>
         <h2 id="s14">기타 요청 · 사회자 전달사항</h2>
       </div>
       <div class="field">
@@ -1336,6 +1356,8 @@
 
   var BOW_HUG = '포옹';
   var BOW_CHEER = '신랑·신부·혼주 함께 손 모으고 만세 (우리 가족 파이팅)';
+  var VOWS_QA = '사회자 진행 (문답식)';
+  var VOWS_READ = '신랑·신부 직접 낭독';
 
   function bowExtras() {
     var arr = Array.isArray(sel.bowExtra) ? sel.bowExtra : [];
@@ -1410,6 +1432,10 @@
     }
     lines.push('• 입장 음원(BGM) 타이밍: ' + bgm);
 
+    var matchBow = pick('bow');
+    if (sel.bow === '있음' && txt('bowNote')) matchBow += ' (연출: ' + txt('bowNote') + ')';
+    lines.push('• 신랑·신부 맞절: ' + matchBow);
+
     var rings = pick('rings');
     if (sel.rings === '있음' && txt('ringsNote')) rings += ' (전달: ' + txt('ringsNote') + ')';
     lines.push('• 예물 교환: ' + rings);
@@ -1459,10 +1485,12 @@
     toggle('row-timeCustom', sel.time === '직접 입력');
     toggle('row-bgmTipA', sel.bgmTiming === BGM_NATURAL);
     toggle('row-bgmB', sel.bgmTiming === BGM_TIMED);
+    toggle('row-vowsTip', sel.vows === VOWS_QA);
     toggle('row-candleCustom', sel.candleTarget === '직접 입력');
     toggle('row-candleEntry', sel.candleTarget !== '생략');
     toggle('row-flowerGirlNote', sel.flowerGirl === '있음');
     toggle('row-brideCustom', sel.brideEntry === '직접 입력');
+    toggle('row-bowNote', sel.bow === '있음');
     toggle('row-ringsNote', sel.rings === '있음');
     toggle('row-speechNote', sel.speech === '있음');
     toggle('row-songNote', sel.song !== '없음');
@@ -1591,6 +1619,16 @@
       });
     }
     if (data.g && typeof data.g === 'object') {
+      // Migrate older 혼인서약서 labels to the current choices (only the vows group)
+      if (data.g.vows === '사회자 대독') {
+        data.g.vows = VOWS_QA;
+      } else if (data.g.vows === '신랑·신부 낭독') {
+        data.g.vows = VOWS_READ;
+      }
+      // Migrate older 행진 연출 label (버블 제외)
+      if (data.g.exit === '플라워샤워·버블') {
+        data.g.exit = '플라워샤워';
+      }
       // Migrate older single-choice bowStyle drafts to the new 인사 방식 + 마무리 연출 pair
       if (data.g.bowStyle === '정중한 목례') {
         data.g.bowStyle = '목례(허리 숙여 인사)';
@@ -1735,6 +1773,7 @@
       rows.push({ label: '입장 음원(BGM) 타이밍', value: pick('bgmTiming') });
     }
 
+    rows.push({ label: '신랑·신부 맞절', value: pick('bow'), detail: sel.bow === '있음' && txt('bowNote') ? '연출: ' + txt('bowNote') : '' });
     rows.push({ label: '예물 교환', value: pick('rings'), detail: sel.rings === '있음' && txt('ringsNote') ? '전달: ' + txt('ringsNote') : '' });
     rows.push({ label: '혼인서약서', value: pick('vows') });
     rows.push({ label: '성혼선언문', value: pick('declaration') });
