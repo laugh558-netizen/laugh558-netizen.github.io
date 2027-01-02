@@ -272,12 +272,6 @@
     color: var(--text);
   }
   .slogan span { color: var(--accent); }
-  .slogan-sub {
-    margin: 6px 0 0;
-    font-size: 13.5px;
-    line-height: 1.55;
-    color: var(--muted);
-  }
 
   /* Sections */
   section.block { margin-top: 30px; }
@@ -394,6 +388,75 @@
     line-height: 1.35;
   }
 
+  /* Career history: representative top list + expandable full list */
+  .history-top {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .history-top[hidden] { display: none; }
+  .history-item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--line);
+  }
+  .history-item:first-child { border-top: 0; }
+  .history-cat {
+    flex: none;
+    width: 62px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .history-name {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .history-more { margin-top: 0; }
+  .history-more[hidden] { display: none; }
+  .history-toggle {
+    width: 100%;
+    min-height: 46px;
+    margin-top: 12px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    transition: border-color 140ms ease-out, color 140ms ease-out, transform 120ms ease-out;
+    touch-action: manipulation;
+  }
+  .history-toggle:hover { color: var(--text); border-color: rgb(229 185 92 / .40); }
+  .history-toggle:active { transform: scale(.99); }
+  .history-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .history-toggle-count { color: var(--accent); font-weight: 700; }
+  .history-toggle-count[hidden] { display: none; }
+  .history-toggle-ico { width: 16px; height: 16px; flex: none; transition: transform 180ms ease-out; }
+  .history-toggle[aria-expanded="true"] .history-toggle-ico { transform: rotate(180deg); }
+  @media (prefers-reduced-motion: reduce) {
+    .history-toggle-ico { transition: none; }
+  }
+
   /* Career filter chips */
   .chip-row {
     display: flex;
@@ -488,10 +551,10 @@
     border: 1px solid var(--line);
     border-left: 3px solid var(--accent);
     border-radius: 16px;
-    padding: 18px 18px 17px;
+    padding: 15px 18px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
   }
   .cert-badge {
     font-size: 11.5px;
@@ -505,12 +568,6 @@
     font-weight: 800;
     letter-spacing: -0.01em;
     line-height: 1.3;
-  }
-  .cert-issuer {
-    margin: 0;
-    font-size: 12.5px;
-    line-height: 1.45;
-    color: var(--muted);
   }
 
   /* CTA */
@@ -883,7 +940,7 @@
       <h1 class="hero-title">품격 있는 진행,<br>흐름이 살아나는 무대</h1>
       <p class="hero-desc">
         행사를 설계하고, 분위기를 디자인하는 MC이상민입니다.<br>
-        공식 기념식과 지역 축제부터 기업 송년회, 학교·체육행사, 가족행사까지 — 전문 MC 섭외가 가능합니다.
+        공식 기념식·지역 축제부터 기업·공공기관 행사까지, 전문 MC 섭외가 가능합니다.
       </p>
       <div class="hero-badges">
         <span class="hero-badge">전문 MC 섭외 가능</span>
@@ -911,35 +968,34 @@
   <!-- Slogan -->
   <section class="slogan-strip" aria-label="이벤트히어로즈 진행 원칙">
     <p class="slogan">숫자보다 <span>현장</span>으로 증명합니다</p>
-    <p class="slogan-sub">공식 기념식 · 지역 축제 · 기업 행사 · 체육대회 · 가족행사까지, MC이상민이 직접 설계하고 진행합니다.</p>
   </section>
 
   <!-- Services -->
   <section class="block" id="services">
     <div class="sec-head">
       <h2 class="sec-title">진행 및 섭외 안내</h2>
-      <p class="sec-sub">행사기획부터 음향·장비, 전문 MC 섭외까지 한 번에 준비합니다.</p>
+      <p class="sec-sub">행사기획 · 음향 · 진행을 한 번에, 필요한 만큼만 맡기셔도 됩니다.</p>
     </div>
     <div class="service-grid">
       <article class="service-card">
         <div class="service-num">01</div>
         <h3 class="service-title">행사기획 · 진행</h3>
-        <p class="service-desc">기획 · 진행 · 음향 · 장비를 원스톱으로. 공식 기념식, 지역 축제, 기업 행사, 체육대회, 가족행사까지 현장 흐름에 맞춰 설계합니다.</p>
+        <p class="service-desc">공식 기념식·지역 축제·기업 행사·체육대회까지, 동선과 식순을 현장에 맞게 설계합니다.</p>
       </article>
       <article class="service-card highlight">
         <div class="service-num">02</div>
         <h3 class="service-title">전문 MC 섭외 가능</h3>
-        <p class="service-desc">MC이상민 단독 섭외가 가능합니다. 공식행사부터 축제·송년회·운동회까지 품격 있는 진행과 현장 순발력으로 무대를 이끌어 갑니다.</p>
+        <p class="service-desc">MC이상민 단독 섭외가 가능합니다. 공식행사부터 축제·송년회·운동회까지, 격에 맞는 진행과 순발력으로 무대를 이끌어 갑니다.</p>
       </article>
       <article class="service-card">
         <div class="service-num">03</div>
         <h3 class="service-title">음향 · 행사장비</h3>
-        <p class="service-desc">음향시스템 · 행사장비 렌탈, 식순 설계 및 현장 진행 컨설팅까지 지원합니다.</p>
+        <p class="service-desc">음향시스템·행사장비 렌탈, 식순 설계와 현장 진행 컨설팅까지 지원합니다.</p>
       </article>
       <article class="service-card">
         <div class="service-num">04</div>
         <h3 class="service-title">전문 강사 · 레크리에이션</h3>
-        <p class="service-desc">청소년 행사 · 방송 · 레크리에이션, MC 전문강사로 행사 운영과 진행을 돕습니다.</p>
+        <p class="service-desc">청소년 행사·방송댄스·레크리에이션, MC 전문강사로 행사 운영을 돕습니다.</p>
       </article>
     </div>
   </section>
@@ -948,7 +1004,7 @@
   <section class="block" id="portfolio">
     <div class="sec-head">
       <h2 class="sec-title">현장 스케치</h2>
-      <p class="sec-sub">농다리 축제, 최태성 강사 토크콘서트, 충북 자원봉사자대회 등 전국 곳곳의 무대와 함께했습니다.</p>
+      <p class="sec-sub">농다리 축제, 최태성 강사 토크콘서트, 충북 자원봉사자대회 등 전국의 무대와 함께했습니다.</p>
     </div>
     <div class="collage-wrap">
       <img src="collage.jpg" alt="MC이상민 주요 행사 진행 사진 모음">
@@ -978,89 +1034,99 @@
       <article class="work-card">
         <img class="work-img" src="work3.jpg" alt="어린이 가족 Field Day 진행">
         <div class="work-body">
-          <div class="work-tag">가족 레크리에이션</div>
+          <div class="work-tag">어린이 레크리에이션</div>
           <h3 class="work-title">어린이 · 가족 Field Day</h3>
         </div>
       </article>
     </div>
   </section>
 
-  <!-- Full Career History -->
+  <!-- Career History: representative 8 on load, full history behind toggle -->
   <section class="block" id="history">
     <div class="sec-head">
       <h2 class="sec-title">주요 진행이력</h2>
-      <p class="sec-sub">분야를 눌러 원하시는 행사 이력만 빠르게 살펴보세요.</p>
+      <p class="sec-sub">공식 기념식 · 지역 축제 · 기업 · 공공기관 · 대학 대표 이력</p>
     </div>
-    <div class="chip-row" id="filterRow">
-      <button class="tab-chip active" type="button" data-cat="all">전체</button>
-      <button class="tab-chip" type="button" data-cat="official">공식행사</button>
-      <button class="tab-chip" type="button" data-cat="festival">지역축제</button>
-      <button class="tab-chip" type="button" data-cat="sports">체육행사</button>
-      <button class="tab-chip" type="button" data-cat="school">학교행사</button>
-      <button class="tab-chip" type="button" data-cat="etc">기업·기타</button>
-      <button class="tab-chip" type="button" data-cat="family">가족행사</button>
+    <ul class="history-top" id="historyTop">
+      <li class="history-item"><span class="history-cat">공식행사</span><span class="history-name">한국자유총연맹 충청북도지부 창립 70주년 기념식</span></li>
+      <li class="history-item"><span class="history-cat">공식행사</span><span class="history-name">제21회 충청북도 자원봉사자 한마음대회</span></li>
+      <li class="history-item"><span class="history-cat">공식행사</span><span class="history-name">큰별쌤 최태성 강사 토크콘서트</span></li>
+      <li class="history-item"><span class="history-cat">지역축제</span><span class="history-name">생거진천문화축제 · 농다리 축제 · 백곡참숯마실축제</span></li>
+      <li class="history-item"><span class="history-cat">지역축제</span><span class="history-name">청주 청원생명축제</span></li>
+      <li class="history-item"><span class="history-cat">기업 · 체육</span><span class="history-name">LG에너지솔루션 체육대회</span></li>
+      <li class="history-item"><span class="history-cat">공공기관</span><span class="history-name">한국소비자원 워크숍</span></li>
+      <li class="history-item"><span class="history-cat">대학</span><span class="history-name">우석대학교 진천캠퍼스 신입생 환영회</span></li>
+    </ul>
+
+    <div class="history-more" id="historyMore" hidden>
+      <div class="chip-row" id="filterRow">
+        <button class="tab-chip active" type="button" data-cat="all">전체</button>
+        <button class="tab-chip" type="button" data-cat="official">공식행사</button>
+        <button class="tab-chip" type="button" data-cat="festival">지역축제</button>
+        <button class="tab-chip" type="button" data-cat="sports">체육행사</button>
+        <button class="tab-chip" type="button" data-cat="school">학교행사</button>
+        <button class="tab-chip" type="button" data-cat="etc">기업·기타</button>
+      </div>
+
+      <div class="career-grid" id="careerGrid">
+        <div class="career-card" data-cat="official">
+          <h3 class="career-title">공식행사</h3>
+          <ul class="career-list">
+            <li>한국자유총연맹 충청북도지부 창립 70주년 기념식</li>
+            <li>제1회 충청북도 소상공인의날 기념식</li>
+            <li>제21회 충청북도 자원봉사자 한마음대회</li>
+            <li>세상을 바꾸는 시간V 충청북도 자원봉사센터</li>
+            <li>큰별쌤 최태성 강사 토크콘서트</li>
+          </ul>
+        </div>
+        <div class="career-card" data-cat="festival">
+          <h3 class="career-title">지역축제</h3>
+          <ul class="career-list">
+            <li>생거진천문화축제, 농다리 축제, 백곡참숯마실축제</li>
+            <li>청주 청원생명축제</li>
+            <li>보은 대추축제</li>
+            <li>괴산 김장축제</li>
+            <li>이천 장호원 복숭아 축제 · 호반써밋APT 축제 등</li>
+          </ul>
+        </div>
+        <div class="career-card" data-cat="sports">
+          <h3 class="career-title">체육행사</h3>
+          <ul class="career-list">
+            <li>LG에너지솔루션 체육대회</li>
+            <li>청주국공립어린이집연합체육대회</li>
+            <li>충청북도정신건강증진시설연합체육대회</li>
+            <li>진천군 청소년아카데미 선·후배 만남의 날</li>
+            <li>초등학교 운동회 · 체육대회</li>
+          </ul>
+        </div>
+        <div class="career-card" data-cat="school">
+          <h3 class="career-title">학교행사</h3>
+          <ul class="career-list">
+            <li>일신여자고등학교 임원 수련회 레크레이션</li>
+            <li>충북도립대학교 역량강화 리더십 캠프 레크레이션</li>
+            <li>우석대학교 진천캠퍼스 신입생 환영회</li>
+            <li>당진교육지원청 방송댄스 발표대회</li>
+            <li>충북보건과학대학교 외국인 유학생 페스티벌</li>
+          </ul>
+        </div>
+        <div class="career-card" data-cat="etc">
+          <h3 class="career-title">기업 · 기타행사</h3>
+          <ul class="career-list">
+            <li>한국소비자원 워크숍</li>
+            <li>충청북도 소상공인연합회 워크숍</li>
+            <li>충청북도 우수시장박람회 진천군의 날</li>
+            <li>기업 및 각종 단체 송년회 · 워크숍</li>
+            <li>각종 기독교 행사 진행</li>
+          </ul>
+        </div>
+      </div>
     </div>
 
-    <div class="career-grid" id="careerGrid">
-      <div class="career-card" data-cat="official">
-        <h3 class="career-title">공식행사</h3>
-        <ul class="career-list">
-          <li>한국자유총연맹 충청북도지부 창립 70주년 기념식</li>
-          <li>제1회 충청북도 소상공인의날 기념식</li>
-          <li>제21회 충청북도 자원봉사자 한마음대회</li>
-          <li>세상을 바꾸는 시간V 충청북도 자원봉사센터</li>
-          <li>큰별쌤 최태성 강사 토크콘서트</li>
-        </ul>
-      </div>
-      <div class="career-card" data-cat="festival">
-        <h3 class="career-title">지역축제</h3>
-        <ul class="career-list">
-          <li>생거진천문화축제, 농다리 축제, 백곡참숯마실축제</li>
-          <li>청주 청원생명축제</li>
-          <li>보은 대추축제</li>
-          <li>괴산 김장축제</li>
-          <li>이천 장호원 복숭아 축제 · 호반써밋APT 축제 등</li>
-        </ul>
-      </div>
-      <div class="career-card" data-cat="sports">
-        <h3 class="career-title">체육행사</h3>
-        <ul class="career-list">
-          <li>LG에너지솔루션 체육대회</li>
-          <li>청주국공립어린이집연합체육대회</li>
-          <li>충청북도정신건강증진시설연합체육대회</li>
-          <li>진천군 청소년아카데미 선·후배 만남의 날</li>
-          <li>초등학교 운동회 · 체육대회</li>
-        </ul>
-      </div>
-      <div class="career-card" data-cat="school">
-        <h3 class="career-title">학교행사</h3>
-        <ul class="career-list">
-          <li>일신여자고등학교 임원 수련회 레크레이션</li>
-          <li>충북도립대학교 역량강화 리더십 캠프 레크레이션</li>
-          <li>우석대학교 진천캠퍼스 신입생 환영회</li>
-          <li>당진교육지원청 방송댄스 발표대회</li>
-          <li>충북보건과학대학교 외국인 유학생 페스티벌</li>
-        </ul>
-      </div>
-      <div class="career-card" data-cat="etc">
-        <h3 class="career-title">기업 · 기타행사</h3>
-        <ul class="career-list">
-          <li>한국소비자원 워크숍</li>
-          <li>충청북도 소상공인연합회 워크숍</li>
-          <li>충청북도 우수시장박람회 진천군의 날</li>
-          <li>기업 및 각종 단체 송년회 · 워크숍</li>
-          <li>각종 기독교 행사 진행</li>
-        </ul>
-      </div>
-      <div class="career-card" data-cat="family">
-        <h3 class="career-title">가족행사</h3>
-        <ul class="career-list">
-          <li>결혼식 사회</li>
-          <li>돌잔치 · 백일</li>
-          <li>칠순 · 팔순 연회</li>
-        </ul>
-      </div>
-    </div>
+    <button class="history-toggle" id="historyToggle" type="button" aria-expanded="false" aria-controls="historyMore">
+      <span class="history-toggle-text">전체 이력 보기</span>
+      <span class="history-toggle-count">(+17건)</span>
+      <svg class="history-toggle-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+    </button>
   </section>
 
   <!-- Certifications -->
@@ -1073,17 +1139,14 @@
       <article class="cert-card">
         <div class="cert-badge">CERT 01</div>
         <h3 class="cert-title">공연기획전문가 1급</h3>
-        <p class="cert-issuer">한국자격검정평가진흥원 · 주무부처 문화체육관광부</p>
       </article>
       <article class="cert-card">
         <div class="cert-badge">CERT 02</div>
         <h3 class="cert-title">놀이체육 2급 지도사</h3>
-        <p class="cert-issuer">한국교육문화협회 (KECA)</p>
       </article>
       <article class="cert-card">
         <div class="cert-badge">CERT 03</div>
         <h3 class="cert-title">MC 전문강사</h3>
-        <p class="cert-issuer">한국기업교육개발원 · 한국직업능력개발원 승인</p>
       </article>
     </div>
   </section>
@@ -1129,8 +1192,29 @@
 
 <script>
 (function() {
+  const toggle = document.getElementById('historyToggle');
+  const top = document.getElementById('historyTop');
+  const more = document.getElementById('historyMore');
   const buttons = document.querySelectorAll('#filterRow .tab-chip');
   const cards = document.querySelectorAll('#careerGrid .career-card');
+  if (!toggle || !top || !more) return;
+  const label = toggle.querySelector('.history-toggle-text');
+  const count = toggle.querySelector('.history-toggle-count');
+  let expanded = false;
+
+  function render() {
+    top.hidden = expanded;
+    more.hidden = !expanded;
+    toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    label.textContent = expanded ? '전체 이력 접기' : '전체 이력 보기';
+    count.hidden = expanded;
+  }
+
+  toggle.addEventListener('click', () => {
+    expanded = !expanded;
+    render();
+  });
+
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {
       const cat = btn.dataset.cat;
@@ -1138,6 +1222,8 @@
       cards.forEach(c => c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat));
     });
   });
+
+  render();
 })();
 
 (function() {
