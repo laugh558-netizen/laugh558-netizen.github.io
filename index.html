@@ -628,7 +628,7 @@
   html.eh-no-intro .eh-intro { display: none !important; }
   html.eh-intro-lock, html.eh-intro-lock body { overflow: hidden; }
   .eh-intro {
-    --eh-logo-w: min(62vw, 700px, calc(52vh * 1.894));
+    --eh-logo-w: min(70vw, 760px, calc(54vh * 2.5234));
     position: fixed;
     inset: 0;
     z-index: 9999;
@@ -691,8 +691,7 @@
     position: relative;
     margin-top: clamp(20px, 2.6vh, 32px);
     width: var(--eh-logo-w);
-    max-height: 52vh;
-    aspect-ratio: 339 / 179;
+    aspect-ratio: 1350 / 535;
     opacity: 0;
     transform: translateY(22px) scale(.9);
     animation: eh-intro-logo-in .95s cubic-bezier(.16, .84, .24, 1) .28s forwards;
@@ -728,18 +727,7 @@
     animation: eh-intro-shine .88s ease-in-out .68s both;
   }
   @keyframes eh-intro-shine { from { background-position: 140% 0; } to { background-position: -40% 0; } }
-  .eh-intro-sub {
-    margin: 22px 0 0;
-    font-size: clamp(11px, 1.15vw, 16px);
-    font-weight: 700;
-    letter-spacing: .34em;
-    text-indent: .34em;
-    color: #D6BC82;
-    opacity: 0;
-    transform: translateY(8px);
-    animation: eh-intro-sub .52s cubic-bezier(.22, .61, .36, 1) .78s forwards;
-  }
-  @keyframes eh-intro-sub { to { opacity: 1; transform: translateY(0); } }
+  @keyframes eh-intro-rise { to { opacity: 1; transform: translateY(0); } }
   .eh-intro-controls {
     position: absolute;
     left: 0;
@@ -751,7 +739,7 @@
     gap: 6px;
     padding: 0 18px;
     opacity: 0;
-    animation: eh-intro-sub .45s ease-out .84s forwards;
+    animation: eh-intro-rise .45s ease-out .84s forwards;
   }
   .eh-intro-btn {
     display: inline-flex;
@@ -798,10 +786,9 @@
     to { opacity: 1; transform: none; }
   }
   @media (max-width: 600px) {
-    .eh-intro { --eh-logo-w: min(80vw, 330px); }
+    .eh-intro { --eh-logo-w: min(86vw, 350px); }
     .eh-intro-logo { margin-top: 24px; }
     .eh-intro-line { width: min(66vw, 270px); }
-    .eh-intro-sub { margin-top: 18px; font-size: clamp(10.5px, 2.7vw, 13px); }
   }
   @media (prefers-reduced-motion: reduce) {
     .eh-intro-reveal .topbar, .eh-intro-reveal .hero { animation: none; }
@@ -815,10 +802,9 @@
   <div class="eh-intro-inner">
     <div class="eh-intro-line" aria-hidden="true"></div>
     <div class="eh-intro-logo">
-      <img class="eh-intro-logo-img" src="logo-intro.png" srcset="logo-intro.png 1x, logo-intro@2x.png 2x" width="339" height="179" alt="EVENT HEROES" decoding="async">
+      <img class="eh-intro-logo-img" src="logo-intro.png" srcset="logo-intro.png 1x, logo-intro@2x.png 2x" width="1350" height="535" alt="EVENT HEROES · MC · SOUND · PRODUCTION" decoding="async">
       <span class="eh-intro-logo-shine" aria-hidden="true"></span>
     </div>
-    <p class="eh-intro-sub">MC · SOUND · PRODUCTION</p>
   </div>
   <div class="eh-intro-controls">
     <button class="eh-intro-btn eh-intro-music" id="ehIntroMusic" type="button">
