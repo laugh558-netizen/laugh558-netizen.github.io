@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MC이상민 | 이벤트히어로즈 디지털 명함</title>
+<meta name="description" content="이벤트히어로즈 대표 MC이상민의 디지털 명함. 연락처 저장, 전화, 이메일, 섭외 요청·견적 문의를 한 번에.">
+<meta name="author" content="이벤트히어로즈 MC이상민">
+<link rel="canonical" href="https://eventheroes.kr/card">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" as="image" href="logo-intro.png" imagesrcset="logo-intro.png 1x, logo-intro@2x.png 2x">
+
+<!-- Open Graph (KakaoTalk link preview) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="이벤트히어로즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://eventheroes.kr/card">
+<meta property="og:title" content="MC이상민 | 이벤트히어로즈 디지털 명함">
+<meta property="og:description" content="이벤트히어로즈 대표 MC이상민의 디지털 명함 — 연락처 저장 · 섭외 문의 · 010-3177-5060">
+<meta property="og:image" content="https://eventheroes.kr/og-card.jpg">
+<meta property="og:image:secure_url" content="https://eventheroes.kr/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MC이상민 · 이벤트히어로즈 대표 디지털 명함 — 010-3177-5060">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MC이상민 | 이벤트히어로즈 디지털 명함">
+<meta name="twitter:description" content="이벤트히어로즈 대표 MC이상민의 디지털 명함 — 연락처 저장 · 섭외 문의 · 010-3177-5060">
+<meta name="twitter:image" content="https://eventheroes.kr/og-card.jpg">
+<meta name="twitter:image:alt" content="MC이상민 · 이벤트히어로즈 대표 디지털 명함 — 010-3177-5060">
+
+<style>
+  :root {
+    --navy-950: #070B12;
+    --navy-900: #0B1220;
+    --navy-800: #132238;
+    --gold: #E5B95C;
+    --gold-soft: #EBCB8B;
+    --gold-bright: #F4D794;
+    --gold-deep: #D9AE58;
+    --ink: #0B1220;
+    --white: #FFFFFF;
+    --paper: #F4F6FB;
+    --line-soft: #E3E9F4;
+    --royal: #1D4ED8;
+    --royal-2: #2563EB;
+    --font: "Pretendard", "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", system-ui, -apple-system, "Malgun Gothic", "맑은 고딕", sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--navy-950);
+    color: #F4F1EA;
+    font-family: var(--font);
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    font-variant-numeric: tabular-nums;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(560px 420px at 50% -8%, rgba(229, 185, 92, .17) 0%, rgba(229, 185, 92, 0) 70%),
+      radial-gradient(460px 360px at 106% 104%, rgba(29, 78, 216, .16) 0%, rgba(29, 78, 216, 0) 72%),
+      linear-gradient(180deg, #070B12 0%, #0B1220 52%, #070B12 100%);
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(118deg, rgba(229, 185, 92, .035) 0 1px, transparent 1px 96px);
+    opacity: .8;
+  }
+  a { color: inherit; }
+  button { font-family: inherit; }
+  [hidden] { display: none !important; }
+
+  .wrap {
+    width: 100%;
+    max-width: 452px;
+    margin: 0 auto;
+    padding: calc(22px + env(safe-area-inset-top)) 18px calc(30px + env(safe-area-inset-bottom));
+  }
+
+  /* ============ Luxury business card face ============ */
+  .biz-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 28px;
+    padding: 30px 25px 22px;
+    color: #F4F1EA;
+    background:
+      radial-gradient(125% 78% at 100% 0%, rgba(229, 185, 92, .20) 0%, rgba(229, 185, 92, 0) 56%),
+      radial-gradient(95% 62% at 0% 100%, rgba(29, 78, 216, .22) 0%, rgba(29, 78, 216, 0) 62%),
+      linear-gradient(158deg, #16273F 0%, #0B1220 50%, #101E35 100%);
+    box-shadow: 0 32px 70px rgba(0, 0, 0, .58), 0 1px 0 rgba(255, 255, 255, .05) inset;
+  }
+  .biz-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(140deg, #F6DEA6 0%, rgba(229, 185, 92, .62) 16%, rgba(229, 185, 92, .12) 42%, rgba(229, 185, 92, .10) 60%, rgba(229, 185, 92, .55) 84%, #E5B95C 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .biz-card::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    z-index: 2;
+    border-radius: 21px;
+    border: 1px solid rgba(229, 185, 92, .13);
+    pointer-events: none;
+  }
+  .card-sheen {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(118deg, rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, .055) 46%, rgba(255, 255, 255, 0) 60%);
+  }
+  .biz-card > *:not(.card-sheen) { position: relative; z-index: 1; }
+
+  .card-logo {
+    display: block;
+    width: min(66%, 222px);
+    height: auto;
+    margin: 0 0 2px -2px;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .45));
+  }
+  .card-rule {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 16px 0 15px;
+  }
+  .card-rule::before {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(229, 185, 92, .75), rgba(229, 185, 92, .08));
+  }
+  .card-rule span {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    transform: rotate(45deg);
+    background: linear-gradient(135deg, #F6DEA6, #D9AE58);
+    box-shadow: 0 0 10px rgba(229, 185, 92, .55);
+  }
+  .card-name {
+    margin: 0;
+    font-size: clamp(36px, 10.6vw, 44px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: #FFFFFF;
+    text-shadow: 0 6px 22px rgba(0, 0, 0, .45);
+  }
+  .card-role {
+    margin: 9px 0 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.012em;
+    color: var(--gold-soft);
+  }
+
+  .card-contact {
+    margin-top: 22px;
+    padding-top: 17px;
+    border-top: 1px solid rgba(229, 185, 92, .18);
+    display: grid;
+    gap: 12px;
+  }
+  .c-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    text-decoration: none;
+    min-width: 0;
+  }
+  .c-label {
+    flex: none;
+    width: 34px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    color: rgba(229, 185, 92, .9);
+  }
+  .c-val { min-width: 0; }
+  .c-tel {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.015em;
+    color: #F6E3B8;
+    line-height: 1.2;
+  }
+  .c-mail {
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: 0.005em;
+    color: #E7ECF5;
+    line-height: 1.35;
+    word-break: break-all;
+  }
+  .c-row:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+  .card-addr {
+    margin: 19px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.012em;
+    color: rgba(226, 232, 244, .52);
+  }
+  .card-addr::before {
+    content: "";
+    flex: none;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(229, 185, 92, .75);
+  }
+
+  /* ============ White action sheet ============ */
+  .sheet {
+    margin-top: 14px;
+    padding: 13px;
+    border-radius: 26px;
+    background: var(--white);
+    color: var(--ink);
+    box-shadow: 0 26px 60px rgba(0, 0, 0, .48);
+    display: grid;
+    gap: 9px;
+  }
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    min-height: 54px;
+    padding: 11px 12px;
+    border: 0;
+    border-radius: 16px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.012em;
+    line-height: 1.24;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .btn:active { transform: scale(.975); }
+  .btn:focus-visible { outline: 2px solid var(--royal-2); outline-offset: 2px; }
+  .btn-gold {
+    background: linear-gradient(180deg, #F6DA98 0%, #DFB25F 100%);
+    color: #1C1404;
+    box-shadow: 0 12px 24px rgba(217, 174, 88, .36), inset 0 1px 0 rgba(255, 255, 255, .58);
+  }
+  .btn-royal {
+    background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+    color: #FFFFFF;
+    box-shadow: 0 12px 24px rgba(29, 78, 216, .30), inset 0 1px 0 rgba(255, 255, 255, .18);
+  }
+  .btn-soft {
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--line-soft);
+  }
+  .btn-insta {
+    background: linear-gradient(90deg, #FFF8EC 0%, #F6F1FF 100%);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px #EDE4F4;
+    font-size: 14px;
+  }
+  .btn-outline {
+    background: #FFFFFF;
+    color: #1A3FAA;
+    box-shadow: inset 0 0 0 1.5px #CBD7EB;
+    font-size: 14px;
+    min-height: 50px;
+  }
+  .btn .ico { flex: none; font-size: 1.06em; line-height: 1; }
+
+  .page-foot {
+    margin: 17px 0 0;
+    text-align: center;
+    font-size: 11.5px;
+    letter-spacing: 0.02em;
+    color: rgba(244, 241, 234, .38);
+  }
+
+  /* ============ Toast ============ */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(26px + env(safe-area-inset-bottom));
+    z-index: 60;
+    max-width: calc(100vw - 32px);
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: rgba(11, 18, 32, .97);
+    border: 1px solid rgba(229, 185, 92, .5);
+    color: #F8F4E9;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    text-align: center;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, .55);
+    opacity: 0;
+    transform: translate(-50%, 14px);
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ============ QR modal ============ */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+  }
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(4, 8, 15, .74);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .modal-panel {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    padding: 22px 22px 18px;
+    border-radius: 26px;
+    background: #FFFFFF;
+    color: var(--ink);
+    text-align: center;
+    box-shadow: 0 36px 84px rgba(0, 0, 0, .62);
+    animation: modal-pop .18s ease-out;
+  }
+  @keyframes modal-pop {
+    from { opacity: 0; transform: translateY(10px) scale(.97); }
+    to { opacity: 1; transform: none; }
+  }
+  .modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 999px;
+    background: #F1F4FA;
+    color: #475569;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .modal-close:focus-visible { outline: 2px solid var(--royal-2); outline-offset: 2px; }
+  .modal-panel h2 {
+    margin: 2px 0 5px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .modal-sub {
+    margin: 0;
+    font-size: 12.5px;
+    color: #64748B;
+  }
+  .qr-box {
+    width: min(100%, 236px);
+    margin: 16px auto 12px;
+    padding: 12px;
+    border: 1px solid var(--line-soft);
+    border-radius: 18px;
+    background: #FFFFFF;
+    box-shadow: 0 8px 24px rgba(11, 27, 58, .08);
+  }
+  .qr-box svg { display: block; width: 100%; height: auto; }
+  .qr-url {
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #1A3FAA;
+    word-break: break-all;
+  }
+  .modal-btn {
+    min-height: 48px;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--line-soft);
+  }
+
+  /* ============ Small phones ============ */
+  @media (max-width: 359px) {
+    .wrap { padding-left: 14px; padding-right: 14px; }
+    .biz-card { padding: 26px 20px 19px; border-radius: 24px; }
+    .sheet { padding: 11px; border-radius: 22px; }
+    .btn { min-height: 50px; font-size: 13.5px; padding: 10px 8px; gap: 5px; }
+    .btn-soft, .btn-outline { font-size: 12.5px; }
+    .btn-insta { font-size: 12.5px; }
+    .c-tel { font-size: 20px; }
+    .c-mail { font-size: 13.5px; }
+  }
+
+  /* ============ Desktop: floating card ============ */
+  @media (min-width: 900px) {
+    .wrap {
+      max-width: 452px;
+      padding-top: 28px;
+      padding-bottom: 28px;
+    }
+    .biz-card { padding: 34px 30px 26px; }
+    .sheet { margin-top: 16px; padding: 15px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  @media print {
+    body::before, body::after, .sheet, .page-foot, .toast, .modal { display: none !important; }
+    .biz-card { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <article class="biz-card" aria-label="이벤트히어로즈 MC이상민 디지털 명함">
+    <div class="card-sheen" aria-hidden="true"></div>
+    <img class="card-logo" src="logo-intro.png" srcset="logo-intro.png 1x, logo-intro@2x.png 2x" width="800" height="317" alt="이벤트히어로즈 EVENT HEROES" decoding="async">
+    <div class="card-rule" aria-hidden="true"><span></span></div>
+    <h1 class="card-name">MC이상민</h1>
+    <p class="card-role">대표 · 행사기획 · 음향 · 전문 MC</p>
+
+    <div class="card-contact">
+      <a class="c-row" href="tel:01031775060" aria-label="전화 걸기 010-3177-5060">
+        <span class="c-label" aria-hidden="true">TEL</span>
+        <span class="c-val c-tel">010-3177-5060</span>
+      </a>
+      <a class="c-row" href="mailto:laugh558@naver.com" aria-label="이메일 보내기 laugh558@naver.com">
+        <span class="c-label" aria-hidden="true">MAIL</span>
+        <span class="c-val c-mail">laugh558@naver.com</span>
+      </a>
+    </div>
+
+    <p class="card-addr">충청북도 진천군 진천읍 문화로 91-48</p>
+  </article>
+
+  <section class="sheet" aria-label="빠른 연결">
+    <button type="button" class="btn btn-gold" id="saveVcf">
+      <span class="ico" aria-hidden="true">💾</span><span>연락처 저장 (주소록)</span>
+    </button>
+    <a class="btn btn-royal" href="/request">
+      <span class="ico" aria-hidden="true">📋</span><span>섭외 요청 · 견적 문의</span>
+    </a>
+
+    <div class="grid2">
+      <a class="btn btn-soft" href="tel:01031775060">
+        <span class="ico" aria-hidden="true">📞</span><span>전화 걸기</span>
+      </a>
+      <a class="btn btn-soft" href="mailto:laugh558@naver.com">
+        <span class="ico" aria-hidden="true">✉️</span><span>이메일</span>
+      </a>
+      <a class="btn btn-soft" href="https://eventheroes.kr" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">🌐</span><span>공식 홈페이지</span>
+      </a>
+      <a class="btn btn-soft" href="https://m.blog.naver.com/laugh558" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">📝</span><span>블로그</span>
+      </a>
+    </div>
+
+    <a class="btn btn-insta" href="https://www.instagram.com/eventheroes_2015/" target="_blank" rel="noopener">
+      <span class="ico" aria-hidden="true">📸</span><span>인스타그램 @eventheroes_2015</span>
+    </a>
+
+    <div class="grid2">
+      <button type="button" class="btn btn-outline" id="copyLink">
+        <span class="ico" aria-hidden="true">🔗</span><span>명함 링크 복사</span>
+      </button>
+      <button type="button" class="btn btn-outline" id="openQr" aria-haspopup="dialog" aria-controls="qrModal">
+        <span class="ico" aria-hidden="true">🔲</span><span>QR 코드 보기</span>
+      </button>
+    </div>
+  </section>
+
+  <p class="page-foot">이벤트히어로즈 · MC이상민 디지털 명함</p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="qrModal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="qrTitle" aria-describedby="qrSub">
+    <button type="button" class="modal-close" data-close aria-label="닫기">✕</button>
+    <h2 id="qrTitle">명함 링크 QR</h2>
+    <p class="modal-sub" id="qrSub">카메라로 스캔하면 명함으로 바로 연결됩니다</p>
+    <div class="qr-box">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="https://eventheroes.kr/card QR 코드"><rect width="29" height="29" fill="#FFFFFF"/><path d="M0 0h7v1h-7zM12 0h3v1h-3zM16 0h1v1h-1zM18 0h1v1h-1zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM12 1h1v1h-1zM14 1h5v1h-5zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h2v1h-2zM13 2h2v1h-2zM18 2h3v1h-3zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM10 3h2v1h-2zM15 3h3v1h-3zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h1v1h-1zM15 4h3v1h-3zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h4v1h-4zM16 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM9 7h1v1h-1zM11 7h3v1h-3zM16 7h2v1h-2zM19 7h1v1h-1zM1 8h3v1h-3zM5 8h2v1h-2zM9 8h1v1h-1zM19 8h1v1h-1zM26 8h2v1h-2zM2 9h1v1h-1zM5 9h1v1h-1zM8 9h2v1h-2zM14 9h2v1h-2zM17 9h6v1h-6zM24 9h2v1h-2zM28 9h1v1h-1zM1 10h1v1h-1zM5 10h2v1h-2zM8 10h7v1h-7zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h6v1h-6zM0 11h2v1h-2zM3 11h1v1h-1zM7 11h1v1h-1zM9 11h2v1h-2zM13 11h2v1h-2zM16 11h1v1h-1zM28 11h1v1h-1zM1 12h1v1h-1zM3 12h5v1h-5zM11 12h3v1h-3zM17 12h1v1h-1zM20 12h2v1h-2zM23 12h1v1h-1zM25 12h4v1h-4zM0 13h2v1h-2zM3 13h1v1h-1zM5 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM18 13h2v1h-2zM22 13h2v1h-2zM25 13h2v1h-2zM28 13h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM6 14h2v1h-2zM14 14h2v1h-2zM17 14h5v1h-5zM23 14h3v1h-3zM27 14h2v1h-2zM1 15h1v1h-1zM4 15h1v1h-1zM7 15h3v1h-3zM12 15h1v1h-1zM16 15h3v1h-3zM20 15h1v1h-1zM22 15h1v1h-1zM24 15h2v1h-2zM28 15h1v1h-1zM2 16h1v1h-1zM5 16h4v1h-4zM11 16h1v1h-1zM13 16h6v1h-6zM21 16h1v1h-1zM24 16h2v1h-2zM27 16h2v1h-2zM2 17h4v1h-4zM7 17h2v1h-2zM11 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM0 18h1v1h-1zM4 18h3v1h-3zM8 18h2v1h-2zM11 18h1v1h-1zM15 18h2v1h-2zM20 18h1v1h-1zM22 18h2v1h-2zM25 18h2v1h-2zM4 19h2v1h-2zM10 19h3v1h-3zM14 19h1v1h-1zM17 19h1v1h-1zM20 19h5v1h-5zM26 19h3v1h-3zM1 20h1v1h-1zM3 20h1v1h-1zM6 20h2v1h-2zM12 20h3v1h-3zM17 20h10v1h-10zM8 21h3v1h-3zM14 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h2v1h-2zM27 21h2v1h-2zM0 22h7v1h-7zM10 22h3v1h-3zM16 22h2v1h-2zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h1v1h-1zM26 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM12 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM9 24h1v1h-1zM11 24h3v1h-3zM15 24h1v1h-1zM18 24h1v1h-1zM20 24h8v1h-8zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h2v1h-2zM13 25h2v1h-2zM16 25h1v1h-1zM18 25h2v1h-2zM24 25h2v1h-2zM27 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h4v1h-4zM15 26h2v1h-2zM20 26h1v1h-1zM23 26h1v1h-1zM25 26h2v1h-2zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM20 27h2v1h-2zM24 27h2v1h-2zM27 27h1v1h-1zM0 28h7v1h-7zM9 28h1v1h-1zM11 28h1v1h-1zM13 28h3v1h-3zM18 28h6v1h-6zM27 28h1v1h-1z" fill="#0B1220"/></svg>
+    </div>
+    <p class="qr-url">https://eventheroes.kr/card</p>
+    <button type="button" class="btn modal-btn" data-close>닫기</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var CARD_URL = 'https://eventheroes.kr/card';
+  var VCF_NAME = 'MC이상민_이벤트히어로즈.vcf';
+  var VCF_BODY = [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    'N:이상민;;;;',
+    'FN:MC이상민 (이벤트히어로즈)',
+    'ORG:이벤트히어로즈',
+    'TITLE:대표 · 전문 MC',
+    'TEL;TYPE=CELL:010-3177-5060',
+    'EMAIL;TYPE=INTERNET:laugh558@naver.com',
+    'URL:https://eventheroes.kr',
+    'ADR;TYPE=WORK:;;충청북도 진천군 진천읍 문화로 91-48;;;;',
+    'NOTE:행사기획 · 음향 · 전문 MC 섭외',
+    'END:VCARD'
+  ].join('\r\n') + '\r\n';
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+  }
+
+  /* ---- 1. vCard (.vcf) download ---- */
+  var saveBtn = document.getElementById('saveVcf');
+  if (saveBtn) {
+    saveBtn.addEventListener('click', function () {
+      try {
+        var blob = new Blob([VCF_BODY], { type: 'text/vcard;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = VCF_NAME;
+        a.rel = 'noopener';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () {
+          if (a.parentNode) a.parentNode.removeChild(a);
+          URL.revokeObjectURL(url);
+        }, 1500);
+        showToast('연락처 파일(.vcf)을 내려받았습니다');
+      } catch (err) {
+        showToast('연락처 저장을 시작하지 못했습니다');
+      }
+    });
+  }
+
+  /* ---- 2. Copy card link ---- */
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  var copyBtn = document.getElementById('copyLink');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var done = function () { showToast('명함 링크가 복사되었습니다'); };
+      var fail = function () {
+        if (legacyCopy(CARD_URL)) done();
+        else showToast('링크를 복사하지 못했습니다');
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(CARD_URL).then(done, fail);
+      } else {
+        fail();
+      }
+    });
+  }
+
+  /* ---- 3. QR modal ---- */
+  var modal = document.getElementById('qrModal');
+  var openBtn = document.getElementById('openQr');
+  var lastFocus = null;
+
+  function openModal() {
+    if (!modal) return;
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var closeBtn = modal.querySelector('.modal-close');
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeModal() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  }
+  if (openBtn && modal) {
+    openBtn.addEventListener('click', openModal);
+    modal.addEventListener('click', function (e) {
+      var t = e.target;
+      while (t && t !== modal) {
+        if (t.hasAttribute && t.hasAttribute('data-close')) { closeModal(); return; }
+        t = t.parentNode;
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') { closeModal(); return; }
+      if (e.key === 'Tab') {
+        var f = modal.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])');
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
