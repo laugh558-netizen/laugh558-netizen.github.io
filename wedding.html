@@ -1166,8 +1166,15 @@
         <span class="label" id="lbl-bowStyle">인사 방식</span>
         <div class="chips" role="radiogroup" aria-labelledby="lbl-bowStyle" data-group="bowStyle">
           <button type="button" class="chip" role="radio" aria-checked="false" data-value="큰절">큰절</button>
-          <button type="button" class="chip" role="radio" aria-checked="false" data-value="정중한 목례">정중한 목례</button>
-          <button type="button" class="chip" role="radio" aria-checked="false" data-value="포옹">포옹</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-value="목례(허리 숙여 인사)">목례 (허리 숙여 인사)</button>
+        </div>
+      </div>
+      <div class="cond" id="row-bowExtra">
+        <span class="label" id="lbl-bowExtra">마무리 연출 · 복수 선택 가능</span>
+        <div class="chips" role="group" aria-labelledby="lbl-bowExtra" data-group="bowExtra" data-multi="true">
+          <button type="button" class="chip" role="checkbox" aria-checked="false" data-value="포옹">포옹 포함 (일어나셔서 포옹)</button>
+          <button type="button" class="chip" role="checkbox" aria-checked="false" data-value="신랑·신부·혼주 함께 손 모으고 만세 (우리 가족 파이팅)">신랑·신부·혼주 함께 손 모으고 만세 (우리 가족 파이팅)</button>
+          <button type="button" class="chip" role="checkbox" aria-checked="false" data-value="없음">없음</button>
         </div>
       </div>
     </section>
@@ -1182,7 +1189,12 @@
         <button type="button" class="chip" role="radio" aria-checked="false" data-value="일반 행진">일반 행진</button>
         <button type="button" class="chip" role="radio" aria-checked="false" data-value="플라워샤워·버블">플라워샤워·버블</button>
         <button type="button" class="chip" role="radio" aria-checked="false" data-value="만세 삼창·이벤트">만세 삼창·이벤트</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="행진댄스">행진댄스</button>
         <button type="button" class="chip" role="radio" aria-checked="false" data-value="직접 입력">직접 입력</button>
+      </div>
+      <div class="cond" id="row-exitDanceNote" hidden>
+        <label for="exitDanceNote">행진댄스 곡명·멘트 메모 (선택)</label>
+        <input id="exitDanceNote" data-save type="text" placeholder="곡명·멘트, 예: 신나는 댄스곡 / 신랑·신부 함께" autocomplete="off">
       </div>
       <div class="cond" id="row-exitCustom" hidden>
         <label for="exitCustom">행진 연출 직접 입력</label>
@@ -1283,8 +1295,11 @@
   function $(id) { return document.getElementById(id); }
 
   var groups = {};
+  var multiGroups = {};
   Array.prototype.forEach.call(document.querySelectorAll('[data-group]'), function (g) {
-    groups[g.getAttribute('data-group')] = Array.prototype.slice.call(g.querySelectorAll('.chip'));
+    var gname = g.getAttribute('data-group');
+    groups[gname] = Array.prototype.slice.call(g.querySelectorAll('.chip'));
+    if (g.getAttribute('data-multi') === 'true') multiGroups[gname] = true;
   });
   var fields = Array.prototype.slice.call(document.querySelectorAll('[data-save]'));
   var sel = {};
@@ -1317,6 +1332,33 @@
     if (!m) return v;
     var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
     return m[1] + '년 ' + Number(m[2]) + '월 ' + Number(m[3]) + '일 (' + WEEK[d.getDay()] + ')';
+  }
+
+  var BOW_HUG = '포옹';
+  var BOW_CHEER = '신랑·신부·혼주 함께 손 모으고 만세 (우리 가족 파이팅)';
+
+  function bowExtras() {
+    var arr = Array.isArray(sel.bowExtra) ? sel.bowExtra : [];
+    var out = [];
+    if (arr.indexOf(BOW_HUG) >= 0) out.push(BOW_HUG);
+    if (arr.indexOf(BOW_CHEER) >= 0) out.push(BOW_CHEER);
+    return out;
+  }
+
+  function bowValue() {
+    if (sel.bowOrder === '생략') return '생략';
+    var bow = pick('bowOrder');
+    var extras = bowExtras();
+    if (sel.bowStyle) {
+      bow += ' · ' + sel.bowStyle;
+      if (extras.length) {
+        bow += ' 후 ' + extras[0];
+        for (var i = 1; i < extras.length; i++) bow += ' · ' + extras[i];
+      }
+    } else {
+      for (var j = 0; j < extras.length; j++) bow += ' · ' + extras[j];
+    }
+    return bow;
   }
 
   function buildSummary() {
@@ -1383,16 +1425,10 @@
     if (sel.song !== '없음' && txt('songNote')) song += ' (관계·곡명·MR: ' + txt('songNote') + ')';
     lines.push('• 축가: ' + song);
 
-    var bow;
-    if (sel.bowOrder === '생략') {
-      bow = '생략';
-    } else {
-      bow = pick('bowOrder');
-      if (sel.bowStyle) bow += ' · ' + sel.bowStyle;
-    }
-    lines.push('• 양가 부모님 인사: ' + bow);
+    lines.push('• 양가 부모님 인사: ' + bowValue());
 
     var exit = sel.exit === '직접 입력' ? (txt('exitCustom') || '직접 입력') : pick('exit');
+    if (sel.exit === '행진댄스' && txt('exitDanceNote')) exit += ' (곡명·멘트: ' + txt('exitDanceNote') + ')';
     lines.push('• 행진 연출: ' + exit);
 
     var memo = txt('memo');
@@ -1411,7 +1447,7 @@
     var f = {};
     fields.forEach(function (el) { f[el.id] = el.value; });
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 1, g: sel, f: f }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 2, g: sel, f: f }));
     } catch (e) {}
   }
 
@@ -1431,7 +1467,9 @@
     toggle('row-speechNote', sel.speech === '있음');
     toggle('row-songNote', sel.song !== '없음');
     toggle('row-bowStyle', sel.bowOrder !== '생략');
+    toggle('row-bowExtra', sel.bowOrder !== '생략');
     toggle('row-exitCustom', sel.exit === '직접 입력');
+    toggle('row-exitDanceNote', sel.exit === '행진댄스');
     renderSummary();
     renderPrint();
     saveDraft();
@@ -1440,6 +1478,15 @@
   function paintGroup(name) {
     var chips = groups[name];
     if (!chips) return;
+    if (multiGroups[name]) {
+      var arr = Array.isArray(sel[name]) ? sel[name] : [];
+      chips.forEach(function (chip) {
+        var on = arr.indexOf(chip.getAttribute('data-value')) >= 0;
+        chip.setAttribute('aria-checked', on ? 'true' : 'false');
+        chip.tabIndex = 0;
+      });
+      return;
+    }
     var chosen = sel[name];
     chips.forEach(function (chip) {
       var on = chip.getAttribute('data-value') === chosen;
@@ -1462,13 +1509,52 @@
     }
   }
 
+  function toggleMulti(name, value, focus) {
+    if (!groups[name]) return;
+    var chips = groups[name];
+    var arr = Array.isArray(sel[name]) ? sel[name].slice() : [];
+    if (value === '없음') {
+      arr = arr.indexOf('없음') >= 0 ? [] : ['없음'];
+    } else {
+      arr = arr.filter(function (v) { return v !== '없음'; });
+      var at = arr.indexOf(value);
+      if (at >= 0) arr.splice(at, 1);
+      else arr.push(value);
+      arr.sort(function (a, b) {
+        var ia = -1, ib = -1;
+        for (var i = 0; i < chips.length; i++) {
+          var cv = chips[i].getAttribute('data-value');
+          if (cv === a) ia = i;
+          if (cv === b) ib = i;
+        }
+        return ia - ib;
+      });
+    }
+    sel[name] = arr;
+    paintGroup(name);
+    sync();
+    if (focus) {
+      for (var k = 0; k < chips.length; k++) {
+        if (chips[k].getAttribute('data-value') === value) { chips[k].focus(); break; }
+      }
+    }
+  }
+
   Object.keys(groups).forEach(function (name) {
     var chips = groups[name];
     chips.forEach(function (chip, idx) {
       chip.addEventListener('click', function () {
-        select(name, chip.getAttribute('data-value'), false);
+        if (multiGroups[name]) toggleMulti(name, chip.getAttribute('data-value'), false);
+        else select(name, chip.getAttribute('data-value'), false);
       });
       chip.addEventListener('keydown', function (e) {
+        if (multiGroups[name]) {
+          if (e.key === ' ' || e.key === 'Enter') {
+            e.preventDefault();
+            toggleMulti(name, chip.getAttribute('data-value'), true);
+          }
+          return;
+        }
         var next = null;
         if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % chips.length;
         else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + chips.length) % chips.length;
@@ -1505,8 +1591,28 @@
       });
     }
     if (data.g && typeof data.g === 'object') {
+      // Migrate older single-choice bowStyle drafts to the new 인사 방식 + 마무리 연출 pair
+      if (data.g.bowStyle === '정중한 목례') {
+        data.g.bowStyle = '목례(허리 숙여 인사)';
+      } else if (data.g.bowStyle === '포옹') {
+        data.g.bowStyle = undefined;
+        if (!Array.isArray(data.g.bowExtra)) data.g.bowExtra = [BOW_HUG];
+      }
+      if (data.g.bowHug) {
+        if (!Array.isArray(data.g.bowExtra) && data.g.bowHug === '포옹 포함') data.g.bowExtra = [BOW_HUG];
+        delete data.g.bowHug;
+      }
       Object.keys(groups).forEach(function (name) {
         var v = data.g[name];
+        if (multiGroups[name]) {
+          if (!Array.isArray(v)) return;
+          var clean = v.filter(function (x) {
+            return typeof x === 'string' && groups[name].some(function (c) { return c.getAttribute('data-value') === x; });
+          });
+          if (clean.indexOf('없음') >= 0) clean = ['없음'];
+          if (clean.length) sel[name] = clean;
+          return;
+        }
         if (typeof v !== 'string') return;
         var ok = groups[name].some(function (c) { return c.getAttribute('data-value') === v; });
         if (ok) sel[name] = v;
@@ -1635,16 +1741,10 @@
     rows.push({ label: '축사·덕담', value: pick('speech'), detail: sel.speech === '있음' && txt('speechNote') ? '성함·관계: ' + txt('speechNote') : '' });
     rows.push({ label: '축가', value: pick('song'), detail: sel.song !== '없음' && txt('songNote') ? '관계·곡명·MR: ' + txt('songNote') : '' });
 
-    var bow;
-    if (sel.bowOrder === '생략') bow = '생략';
-    else {
-      bow = pick('bowOrder');
-      if (sel.bowStyle) bow += ' · ' + sel.bowStyle;
-    }
-    rows.push({ label: '양가 부모님 인사', value: bow });
+    rows.push({ label: '양가 부모님 인사', value: bowValue() });
 
     var exitV = sel.exit === '직접 입력' ? (txt('exitCustom') || '직접 입력') : pick('exit');
-    rows.push({ label: '행진 연출', value: exitV });
+    rows.push({ label: '행진 연출', value: exitV, detail: sel.exit === '행진댄스' && txt('exitDanceNote') ? '곡명·멘트: ' + txt('exitDanceNote') : '' });
 
     return {
       whenLine: when + ' · ' + hall,
